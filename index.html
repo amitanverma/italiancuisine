@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Vai Avanti — Italian Kitchen &amp; Dining</title>
+  <meta name="description" content="Vai Avanti — Fresh handmade pasta, wood-fired classics, and warm Italian hospitality.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#top" class="brand" aria-label="Vai Avanti home">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <span class="brand-name">Vai Avanti</span>
+      </a>
+
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" aria-label="Toggle navigation menu">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+
+      <nav id="primary-nav" class="primary-nav" aria-label="Primary">
+        <a href="#about">Our Story</a>
+        <a href="#menu">Menu</a>
+        <a href="#gallery">Gallery</a>
+        <a href="#visit" class="nav-cta">Visit Us</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-content">
+          <p class="eyebrow">Authentic Italian Kitchen</p>
+          <h1>Warm plates, fresh pasta, and evenings meant to linger.</h1>
+          <p class="hero-lead">
+            Welcome to <strong>Vai Avanti</strong> — a neighborhood Italian restaurant celebrating simple seasonal ingredients, slow-simmered sauces, and handmade pasta crafted daily.
+          </p>
+          <div class="hero-actions">
+            <a href="#menu" class="btn btn-primary">Explore the Menu</a>
+            <a href="#visit" class="btn btn-outline">Hours &amp; Location</a>
+          </div>
+        </div>
+
+        <div class="hero-media">
+          <div class="photo-placeholder photo-placeholder--hero" role="img" aria-label="Placeholder for main restaurant photograph">
+            <span class="placeholder-tag">Photo Coming Soon</span>
+            <p class="placeholder-title">Signature Dish &amp; Dining Room</p>
+            <p class="placeholder-hint">Add photograph in <code>Images/</code></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="accent-ribbon" aria-hidden="true"></div>
+
+    <section id="about" class="section about">
+      <div class="container about-grid">
+        <div class="about-media">
+          <div class="photo-placeholder photo-placeholder--tall" role="img" aria-label="Placeholder for kitchen or pasta-making photograph">
+            <span class="placeholder-tag">Photo Coming Soon</span>
+            <p class="placeholder-title">From Our Kitchen</p>
+            <p class="placeholder-hint">Add photograph in <code>Images/</code></p>
+          </div>
+        </div>
+
+        <div class="about-content">
+          <p class="eyebrow">Our Story</p>
+          <h2>Tradition that keeps moving forward.</h2>
+          <p>
+            <em>Vai Avanti</em> means "go forward" — a tribute to family recipes carried across generations and brought to life with bright local produce, olive oil, and patience.
+          </p>
+          <p>
+            From crisp Roman-style starters to hand-rolled tagliatelle and citrus-kissed desserts, every plate is prepared to share around a lively table.
+          </p>
+          <div class="highlights">
+            <div class="highlight-card">
+              <h3>Handmade Pasta</h3>
+              <p>Rolled fresh every morning using stone-ground semolina and pasture eggs.</p>
+            </div>
+            <div class="highlight-card">
+              <h3>Seasonal Produce</h3>
+              <p>Sun-ripened tomatoes, fragrant basil, and market vegetables at their peak.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="menu" class="section menu-section">
+      <div class="container">
+        <div class="section-header">
+          <p class="eyebrow">The Menu</p>
+          <h2>Crafted for every course</h2>
+          <p class="section-subtitle">Select a category below to browse our dishes. Seasonal specials change weekly.</p>
+        </div>
+
+        <div class="menu-tabs" role="tablist" aria-label="Menu categories">
+          <button class="menu-tab is-active" type="button" role="tab" aria-selected="true" data-category="antipasti">Antipasti</button>
+          <button class="menu-tab" type="button" role="tab" aria-selected="false" data-category="primi">Primi</button>
+          <button class="menu-tab" type="button" role="tab" aria-selected="false" data-category="secondi">Secondi</button>
+          <button class="menu-tab" type="button" role="tab" aria-selected="false" data-category="dolci">Dolci &amp; Drinks</button>
+        </div>
+
+        <div class="menu-panels">
+          <div class="menu-grid is-active" data-panel="antipasti" role="tabpanel">
+            <article class="menu-item">
+              <div class="menu-item-head">
+                <h3>Bruschetta al Pomodoro</h3>
+                <span class="price">$11</span>
+              </div>
+              <p>Grilled sourdough rubbed with garlic, topped with marinated heirloom tomatoes, basil, and extra virgin olive oil.</p>
+            </article>
+            <article class="menu-item">
+              <div class="menu-item-head">
+                <h3>Burrata &amp; Roasted Peppers</h3>
+                <span class="price">$15</span>
+              </div>
+              <p>Creamy Pugliese burrata with charred sweet yellow and red peppers, aged balsamic, and toasted pine nuts.</p>
+            </article>
+            <article class="menu-item">
+              <div class="menu-item-head">
+                <h3>Arancini alla Zafferano</h3>
+                <span class="price">$13</span>
+              </div>
+              <p>Crisp saffron risotto bites filled with molten mozzarella, served over warm San Marzano marinara.</p>
+            </article>
+            <article class="menu-item">
+              <div class="menu-item-head">
+                <h3>Calamari Fritti</h3>
+                <span class="price">$16</span>
+              </div>
+              <p>Lightly dusted tender squid fried golden, finished with sea salt, parsley, and roasted lemon aioli.</p>
+            </article>
+          </div>
+
+          <div class="menu-grid" data-panel="primi" role="tabpanel" hidden>
+            <article class="menu-item">
+              <div class="menu-item-head">
+                <h3>Tagliatelle al Ragù</h3>
+                <span class="price">$23</span>
+              </div>
+              <p>Fresh egg ribbons tossed in a slow-braised beef and pork tomato ragù finished with 24-month Parmigiano-Reggiano.</p>
+            </article>
+            <article class="menu-item">
+              <div class="menu-item-head">
+                <h3>Spaghetti al Limone</h3>
+                <span class="price">$20</span>
+              </div>
+              <p>Amalfi-inspired lemon butter emulsion, cracked black pepper, sweet garlic, and fresh basil leaves.</p>
+            </article>
+            <article class="menu-item">
+              <div class="menu-item-head">
+                <h3>Rigatoni alla Vodka</h3>
+                <span class="price">$22</span>
+              </div>
+              <p>Bronze-die rigatoni in a velvety tomato-cream sauce with Calabrian chili warmth and shallots.</p>
+            </article>
+            <article class="menu-item">
+              <div class="menu-item-head">
+                <h3>Risotto ai Funghi</h3>
+                <span class="price">$24</span>
+              </div>
+              <p>Carnaroli rice simmered with roasted cremini and porcini mushrooms, thyme, and white wine.</p>
+            </article>
+          </div>
+
+          <div class="menu-grid" data-panel="secondi" role="tabpanel" hidden>
+            <article class="menu-item">
+              <div class="menu-item-head">
+                <h3>Pollo alla Parmigiana</h3>
+                <span class="price">$26</span>
+              </div>
+              <p>Crisp breaded chicken cutlet baked with bright tomato passata, fresh mozzarella, and sweet basil.</p>
+            </article>
+            <article class="menu-item">
+              <div class="menu-item-head">
+                <h3>Branzino al Forno</h3>
+                <span class="price">$31</span>
+              </div>
+              <p>Oven-roasted Mediterranean sea bass with blistered cherry tomatoes, capers, olives, and lemon herb oil.</p>
+            </article>
+            <article class="menu-item">
+              <div class="menu-item-head">
+                <h3>Melanzane alla Parmigiana</h3>
+                <span class="price">$22</span>
+              </div>
+              <p>Layered roasted eggplant, rich tomato sauce, basil, and melted fior di latte baked until bubbling.</p>
+            </article>
+            <article class="menu-item">
+              <div class="menu-item-head">
+                <h3>Saltimbocca alla Romana</h3>
+                <span class="price">$29</span>
+              </div>
+              <p>Pan-seared medallions wrapped with prosciutto and fresh sage in a golden white wine reduction.</p>
+            </article>
+          </div>
+
+          <div class="menu-grid" data-panel="dolci" role="tabpanel" hidden>
+            <article class="menu-item">
+              <div class="menu-item-head">
+                <h3>Tiramisù della Casa</h3>
+                <span class="price">$11</span>
+              </div>
+              <p>Espresso-soaked savoiardi layered with whipped mascarpone cream and dusted with dark cocoa.</p>
+            </article>
+            <article class="menu-item">
+              <div class="menu-item-head">
+                <h3>Torta al Limone</h3>
+                <span class="price">$10</span>
+              </div>
+              <p>Tender olive oil lemon cake served with lightly sweetened ricotta cream and candied zest.</p>
+            </article>
+            <article class="menu-item">
+              <div class="menu-item-head">
+                <h3>Blood Orange Italian Soda</h3>
+                <span class="price">$6</span>
+              </div>
+              <p>Sparkling mineral water with Sicilian blood orange juice and a sprig of fresh rosemary.</p>
+            </article>
+            <article class="menu-item">
+              <div class="menu-item-head">
+                <h3>Espresso &amp; Cappuccino</h3>
+                <span class="price">$4.50</span>
+              </div>
+              <p>Traditional dark-roast Italian espresso pulled fresh to order.</p>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="gallery" class="section gallery">
+      <div class="container">
+        <div class="section-header">
+          <p class="eyebrow">Atmosphere</p>
+          <h2>A glimpse inside Vai Avanti</h2>
+          <p class="section-subtitle">Photography placeholders ready for your upcoming restaurant photos in the <code>Images/</code> folder.</p>
+        </div>
+
+        <div class="gallery-grid">
+          <div class="photo-placeholder photo-placeholder--card" role="img" aria-label="Gallery placeholder 1">
+            <span class="placeholder-tag">Future Photo 01</span>
+            <p class="placeholder-title">Dining Room</p>
+            <p class="placeholder-hint"><code>Images/</code></p>
+          </div>
+          <div class="photo-placeholder photo-placeholder--card" role="img" aria-label="Gallery placeholder 2">
+            <span class="placeholder-tag">Future Photo 02</span>
+            <p class="placeholder-title">Fresh Pasta</p>
+            <p class="placeholder-hint"><code>Images/</code></p>
+          </div>
+          <div class="photo-placeholder photo-placeholder--card" role="img" aria-label="Gallery placeholder 3">
+            <span class="placeholder-tag">Future Photo 03</span>
+            <p class="placeholder-title">Wood-Fired Classics</p>
+            <p class="placeholder-hint"><code>Images/</code></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="visit" class="section visit">
+      <div class="container visit-card">
+        <div class="visit-info">
+          <p class="eyebrow">Hours &amp; Location</p>
+          <h2>Join us for dinner</h2>
+          <p>Walk-ins are always welcome at our bar and patio. For larger groups or evening tables, reach out by phone or email.</p>
+
+          <div class="visit-details">
+            <div>
+              <h3>Address</h3>
+              <p>124 Via Roma, Suite 100<br>Your City, ST 00000</p>
+            </div>
+            <div>
+              <h3>Hours</h3>
+              <p>Tue – Thu: 5:00 PM – 9:30 PM<br>Fri – Sun: 4:30 PM – 10:30 PM<br>Monday: Closed</p>
+            </div>
+            <div>
+              <h3>Contact</h3>
+              <p>
+                <a href="tel:+15550142890">(555) 014-2890</a><br>
+                <a href="mailto:hello@vaiavanti.example">hello@vaiavanti.example</a>
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p class="footer-brand">Vai Avanti</p>
+      <p class="footer-copy">&copy; <span id="year"></span> Vai Avanti Italian Restaurant. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
