@@ -600,8 +600,8 @@ function initReservationModal() {
     const takenSet = getTakenSet(dateVal, slot);
     const activeTables = getActiveTables();
 
-    if (standardGroup) standardGroup.toggleAttribute("hidden", bookingMode === "private");
-    if (privateGroup) privateGroup.toggleAttribute("hidden", bookingMode !== "private");
+    if (standardGroup) standardGroup.classList.toggle("is-dimmed-wing", bookingMode === "private");
+    if (privateGroup) privateGroup.classList.toggle("is-dimmed-wing", bookingMode !== "private");
 
     if (!selectedTableId || takenSet.has(selectedTableId) || !getSelectedNode()) {
       const firstAvail = activeTables.find(
@@ -610,12 +610,13 @@ function initReservationModal() {
       selectedTableId = firstAvail ? firstAvail.getAttribute("data-table-id") || "" : "";
     }
 
-    activeTables.forEach((el) => {
+    tableNodes.forEach((el) => {
       const id = el.getAttribute("data-table-id") || "";
       const zone = el.getAttribute("data-zone") || "";
       const seats = el.getAttribute("data-seats") || "2";
       const isTaken = takenSet.has(id);
-      const isSelected = !isTaken && id === selectedTableId;
+      const isActiveWing = bookingMode === "private" ? id === "P1" : id !== "P1";
+      const isSelected = !isTaken && isActiveWing && id === selectedTableId;
       el.classList.toggle("is-taken", isTaken);
       el.classList.toggle("is-selected", isSelected);
       el.setAttribute("aria-disabled", String(isTaken));
@@ -656,9 +657,9 @@ function initReservationModal() {
 
   const idLabel = (id) => (id === "P1" ? "Private Alcove P1" : `Table ${id}`);
 
-  const setBookingMode = (mode) => {
+  const setBookingMode = (mode, preferredTableId = "") => {
     bookingMode = mode === "private" ? "private" : "standard";
-    selectedTableId = bookingMode === "private" ? "P1" : "W1";
+    selectedTableId = preferredTableId || (bookingMode === "private" ? "P1" : "W1");
     modeButtons.forEach((btn) => {
       const active = btn.getAttribute("data-booking-mode") === bookingMode;
       btn.classList.toggle("is-active", active);
@@ -678,7 +679,16 @@ function initReservationModal() {
   tableNodes.forEach((el) => {
     const selectTable = () => {
       if (el.classList.contains("is-taken")) return;
-      selectedTableId = el.getAttribute("data-table-id") || "";
+      const clickedId = el.getAttribute("data-table-id") || "";
+      if (clickedId === "P1" && bookingMode !== "private") {
+        setBookingMode("private", "P1");
+        return;
+      }
+      if (clickedId !== "P1" && bookingMode === "private") {
+        setBookingMode("standard", clickedId);
+        return;
+      }
+      selectedTableId = clickedId;
       renderFloorPlan();
     };
 
