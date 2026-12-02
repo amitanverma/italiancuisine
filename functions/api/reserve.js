@@ -14,12 +14,34 @@ const JSON_HEADERS = {
   "Cache-Control": "no-store",
 };
 
+const TABLE_CAPACITY = {
+  W1: 2,
+  W2: 2,
+  W3: 4,
+  M1: 4,
+  M2: 4,
+  M3: 2,
+  M4: 6,
+  C1: 2,
+  C2: 2,
+  P1: 14,
+};
+
+const VALID_SLOTS = new Set(["5:30 PM", "7:00 PM", "8:30 PM", "9:45 PM"]);
+
 function jsonResponse(body, status = 200) {
   return new Response(JSON.stringify(body), { status, headers: JSON_HEADERS });
 }
 
-function isMonday(isoDate) {
+function isValidIsoDate(isoDate) {
   if (!/^\d{4}-\d{2}-\d{2}$/.test(isoDate)) return false;
+  const [y, m, d] = isoDate.split("-").map(Number);
+  const dt = new Date(Date.UTC(y, m - 1, d));
+  return dt.getUTCFullYear() === y && dt.getUTCMonth() === m - 1 && dt.getUTCDate() === d;
+}
+
+function isMonday(isoDate) {
+  if (!isValidIsoDate(isoDate)) return false;
   return new Date(`${isoDate}T00:00:00Z`).getUTCDay() === 1;
 }
 
@@ -29,8 +51,9 @@ function normalizeRef(raw) {
     .toUpperCase()
     .replace(/^REF:\s*/i, "")
     .replace(/\s+/g, "");
-  if (/^\d{4}$/.test(cleaned)) return `VA-2026-${cleaned}`;
-  if (/^VA2026\d{4}$/.test(cleaned)) return `VA-2026-${cleaned.slice(-4)}`;
+  const year = new Date().getUTCFullYear();
+  if (/^\d{4}$/.test(cleaned)) return `VA-${year}-${cleaned}`;
+  if (/^VA\d{8}$/.test(cleaned)) return `VA-${cleaned.slice(2, 6)}-${cleaned.slice(-4)}`;
   return cleaned;
 }
 
@@ -87,7 +110,7 @@ export async function onRequestGet(context) {
           .first();
         return jsonResponse({ ok: true, persisted: true, found: Boolean(row), booking: mapD1Row(row) });
       }
-      if (date && time) {
+      if (isValidIsoDate(date) && VALID_SLOTS.has(time)) {
         const { results } = await env.DB.prepare(
           "SELECT table_id FROM reservations WHERE date = ? AND time = ? AND status = 'Confirmed'"
         )
@@ -107,7 +130,7 @@ export async function onRequestGet(context) {
       const booking = await env.RESERVATIONS_KV.get(`ref:${ref}`, { type: "json" });
       return jsonResponse({ ok: true, persisted: true, found: Boolean(booking), booking: booking || null });
     }
-    if (date && time) {
+    if (isValidIsoDate(date) && VALID_SLOTS.has(time)) {
       const taken = (await env.RESERVATIONS_KV.get(`slot:${date}|${time}`, { type: "json" })) || [];
       return jsonResponse({ ok: true, persisted: true, taken });
     }
@@ -126,24 +149,33 @@ export async function onRequestPost(context) {
     return jsonResponse({ ok: false, error: "Invalid JSON body." }, 400);
   }
 
-  const name = String(payload?.name || "").trim();
-  const contact = String(payload?.contact || "").trim();
+  const name = String(payload?.name || "").trim().slice(0, 120);
+  const contact = String(payload?.contact || "").trim().slice(0, 160);
   const date = String(payload?.date || "").trim();
   const time = String(payload?.time || "").trim();
-  const tableId = String(payload?.tableId || "").trim();
-  const zone = String(payload?.zone || "").trim();
-  const notes = String(payload?.notes || "").trim();
+  const tableId = String(payload?.tableId || "").trim().toUpperCase();
+  const zone = String(payload?.zone || "").trim().slice(0, 60);
+  const notes = String(payload?.notes || "").trim().slice(0, 500);
   const guests = Number(payload?.guests || 0);
 
-  if (!name || !contact || !date || !time || !tableId || guests < 1 || guests > 14) {
-    return jsonResponse({ ok: false, error: "Missing or invalid reservation fields." }, 400);
+  if (!name || !contact || !isValidIsoDate(date) || !VALID_SLOTS.has(time)) {
+    return jsonResponse({ ok: false, error: "Please provide valid name, contact, date, and time slot." }, 400);
+  }
+
+  const maxSeats = TABLE_CAPACITY[tableId];
+  if (!maxSeats || !Number.isInteger(guests) || guests < 1 || guests > maxSeats) {
+    return jsonResponse(
+      { ok: false, error: `Selected table ${tableId || ""} cannot accommodate ${guests} guests.` },
+      400
+    );
   }
 
   if (isMonday(date)) {
     return jsonResponse({ ok: false, error: "Vai Avanti is closed on Mondays." }, 400);
   }
 
-  const reference = `VA-2026-${Math.floor(1000 + Math.random() * 9000)}`;
+  const year = new Date().getUTCFullYear();
+  const reference = `VA-${year}-${Math.floor(1000 + Math.random() * 9000)}`;
   const booking = {
     reference,
     name,
@@ -248,10 +280,17 @@ export async function onRequestDelete(context) {
     if (!existing) {
       return jsonResponse({ ok: false, persisted: true, error: "Reservation not found." }, 404);
     }
-    await env.DB.prepare("UPDATE reservations SET status = 'Cancelled' WHERE reference = ?")
-      .bind(ref)
-      .run();
-    return jsonResponse({ ok: true, persisted: true, booking: mapD1Row({ ...existing, status: "Cancelled" }) });
+    if (existing.status !== "Cancelled") {
+      await env.DB.prepare("UPDATE reservations SET status = 'Cancelled' WHERE reference = ?")
+        .bind(ref)
+        .run();
+    }
+    return jsonResponse({
+      ok: true,
+      persisted: true,
+      alreadyCancelled: existing.status === "Cancelled",
+      booking: mapD1Row({ ...existing, status: "Cancelled" }),
+    });
   }
 
   if (env?.RESERVATIONS_KV) {
@@ -259,6 +298,7 @@ export async function onRequestDelete(context) {
     if (!existing) {
       return jsonResponse({ ok: false, persisted: true, error: "Reservation not found." }, 404);
     }
+    const alreadyCancelled = existing.status === "Cancelled";
     existing.status = "Cancelled";
     await env.RESERVATIONS_KV.put(`ref:${ref}`, JSON.stringify(existing));
 
@@ -266,7 +306,7 @@ export async function onRequestDelete(context) {
     const taken = (await env.RESERVATIONS_KV.get(slotKey, { type: "json" })) || [];
     const updated = taken.filter((id) => id !== existing.tableId);
     await env.RESERVATIONS_KV.put(slotKey, JSON.stringify(updated));
-    return jsonResponse({ ok: true, persisted: true, booking: existing });
+    return jsonResponse({ ok: true, persisted: true, alreadyCancelled, booking: existing });
   }
 
   return jsonResponse({ ok: true, persisted: false });

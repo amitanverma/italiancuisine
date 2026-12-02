@@ -534,9 +534,16 @@ function initReservationPage() {
 
   const writeCookieJson = (key, data) => {
     try {
-      const encoded = encodeURIComponent(JSON.stringify(data));
-      if (encoded.length < 3600) {
-        document.cookie = `${encodeURIComponent(key)}=${encoded}; path=/; max-age=2592000; SameSite=Lax`;
+      const entries = Object.entries(data || {});
+      let subset = data;
+      // Keep the newest entries if serialized payload exceeds cookie size limit
+      for (let start = 0; start <= entries.length; start += 1) {
+        const candidate = start === 0 ? subset : Object.fromEntries(entries.slice(start));
+        const encoded = encodeURIComponent(JSON.stringify(candidate));
+        if (encoded.length < 3500) {
+          document.cookie = `${encodeURIComponent(key)}=${encoded}; path=/; max-age=2592000; SameSite=Lax`;
+          return;
+        }
       }
     } catch {
       // Ignore cookie write errors (e.g., restricted environments)
@@ -573,7 +580,10 @@ function initReservationPage() {
         const req = tx.objectStore(IDB_STORE).get(key);
         req.onsuccess = () => resolve(req.result && typeof req.result === "object" ? req.result : null);
         req.onerror = () => resolve(null);
+        tx.oncomplete = () => db.close();
+        tx.onabort = () => db.close();
       } catch {
+        db.close();
         resolve(null);
       }
     });
@@ -585,8 +595,11 @@ function initReservationPage() {
     try {
       const tx = db.transaction(IDB_STORE, "readwrite");
       tx.objectStore(IDB_STORE).put(value, key);
+      tx.oncomplete = () => db.close();
+      tx.onabort = () => db.close();
+      tx.onerror = () => db.close();
     } catch {
-      // Ignore IndexedDB errors
+      db.close();
     }
   };
 
@@ -765,10 +778,37 @@ function initReservationPage() {
     }
   };
 
+  const isValidIsoDate = (isoDate) => {
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(isoDate || "")) return false;
+    const [y, m, d] = isoDate.split("-").map(Number);
+    const dt = new Date(y, m - 1, d);
+    return dt.getFullYear() === y && dt.getMonth() === m - 1 && dt.getDate() === d;
+  };
+
+  const isPastDate = (isoDate) => {
+    if (!isValidIsoDate(isoDate)) return false;
+    const todayIso = formatIsoDate(new Date());
+    return isoDate < todayIso;
+  };
+
   const updateValidationHint = () => {
     if (!warningEl) return;
     const dateVal = dateInput ? dateInput.value : "";
     const node = getSelectedNode();
+
+    if (!isValidIsoDate(dateVal)) {
+      warningEl.hidden = false;
+      warningEl.textContent = "Please select a valid reservation date.";
+      if (submitBtn) submitBtn.disabled = true;
+      return;
+    }
+
+    if (isPastDate(dateVal)) {
+      warningEl.hidden = false;
+      warningEl.textContent = "Please choose today or a future date.";
+      if (submitBtn) submitBtn.disabled = true;
+      return;
+    }
 
     if (isMonday(dateVal)) {
       warningEl.hidden = false;
@@ -1213,8 +1253,9 @@ function initReservationPage() {
       .toUpperCase()
       .replace(/^REF:\s*/i, "")
       .replace(/\s+/g, "");
-    if (/^\d{4}$/.test(cleaned)) return `VA-2026-${cleaned}`;
-    if (/^VA2026\d{4}$/.test(cleaned)) return `VA-2026-${cleaned.slice(-4)}`;
+    const year = new Date().getFullYear();
+    if (/^\d{4}$/.test(cleaned)) return `VA-${year}-${cleaned}`;
+    if (/^VA\d{8}$/.test(cleaned)) return `VA-${cleaned.slice(2, 6)}-${cleaned.slice(-4)}`;
     return cleaned;
   };
 
@@ -1283,7 +1324,13 @@ function initReservationPage() {
 
   const lookupBooking = async (rawQuery) => {
     const query = String(rawQuery || "").trim();
-    if (!manageFeedback || !manageResult || !query) return;
+    if (!manageFeedback || !manageResult) return;
+    if (!query) {
+      manageResult.hidden = true;
+      manageFeedback.hidden = false;
+      manageFeedback.textContent = "Please enter your booking reference, name, or phone number.";
+      return;
+    }
 
     let record = findLocalRecord(query);
 
@@ -1408,7 +1455,7 @@ function initReservationPage() {
     event.preventDefault();
     const node = getSelectedNode();
     const dateVal = dateInput?.value || "";
-    if (!node || isMonday(dateVal)) {
+    if (!node || !isValidIsoDate(dateVal) || isPastDate(dateVal) || isMonday(dateVal)) {
       updateValidationHint();
       return;
     }
@@ -1439,7 +1486,7 @@ function initReservationPage() {
       submitBtn.textContent = "Confirming Table...";
     }
 
-    let refCode = `VA-2026-${Math.floor(1000 + Math.random() * 9000)}`;
+    let refCode = `VA-${new Date().getFullYear()}-${Math.floor(1000 + Math.random() * 9000)}`;
     let deliveredByApi = false;
 
     try {
@@ -1463,6 +1510,9 @@ function initReservationPage() {
         deliveredByApi = Boolean(data?.emailSent);
       } else if (resp.status === 400 || resp.status === 409) {
         const errData = await resp.json().catch(() => ({}));
+        if (resp.status === 409) {
+          syncRemoteSlotOccupancy();
+        }
         if (warningEl) {
           warningEl.hidden = false;
           warningEl.textContent = errData?.error || "Please check your reservation details.";
@@ -1530,5 +1580,6 @@ function initReservationPage() {
     formView.hidden = false;
     confirmedView.hidden = true;
     renderFloorPlan();
+    formView.scrollIntoView({ behavior: "smooth", block: "start" });
   });
 }
