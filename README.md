@@ -4,9 +4,9 @@ Static website for **Vai Avanti**, a fine Italian dining restaurant located on M
 
 ## Project Structure
 
-- `index.html` — Single-page website featuring Hero, About Us, Meet Our Chefs, Signature Dishes, full tabbed Menu, and Visit Us sections
-- `styles.css` — Styling derived from `Core Elements of a Brand Strategy.pdf` using warm cream (`#F9F1DE`), crimson (`#9C2020`), and deep burgundy (`#5D1212` / `#611A1A`) with `Great Vibes`, `Cormorant Garamond`, and `Plus Jakarta Sans` typography
-- `script.js` — Client-side menu category tabs, mobile navigation toggle, and accessible photograph lightbox
+- `index.html` — Web-native single-page restaurant site featuring an editorial Split Hero, About Us coastal collage, interactive Meet Our Chefs spotlight, Signature Dishes tasting showcase, filterable complete Menu (INR `₹`), Visit Us section, and a Reserve a Table modal with a minimalistic restaurant floor plan
+- `styles.css` — Styling derived from `Core Elements of a Brand Strategy.pdf` using alternating `#5D1212` burgundy, `#F9F1DE` cream, and `#9C2020` crimson bands with `Great Vibes`, `Cormorant Garamond`, and `Plus Jakarta Sans` typography
+- `script.js` — Interactive table floor-plan booking flow, chef spotlight switcher, combined course + dietary menu filtering, scroll-spy navigation, scroll-reveal transitions, mobile navigation, and photo lightbox
 - `Images/` — 6 restaurant, chef, Marine Drive, and signature dish photographs
 
 ## Deploying to Cloudflare Pages (Free Tier)
