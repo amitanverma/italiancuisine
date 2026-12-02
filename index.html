@@ -5,16 +5,33 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Vai Avanti — Fine Italian Dining on Marine Drive, South Mumbai</title>
   <meta name="description" content="Vai Avanti — An elegant seaside Italian fine-dining restaurant on Marine Drive, South Mumbai, featuring rare Blue Lobster, handmade pasta, and authentic Italian artistry.">
+
+  <!-- Open Graph & Social Preview -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Vai Avanti — Fine Italian Dining, Marine Drive">
+  <meta property="og:description" content="Rare Blue Lobster, daily handmade pasta, and candlelit evenings overlooking the Arabian Sea in South Mumbai.">
+  <meta property="og:image" content="Images/Core%20Elements%20of%20a%20Brand%20Strategy%20(3).jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#5D1212">
+
+  <!-- Inline SVG Crest Favicon -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%235D1212'/%3E%3Crect x='6' y='6' width='52' height='52' rx='12' fill='none' stroke='%23F9F1DE' stroke-opacity='0.45' stroke-width='1.5'/%3E%3Cpath d='M18 20l10 24 6-14 6 14 10-24' fill='none' stroke='%23F9F1DE' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='32' cy='14' r='2.4' fill='%23F9F1DE'/%3E%3C/svg%3E">
+
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Great+Vibes&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=4">
+  <link rel="stylesheet" href="styles.css?v=5">
 </head>
 <body>
   <header class="site-header">
     <div class="container header-inner">
       <a href="#top" class="brand" aria-label="Vai Avanti home">
-        <span class="brand-mark" aria-hidden="true"></span>
+        <svg class="brand-crest" viewBox="0 0 40 40" width="34" height="34" aria-hidden="true">
+          <rect x="2" y="2" width="36" height="36" rx="10" fill="#5D1212"/>
+          <rect x="5.5" y="5.5" width="29" height="29" rx="7" fill="none" stroke="#F9F1DE" stroke-opacity="0.45" stroke-width="1"/>
+          <path d="M11 14l6 14 3-7.5L23 28l6-14" fill="none" stroke="#F9F1DE" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="20" cy="9.8" r="1.5" fill="#F9F1DE"/>
+        </svg>
         <span class="brand-wordmark">
           <span class="brand-script">Vai</span>
           <span class="brand-name">Avanti</span>
@@ -40,7 +57,7 @@
 
   <main id="top">
     <!-- Band 1: #5D1212 Burgundy — Editorial Split Hero -->
-    <section class="hero diamond-backdrop">
+    <section class="hero diamond-backdrop grain-surface">
       <div class="container hero-split">
         <div class="hero-copy">
           <p class="hero-eyebrow">
@@ -70,7 +87,7 @@
         </div>
 
         <div class="hero-visual">
-          <figure class="hero-frame">
+          <figure class="hero-frame" data-parallax="0.06">
             <img
               src="Images/Core%20Elements%20of%20a%20Brand%20Strategy%20(3).jpg"
               alt="Linguine all'astice served with rare Blue Lobster beside a candlelit coastal window"
@@ -88,7 +105,7 @@
     </section>
 
     <!-- Band 2: #F9F1DE Cream — About Us Staggered Coastal Editorial -->
-    <section id="about" class="section about" data-section="about">
+    <section id="about" class="section about grain-surface grain-surface--light" data-section="about">
       <div class="container about-editorial">
         <div class="about-copy reveal">
           <p class="eyebrow">Our Story</p>
@@ -124,7 +141,7 @@
           </div>
         </div>
 
-        <div class="about-collage reveal">
+        <div class="about-collage reveal" data-parallax="0.04">
           <figure class="collage-primary">
             <img
               src="Images/Core%20Elements%20of%20a%20Brand%20Strategy.jpg"
@@ -147,7 +164,7 @@
     </section>
 
     <!-- Band 3: #9C2020 Crimson — Meet Our Chefs Interactive Spotlight -->
-    <section id="chefs" class="section chefs-band" data-section="chefs">
+    <section id="chefs" class="section chefs-band grain-surface" data-section="chefs">
       <div class="container chefs-editorial">
         <div class="chefs-media reveal">
           <figure class="chef-portrait">
@@ -167,7 +184,8 @@
             <span class="heading-serif">Chefs</span>
           </h2>
 
-          <div class="chef-switcher" role="tablist" aria-label="Select a chef to read their culinary spotlight">
+          <div class="chef-switcher sliding-tabs" role="tablist" aria-label="Select a chef to read their culinary spotlight">
+            <span class="tab-glider" aria-hidden="true"></span>
             <button
               class="chef-tab is-active"
               type="button"
@@ -235,16 +253,77 @@
       </div>
     </section>
 
-    <!-- Band 4a: #F9F1DE Cream — Signature Dishes Tasting Showcase -->
-    <section id="signatures" class="section signatures-band" data-section="signatures">
+    <!-- Band 4a: #F9F1DE Cream — Signature Dishes & 5-Course Coastal Tasting -->
+    <section id="signatures" class="section signatures-band grain-surface grain-surface--light" data-section="signatures">
       <div class="container">
-        <div class="section-intro reveal">
-          <p class="eyebrow">From the Pass</p>
-          <h2 class="section-mixed-heading">
-            <span class="heading-script">Signature</span>
-            <span class="heading-serif">Dishes</span>
-          </h2>
-          <p class="section-lead">Three defining plates from our kitchen, crafted around rare coastal harvests, heritage Neapolitan technique, and seasonal truffles.</p>
+        <div class="signatures-top reveal">
+          <div class="section-intro">
+            <p class="eyebrow">From the Pass</p>
+            <h2 class="section-mixed-heading">
+              <span class="heading-script">Signature</span>
+              <span class="heading-serif">Dishes</span>
+            </h2>
+            <p class="section-lead">Three defining plates from our kitchen, crafted around rare coastal harvests, heritage Neapolitan technique, and seasonal truffles.</p>
+          </div>
+
+          <button type="button" class="btn btn-outline-crimson" id="toggle-tasting" aria-expanded="false" aria-controls="tasting-drawer">
+            5-Course Coastal Tasting Menu
+          </button>
+        </div>
+
+        <!-- Expandable 5-Course Coastal Tasting Menu -->
+        <div class="tasting-drawer" id="tasting-drawer" hidden>
+          <div class="tasting-drawer-inner">
+            <div class="tasting-drawer-head">
+              <div>
+                <p class="eyebrow">Chef's Degustation &middot; &#8377;6,800 per guest</p>
+                <h3>Five Courses by the Arabian Sea</h3>
+              </div>
+              <button type="button" class="btn btn-crimson" id="reserve-tasting-btn">Reserve with Tasting Menu</button>
+            </div>
+            <ol class="degustation-list">
+              <li>
+                <span class="course-num">I</span>
+                <div>
+                  <strong>Crudo di Capesante</strong>
+                  <span>Chilled sea scallops, Sicilian blood orange oil &amp; fennel pollen</span>
+                </div>
+                <em>Pairing: Franciacorta Sat&egrave;n</em>
+              </li>
+              <li>
+                <span class="course-num">II</span>
+                <div>
+                  <strong>Ravioli Ricotta e Spinaci al Tartufo</strong>
+                  <span>Handcrafted spinach-ricotta pasta, black truffle cream &amp; aged Parmigiano</span>
+                </div>
+                <em>Pairing: Langhe Chardonnay</em>
+              </li>
+              <li>
+                <span class="course-num">III</span>
+                <div>
+                  <strong>Linguine all'astice</strong>
+                  <span>Exceptionally rare 1-in-2-million wild Blue Lobster &amp; San Marzano emulsion</span>
+                </div>
+                <em>Pairing: Sicilian Etna Bianco</em>
+              </li>
+              <li>
+                <span class="course-num">IV</span>
+                <div>
+                  <strong>Branzino al Forno</strong>
+                  <span>Oven-roasted Mediterranean sea bass, capers &amp; Amalfi lemon herb oil</span>
+                </div>
+                <em>Pairing: Vermentino di Sardegna</em>
+              </li>
+              <li>
+                <span class="course-num">V</span>
+                <div>
+                  <strong>Tiramis&ugrave; della Casa &amp; Espresso</strong>
+                  <span>Espresso-soaked savoiardi, mascarpone cream &amp; dark cocoa</span>
+                </div>
+                <em>Pairing: Amalfi Citrus Spritz (Zero-Proof)</em>
+              </li>
+            </ol>
+          </div>
         </div>
 
         <div class="tasting-grid">
@@ -261,8 +340,13 @@
             <div class="tasting-body">
               <h3>Linguine all'astice</h3>
               <p>Exclusively featuring the exceptionally rare Blue Lobster, found in just 1 in 2 million.</p>
+              <div class="tasting-actions">
+                <button type="button" class="shortlist-btn" data-shortlist-dish="Linguine all'astice (Blue Lobster pre-order)" aria-pressed="false">
+                  + Add to Evening Notes
+                </button>
+              </div>
               <div class="tasting-footer">
-                <span class="tasting-course">Primi &amp; Seafood</span>
+                <span class="tasting-course">Pair: Etna Bianco</span>
                 <a href="#menu" class="menu-jump" data-jump-category="primi" data-jump-dish="menu-linguine">View in Menu &rarr;</a>
               </div>
             </div>
@@ -281,8 +365,13 @@
             <div class="tasting-body">
               <h3>Pizza Mastunicola</h3>
               <p>Traditionally prepared with rendered pork lard (strutto) instead of olive oil or tomato sauce.</p>
+              <div class="tasting-actions">
+                <button type="button" class="shortlist-btn" data-shortlist-dish="Pizza Mastunicola" aria-pressed="false">
+                  + Add to Evening Notes
+                </button>
+              </div>
               <div class="tasting-footer">
-                <span class="tasting-course">Artisanal Pizze</span>
+                <span class="tasting-course">Pair: Franciacorta Brut</span>
                 <a href="#menu" class="menu-jump" data-jump-category="primi" data-jump-dish="menu-pizza">View in Menu &rarr;</a>
               </div>
             </div>
@@ -301,35 +390,63 @@
             <div class="tasting-body">
               <h3>Ravioli Ricotta e Spinaci al Tartufo</h3>
               <p>Handcrafted ricotta and spinach ravioli, finished with a luxurious truffle cream sauce and aged Parmigiano or Pecorino Romano.</p>
+              <div class="tasting-actions">
+                <button type="button" class="shortlist-btn" data-shortlist-dish="Ravioli Ricotta e Spinaci al Tartufo" aria-pressed="false">
+                  + Add to Evening Notes
+                </button>
+              </div>
               <div class="tasting-footer">
-                <span class="tasting-course">Handmade Pasta</span>
+                <span class="tasting-course">Pair: Barbaresco / Pinot Nero</span>
                 <a href="#menu" class="menu-jump" data-jump-category="primi" data-jump-dish="menu-ravioli">View in Menu &rarr;</a>
               </div>
             </div>
           </article>
         </div>
+
+        <!-- Live Evening Shortlist Banner (shown when dishes are selected) -->
+        <div class="shortlist-banner" id="shortlist-banner" hidden>
+          <div class="shortlist-info">
+            <strong id="shortlist-count">0 dishes selected</strong>
+            <span id="shortlist-items"></span>
+          </div>
+          <div class="shortlist-actions">
+            <button type="button" class="btn btn-crimson" id="shortlist-reserve-btn">Pre-Order with Reservation</button>
+            <button type="button" class="btn btn-outline-crimson" id="shortlist-clear-btn">Clear</button>
+          </div>
+        </div>
       </div>
     </section>
 
-    <!-- Band 4b: Soft Cream Surface — Complete Filterable Menu -->
+    <!-- Band 4b: Soft Warm Cream Surface — Complete Filterable & Searchable Menu -->
     <section id="menu" class="section menu-band" data-section="menu">
       <div class="container">
         <div class="menu-header reveal">
           <div>
             <p class="eyebrow">The Complete Menu</p>
             <h2 class="menu-heading">Crafted for every course</h2>
-            <p class="section-lead">Browse all courses or filter by dietary preference and chef signatures.</p>
+            <p class="section-lead">Search ingredients, filter by dietary preference, or add dishes to your evening pre-order notes.</p>
           </div>
           <button type="button" class="btn btn-crimson" data-open-reserve>Book a Table</button>
         </div>
 
         <div class="menu-controls reveal">
-          <div class="menu-tabs" role="tablist" aria-label="Menu categories">
-            <button class="menu-tab is-active" type="button" role="tab" aria-selected="true" data-category="all">All Courses</button>
-            <button class="menu-tab" type="button" role="tab" aria-selected="false" data-category="antipasti">Antipasti</button>
-            <button class="menu-tab" type="button" role="tab" aria-selected="false" data-category="primi">Primi &amp; Pizze</button>
-            <button class="menu-tab" type="button" role="tab" aria-selected="false" data-category="secondi">Secondi</button>
-            <button class="menu-tab" type="button" role="tab" aria-selected="false" data-category="dolci">Dolci &amp; Drinks</button>
+          <div class="menu-top-controls">
+            <div class="menu-tabs sliding-tabs" role="tablist" aria-label="Menu categories">
+              <span class="tab-glider" aria-hidden="true"></span>
+              <button class="menu-tab is-active" type="button" role="tab" aria-selected="true" data-category="all">All Courses</button>
+              <button class="menu-tab" type="button" role="tab" aria-selected="false" data-category="antipasti">Antipasti</button>
+              <button class="menu-tab" type="button" role="tab" aria-selected="false" data-category="primi">Primi &amp; Pizze</button>
+              <button class="menu-tab" type="button" role="tab" aria-selected="false" data-category="secondi">Secondi</button>
+              <button class="menu-tab" type="button" role="tab" aria-selected="false" data-category="dolci">Dolci &amp; Drinks</button>
+            </div>
+
+            <label class="menu-search" aria-label="Search menu dishes">
+              <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                <circle cx="11" cy="11" r="7"/>
+                <path d="M20 20l-3.5-3.5"/>
+              </svg>
+              <input type="search" id="menu-search-input" placeholder="Search lobster, truffle, basil...">
+            </label>
           </div>
 
           <div class="dietary-filters" role="group" aria-label="Dietary and highlight filters">
@@ -341,14 +458,17 @@
         </div>
 
         <div class="menu-grid" id="menu-grid">
-          <!-- Antipasti -->
+          <!-- Antipasti (6) -->
           <article class="menu-item" data-category="antipasti" data-tags="vegetarian">
             <div class="menu-item-head">
               <h3>Bruschetta al Pomodoro</h3>
               <span class="price">&#8377;950</span>
             </div>
             <p>Grilled sourdough rubbed with garlic, topped with marinated heirloom tomatoes, basil, and extra virgin olive oil.</p>
-            <div class="item-tags"><span class="tag">Antipasti</span><span class="tag tag--veg">Vegetarian</span></div>
+            <div class="item-footer">
+              <div class="item-tags"><span class="tag">Antipasti</span><span class="tag tag--veg">Vegetarian</span></div>
+              <span class="pairing-note">Pair: Prosecco Superiore</span>
+            </div>
           </article>
 
           <article class="menu-item" data-category="antipasti" data-tags="vegetarian">
@@ -357,7 +477,10 @@
               <span class="price">&#8377;1,350</span>
             </div>
             <p>Creamy Pugliese burrata with charred sweet yellow and red peppers, aged balsamic, and toasted pine nuts.</p>
-            <div class="item-tags"><span class="tag">Antipasti</span><span class="tag tag--veg">Vegetarian</span></div>
+            <div class="item-footer">
+              <div class="item-tags"><span class="tag">Antipasti</span><span class="tag tag--veg">Vegetarian</span></div>
+              <span class="pairing-note">Pair: Pinot Grigio Ramato</span>
+            </div>
           </article>
 
           <article class="menu-item" data-category="antipasti" data-tags="vegetarian">
@@ -366,7 +489,10 @@
               <span class="price">&#8377;1,150</span>
             </div>
             <p>Crisp saffron risotto bites filled with molten mozzarella, served over warm San Marzano marinara.</p>
-            <div class="item-tags"><span class="tag">Antipasti</span><span class="tag tag--veg">Vegetarian</span></div>
+            <div class="item-footer">
+              <div class="item-tags"><span class="tag">Antipasti</span><span class="tag tag--veg">Vegetarian</span></div>
+              <span class="pairing-note">Pair: Blood Orange Soda</span>
+            </div>
           </article>
 
           <article class="menu-item" data-category="antipasti" data-tags="seafood">
@@ -375,7 +501,10 @@
               <span class="price">&#8377;1,450</span>
             </div>
             <p>Lightly dusted tender squid fried golden, finished with sea salt, parsley, and roasted lemon aioli.</p>
-            <div class="item-tags"><span class="tag">Antipasti</span><span class="tag tag--sea">Seafood</span></div>
+            <div class="item-footer">
+              <div class="item-tags"><span class="tag">Antipasti</span><span class="tag tag--sea">Seafood</span></div>
+              <span class="pairing-note">Pair: Amalfi Citrus Spritz</span>
+            </div>
           </article>
 
           <article class="menu-item" data-category="antipasti" data-tags="seafood">
@@ -384,7 +513,10 @@
               <span class="price">&#8377;1,750</span>
             </div>
             <p>Chilled hand-dived sea scallops dressed with Sicilian blood orange oil, fennel pollen, and micro-basil.</p>
-            <div class="item-tags"><span class="tag">Antipasti</span><span class="tag tag--sea">Seafood</span></div>
+            <div class="item-footer">
+              <div class="item-tags"><span class="tag">Antipasti</span><span class="tag tag--sea">Seafood</span></div>
+              <span class="pairing-note">Pair: Franciacorta Sat&egrave;n</span>
+            </div>
           </article>
 
           <article class="menu-item" data-category="antipasti" data-tags="vegetarian">
@@ -393,17 +525,23 @@
               <span class="price">&#8377;1,550</span>
             </div>
             <p>Paper-thin king oyster mushrooms layered with wild rocket, 24-month Parmigiano, and black truffle oil.</p>
-            <div class="item-tags"><span class="tag">Antipasti</span><span class="tag tag--veg">Vegetarian</span></div>
+            <div class="item-footer">
+              <div class="item-tags"><span class="tag">Antipasti</span><span class="tag tag--veg">Vegetarian</span></div>
+              <span class="pairing-note">Pair: Dolcetto d'Alba</span>
+            </div>
           </article>
 
-          <!-- Primi & Pizze -->
+          <!-- Primi & Pizze (10) -->
           <article id="menu-linguine" class="menu-item menu-item--signature" data-category="primi" data-tags="signature seafood">
             <div class="menu-item-head">
               <h3>Linguine all'astice</h3>
               <span class="price">Seasonal</span>
             </div>
             <p>Exclusively featuring the exceptionally rare Blue Lobster, found in just 1 in 2 million.</p>
-            <div class="item-tags"><span class="tag tag--sig">Chef's Signature</span><span class="tag tag--sea">Seafood</span></div>
+            <div class="item-footer">
+              <div class="item-tags"><span class="tag tag--sig">Chef's Signature</span><span class="tag tag--sea">Seafood</span></div>
+              <button type="button" class="mini-shortlist" data-shortlist-dish="Linguine all'astice (Blue Lobster pre-order)" aria-pressed="false">+ Pre-Order</button>
+            </div>
           </article>
 
           <article id="menu-ravioli" class="menu-item menu-item--signature" data-category="primi" data-tags="signature vegetarian">
@@ -412,7 +550,10 @@
               <span class="price">&#8377;2,450</span>
             </div>
             <p>Handcrafted ricotta and spinach ravioli, finished with a luxurious truffle cream sauce and aged Parmigiano or Pecorino Romano.</p>
-            <div class="item-tags"><span class="tag tag--sig">Chef's Signature</span><span class="tag tag--veg">Vegetarian</span></div>
+            <div class="item-footer">
+              <div class="item-tags"><span class="tag tag--sig">Chef's Signature</span><span class="tag tag--veg">Vegetarian</span></div>
+              <button type="button" class="mini-shortlist" data-shortlist-dish="Ravioli Ricotta e Spinaci al Tartufo" aria-pressed="false">+ Pre-Order</button>
+            </div>
           </article>
 
           <article id="menu-pizza" class="menu-item menu-item--signature" data-category="primi" data-tags="signature">
@@ -421,7 +562,10 @@
               <span class="price">&#8377;1,650</span>
             </div>
             <p>Traditionally prepared with rendered pork lard (strutto) instead of olive oil or tomato sauce.</p>
-            <div class="item-tags"><span class="tag tag--sig">Chef's Signature</span><span class="tag">Artisanal Pizze</span></div>
+            <div class="item-footer">
+              <div class="item-tags"><span class="tag tag--sig">Chef's Signature</span><span class="tag">Artisanal Pizze</span></div>
+              <button type="button" class="mini-shortlist" data-shortlist-dish="Pizza Mastunicola" aria-pressed="false">+ Pre-Order</button>
+            </div>
           </article>
 
           <article class="menu-item" data-category="primi" data-tags="">
@@ -430,7 +574,10 @@
               <span class="price">&#8377;1,950</span>
             </div>
             <p>Fresh egg ribbons tossed in a slow-braised beef and pork tomato rag&ugrave; finished with 24-month Parmigiano-Reggiano.</p>
-            <div class="item-tags"><span class="tag">Primi</span></div>
+            <div class="item-footer">
+              <div class="item-tags"><span class="tag">Primi</span></div>
+              <span class="pairing-note">Pair: Chianti Classico</span>
+            </div>
           </article>
 
           <article class="menu-item" data-category="primi" data-tags="vegetarian">
@@ -439,7 +586,10 @@
               <span class="price">&#8377;1,650</span>
             </div>
             <p>Amalfi-inspired lemon butter emulsion, cracked black pepper, sweet garlic, and fresh basil leaves.</p>
-            <div class="item-tags"><span class="tag">Primi</span><span class="tag tag--veg">Vegetarian</span></div>
+            <div class="item-footer">
+              <div class="item-tags"><span class="tag">Primi</span><span class="tag tag--veg">Vegetarian</span></div>
+              <span class="pairing-note">Pair: Fiano di Avellino</span>
+            </div>
           </article>
 
           <article class="menu-item" data-category="primi" data-tags="vegetarian">
@@ -448,7 +598,10 @@
               <span class="price">&#8377;1,850</span>
             </div>
             <p>Bronze-die rigatoni in a velvety tomato-cream sauce with Calabrian chili warmth and shallots.</p>
-            <div class="item-tags"><span class="tag">Primi</span><span class="tag tag--veg">Vegetarian</span></div>
+            <div class="item-footer">
+              <div class="item-tags"><span class="tag">Primi</span><span class="tag tag--veg">Vegetarian</span></div>
+              <span class="pairing-note">Pair: Valpolicella Ripasso</span>
+            </div>
           </article>
 
           <article class="menu-item" data-category="primi" data-tags="vegetarian">
@@ -457,7 +610,10 @@
               <span class="price">&#8377;2,100</span>
             </div>
             <p>Carnaroli rice simmered with roasted cremini and porcini mushrooms, thyme, and white wine.</p>
-            <div class="item-tags"><span class="tag">Primi</span><span class="tag tag--veg">Vegetarian</span></div>
+            <div class="item-footer">
+              <div class="item-tags"><span class="tag">Primi</span><span class="tag tag--veg">Vegetarian</span></div>
+              <span class="pairing-note">Pair: Langhe Nebbiolo</span>
+            </div>
           </article>
 
           <article class="menu-item" data-category="primi" data-tags="vegetarian">
@@ -466,7 +622,10 @@
               <span class="price">&#8377;2,050</span>
             </div>
             <p>Hand-rolled tonnarelli emulsified with aged Pecorino Romano, cracked black pepper, and shaved truffle.</p>
-            <div class="item-tags"><span class="tag">Primi</span><span class="tag tag--veg">Vegetarian</span></div>
+            <div class="item-footer">
+              <div class="item-tags"><span class="tag">Primi</span><span class="tag tag--veg">Vegetarian</span></div>
+              <span class="pairing-note">Pair: Soave Classico</span>
+            </div>
           </article>
 
           <article class="menu-item" data-category="primi" data-tags="vegetarian">
@@ -475,7 +634,10 @@
               <span class="price">&#8377;1,750</span>
             </div>
             <p>Pillowy house-made potato gnocchi baked in San Marzano passata with fior di latte and sweet basil.</p>
-            <div class="item-tags"><span class="tag">Primi</span><span class="tag tag--veg">Vegetarian</span></div>
+            <div class="item-footer">
+              <div class="item-tags"><span class="tag">Primi</span><span class="tag tag--veg">Vegetarian</span></div>
+              <span class="pairing-note">Pair: Barbera d'Asti</span>
+            </div>
           </article>
 
           <article class="menu-item" data-category="primi" data-tags="seafood">
@@ -484,17 +646,23 @@
               <span class="price">&#8377;2,250</span>
             </div>
             <p>Coastal Manila clams saut&eacute;ed with sweet garlic, Calabrian chili flakes, white wine, and parsley.</p>
-            <div class="item-tags"><span class="tag">Primi</span><span class="tag tag--sea">Seafood</span></div>
+            <div class="item-footer">
+              <div class="item-tags"><span class="tag">Primi</span><span class="tag tag--sea">Seafood</span></div>
+              <span class="pairing-note">Pair: Vermentino di Gallura</span>
+            </div>
           </article>
 
-          <!-- Secondi -->
+          <!-- Secondi (6) -->
           <article class="menu-item" data-category="secondi" data-tags="">
             <div class="menu-item-head">
               <h3>Pollo alla Parmigiana</h3>
               <span class="price">&#8377;2,250</span>
             </div>
             <p>Crisp breaded chicken cutlet baked with bright tomato passata, fresh mozzarella, and sweet basil.</p>
-            <div class="item-tags"><span class="tag">Secondi</span></div>
+            <div class="item-footer">
+              <div class="item-tags"><span class="tag">Secondi</span></div>
+              <span class="pairing-note">Pair: Sangiovese</span>
+            </div>
           </article>
 
           <article class="menu-item" data-category="secondi" data-tags="seafood">
@@ -503,7 +671,10 @@
               <span class="price">&#8377;2,850</span>
             </div>
             <p>Oven-roasted Mediterranean sea bass with blistered cherry tomatoes, capers, olives, and lemon herb oil.</p>
-            <div class="item-tags"><span class="tag">Secondi</span><span class="tag tag--sea">Seafood</span></div>
+            <div class="item-footer">
+              <div class="item-tags"><span class="tag">Secondi</span><span class="tag tag--sea">Seafood</span></div>
+              <span class="pairing-note">Pair: Sicilian Etna Bianco</span>
+            </div>
           </article>
 
           <article class="menu-item" data-category="secondi" data-tags="vegetarian">
@@ -512,7 +683,10 @@
               <span class="price">&#8377;1,850</span>
             </div>
             <p>Layered roasted eggplant, rich tomato sauce, basil, and melted fior di latte baked until bubbling.</p>
-            <div class="item-tags"><span class="tag">Secondi</span><span class="tag tag--veg">Vegetarian</span></div>
+            <div class="item-footer">
+              <div class="item-tags"><span class="tag">Secondi</span><span class="tag tag--veg">Vegetarian</span></div>
+              <span class="pairing-note">Pair: Nero d'Avola</span>
+            </div>
           </article>
 
           <article class="menu-item" data-category="secondi" data-tags="">
@@ -521,7 +695,10 @@
               <span class="price">&#8377;2,550</span>
             </div>
             <p>Pan-seared medallions wrapped with prosciutto and fresh sage in a golden white wine reduction.</p>
-            <div class="item-tags"><span class="tag">Secondi</span></div>
+            <div class="item-footer">
+              <div class="item-tags"><span class="tag">Secondi</span></div>
+              <span class="pairing-note">Pair: Frascati Superiore</span>
+            </div>
           </article>
 
           <article class="menu-item" data-category="secondi" data-tags="">
@@ -530,7 +707,10 @@
               <span class="price">&#8377;2,950</span>
             </div>
             <p>Herb-crusted bone-in tenderloin cutlet pan-fried in clarified butter with charred lemon and wild rocket.</p>
-            <div class="item-tags"><span class="tag">Secondi</span></div>
+            <div class="item-footer">
+              <div class="item-tags"><span class="tag">Secondi</span></div>
+              <span class="pairing-note">Pair: Barolo DOCG</span>
+            </div>
           </article>
 
           <article class="menu-item" data-category="secondi" data-tags="seafood">
@@ -539,17 +719,23 @@
               <span class="price">&#8377;2,750</span>
             </div>
             <p>Char-grilled jumbo coastal tiger prawns glazed in garlic-herb butter, chili oil, and grilled sourdough.</p>
-            <div class="item-tags"><span class="tag">Secondi</span><span class="tag tag--sea">Seafood</span></div>
+            <div class="item-footer">
+              <div class="item-tags"><span class="tag">Secondi</span><span class="tag tag--sea">Seafood</span></div>
+              <span class="pairing-note">Pair: Greco di Tufo</span>
+            </div>
           </article>
 
-          <!-- Dolci & Drinks -->
+          <!-- Dolci & Drinks (6) -->
           <article class="menu-item" data-category="dolci" data-tags="vegetarian">
             <div class="menu-item-head">
               <h3>Tiramis&ugrave; della Casa</h3>
               <span class="price">&#8377;950</span>
             </div>
             <p>Espresso-soaked savoiardi layered with whipped mascarpone cream and dusted with dark cocoa.</p>
-            <div class="item-tags"><span class="tag">Dolci</span><span class="tag tag--veg">Vegetarian</span></div>
+            <div class="item-footer">
+              <div class="item-tags"><span class="tag">Dolci</span><span class="tag tag--veg">Vegetarian</span></div>
+              <span class="pairing-note">Pair: Dark-Roast Espresso</span>
+            </div>
           </article>
 
           <article class="menu-item" data-category="dolci" data-tags="vegetarian">
@@ -558,7 +744,10 @@
               <span class="price">&#8377;850</span>
             </div>
             <p>Tender olive oil lemon cake served with lightly sweetened ricotta cream and candied zest.</p>
-            <div class="item-tags"><span class="tag">Dolci</span><span class="tag tag--veg">Vegetarian</span></div>
+            <div class="item-footer">
+              <div class="item-tags"><span class="tag">Dolci</span><span class="tag tag--veg">Vegetarian</span></div>
+              <span class="pairing-note">Pair: Moscato d'Asti</span>
+            </div>
           </article>
 
           <article class="menu-item" data-category="dolci" data-tags="vegetarian">
@@ -567,7 +756,10 @@
               <span class="price">&#8377;550</span>
             </div>
             <p>Sparkling mineral water with Sicilian blood orange juice and a sprig of fresh rosemary.</p>
-            <div class="item-tags"><span class="tag">Beverage</span><span class="tag tag--veg">Vegetarian</span></div>
+            <div class="item-footer">
+              <div class="item-tags"><span class="tag">Beverage</span><span class="tag tag--veg">Vegetarian</span></div>
+              <span class="pairing-note">Zero-Proof Craft</span>
+            </div>
           </article>
 
           <article class="menu-item" data-category="dolci" data-tags="vegetarian">
@@ -576,7 +768,10 @@
               <span class="price">&#8377;420</span>
             </div>
             <p>Traditional dark-roast Italian espresso pulled fresh to order.</p>
-            <div class="item-tags"><span class="tag">Beverage</span><span class="tag tag--veg">Vegetarian</span></div>
+            <div class="item-footer">
+              <div class="item-tags"><span class="tag">Beverage</span><span class="tag tag--veg">Vegetarian</span></div>
+              <span class="pairing-note">100% Arabica Roast</span>
+            </div>
           </article>
 
           <article class="menu-item" data-category="dolci" data-tags="vegetarian">
@@ -585,7 +780,10 @@
               <span class="price">&#8377;890</span>
             </div>
             <p>Silky Madagascar vanilla bean panna cotta topped with macerated berries and aged Modena balsamic.</p>
-            <div class="item-tags"><span class="tag">Dolci</span><span class="tag tag--veg">Vegetarian</span></div>
+            <div class="item-footer">
+              <div class="item-tags"><span class="tag">Dolci</span><span class="tag tag--veg">Vegetarian</span></div>
+              <span class="pairing-note">Pair: Passito di Pantelleria</span>
+            </div>
           </article>
 
           <article class="menu-item" data-category="dolci" data-tags="vegetarian">
@@ -594,19 +792,22 @@
               <span class="price">&#8377;650</span>
             </div>
             <p>Chilled sparkling mineral water infused with Amalfi lemon zest, botanical bitter citrus, and rosemary.</p>
-            <div class="item-tags"><span class="tag">Beverage</span><span class="tag tag--veg">Vegetarian</span></div>
+            <div class="item-footer">
+              <div class="item-tags"><span class="tag">Beverage</span><span class="tag tag--veg">Vegetarian</span></div>
+              <span class="pairing-note">Zero-Proof Aperitivo</span>
+            </div>
           </article>
         </div>
 
         <div class="menu-empty" id="menu-empty" hidden>
-          <p>No dishes match that combination of course and dietary filter.</p>
+          <p>No dishes match your current search or filter selection.</p>
           <button type="button" class="btn btn-crimson" id="reset-menu-filters">Show All Dishes</button>
         </div>
       </div>
     </section>
 
-    <!-- Band 5: #5D1212 Burgundy — Visit Us & Thank You -->
-    <section id="visit" class="section outro diamond-backdrop" data-section="visit">
+    <!-- Band 5: #5D1212 Burgundy — Visit Us, Marine Drive Map & Thank You -->
+    <section id="visit" class="section outro diamond-backdrop grain-surface" data-section="visit">
       <div class="container outro-layout">
         <div class="outro-message reveal">
           <p class="hero-eyebrow">Visit Us in SoBo</p>
@@ -619,49 +820,90 @@
           </p>
           <div class="outro-actions">
             <button type="button" class="btn btn-cream" data-open-reserve>Reserve Your Table</button>
+            <button type="button" class="btn btn-outline-cream" id="open-private-dining">Inquire Private Dining (Up to 14)</button>
+          </div>
+        </div>
+
+        <div class="visit-card visit-grid reveal">
+          <div class="visit-info-col">
+            <div class="visit-details">
+              <div>
+                <h3>Location</h3>
+                <p>Marine Drive, South Mumbai (SoBo)<br>Mumbai, Maharashtra 400020</p>
+              </div>
+              <div>
+                <h3>Dining Hours</h3>
+                <p>Tue – Thu: 5:00 PM – 10:30 PM<br>Fri – Sun: 12:30 PM – 11:30 PM<br>Monday: Closed</p>
+              </div>
+              <div>
+                <h3>Reservations &amp; Concierge</h3>
+                <p>
+                  <a href="tel:+912255501428">+91 22 5550 1428</a><br>
+                  <a href="mailto:reservations@vaiavanti.example">reservations@vaiavanti.example</a>
+                </p>
+              </div>
+            </div>
+
+            <div class="dining-notes">
+              <div class="note-item">
+                <strong>Dress Code</strong>
+                <span>Smart Elegant</span>
+              </div>
+              <div class="note-item">
+                <strong>Valet Parking</strong>
+                <span>Complimentary on Marine Drive</span>
+              </div>
+              <div class="note-item">
+                <strong>Private Dining</strong>
+                <span>Coastal alcove for up to 14 guests</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Styled Burgundy & Cream Marine Drive Promenade Map Card -->
+          <div class="map-card">
+            <svg class="sobo-map" viewBox="0 0 360 220" role="img" aria-label="Stylised map of Marine Drive, South Mumbai showing Vai Avanti overlooking the Arabian Sea">
+              <rect width="360" height="220" rx="16" fill="#5D1212"/>
+              <!-- Arabian Sea subtle waves -->
+              <path d="M0 0 H210 C175 62, 168 128, 224 220 H0 Z" fill="#4A0E0E"/>
+              <path d="M28 52 Q56 44 84 52 T140 52" fill="none" stroke="#F9F1DE" stroke-opacity="0.16" stroke-width="1.4"/>
+              <path d="M18 118 Q48 110 78 118 T138 118" fill="none" stroke="#F9F1DE" stroke-opacity="0.14" stroke-width="1.4"/>
+              <path d="M36 168 Q68 160 100 168 T156 168" fill="none" stroke="#F9F1DE" stroke-opacity="0.12" stroke-width="1.4"/>
+
+              <!-- South Mumbai grid streets -->
+              <path d="M214 54 L344 48 M206 106 L346 102 M214 156 L344 162 M268 18 L272 204 M314 22 L318 202" stroke="#F9F1DE" stroke-opacity="0.14" stroke-width="1.2"/>
+
+              <!-- Iconic curved Marine Drive Promenade (Queen's Necklace) -->
+              <path d="M218 6 C178 68, 174 134, 232 214" fill="none" stroke="#F9F1DE" stroke-width="5" stroke-opacity="0.28" stroke-linecap="round"/>
+              <path d="M218 6 C178 68, 174 134, 232 214" fill="none" stroke="#F9F1DE" stroke-width="1.6" stroke-dasharray="5 4" stroke-opacity="0.72"/>
+
+              <!-- Necklace Streetlights -->
+              <circle cx="204" cy="30" r="2" fill="#F9F1DE" fill-opacity="0.7"/>
+              <circle cx="192" cy="64" r="2" fill="#F9F1DE" fill-opacity="0.7"/>
+              <circle cx="187" cy="96" r="2" fill="#F9F1DE" fill-opacity="0.7"/>
+              <circle cx="194" cy="134" r="2" fill="#F9F1DE" fill-opacity="0.7"/>
+              <circle cx="212" cy="174" r="2" fill="#F9F1DE" fill-opacity="0.7"/>
+
+              <!-- Labels -->
+              <text x="24" y="30" fill="#F9F1DE" fill-opacity="0.6" font-size="9" font-weight="700" letter-spacing="1.6">ARABIAN SEA</text>
+              <text x="234" y="34" fill="#F9F1DE" fill-opacity="0.58" font-size="8" font-weight="600" letter-spacing="1">CHURCHGATE</text>
+              <text x="238" y="196" fill="#F9F1DE" fill-opacity="0.58" font-size="8" font-weight="600" letter-spacing="1">NARIMAN POINT</text>
+
+              <!-- Vai Avanti Pulsing Pin -->
+              <circle class="map-pulse" cx="198" cy="108" r="16" fill="#9C2020" fill-opacity="0.45"/>
+              <circle cx="198" cy="108" r="7" fill="#F9F1DE" stroke="#9C2020" stroke-width="2.5"/>
+              <rect x="212" y="92" width="114" height="30" rx="8" fill="#F9F1DE"/>
+              <text x="222" y="106" fill="#9C2020" font-size="10" font-weight="700">Vai Avanti</text>
+              <text x="222" y="117" fill="#5C2929" font-size="8" font-weight="600">Marine Drive Promenade</text>
+            </svg>
             <a
               href="https://maps.google.com/?q=Marine+Drive+Mumbai"
               target="_blank"
               rel="noopener noreferrer"
-              class="btn btn-outline-cream"
+              class="map-directions-link"
             >
-              Get Directions to Marine Drive &nearr;
+              Open Marine Drive in Google Maps &nearr;
             </a>
-          </div>
-        </div>
-
-        <div class="visit-card reveal">
-          <div class="visit-details">
-            <div>
-              <h3>Location</h3>
-              <p>Marine Drive, South Mumbai (SoBo)<br>Mumbai, Maharashtra 400020</p>
-            </div>
-            <div>
-              <h3>Dining Hours</h3>
-              <p>Tue – Thu: 5:00 PM – 10:30 PM<br>Fri – Sun: 12:30 PM – 11:30 PM<br>Monday: Closed</p>
-            </div>
-            <div>
-              <h3>Reservations &amp; Concierge</h3>
-              <p>
-                <a href="tel:+912255501428">+91 22 5550 1428</a><br>
-                <a href="mailto:reservations@vaiavanti.example">reservations@vaiavanti.example</a>
-              </p>
-            </div>
-          </div>
-
-          <div class="dining-notes">
-            <div class="note-item">
-              <strong>Dress Code</strong>
-              <span>Smart Elegant</span>
-            </div>
-            <div class="note-item">
-              <strong>Valet Parking</strong>
-              <span>Complimentary on Marine Drive</span>
-            </div>
-            <div class="note-item">
-              <strong>Private Dining</strong>
-              <span>Intimate alcove for up to 14 guests</span>
-            </div>
           </div>
         </div>
       </div>
@@ -684,7 +926,7 @@
     <button type="button" class="mobile-bar-cta" data-open-reserve>Reserve a Table</button>
   </div>
 
-  <!-- Interactive Reserve a Table Modal with Minimalistic Floor Plan -->
+  <!-- Interactive Reserve a Table Modal with Curved SVG Floor Plan & Private Dining -->
   <div class="modal" id="reserve-modal" hidden role="dialog" aria-modal="true" aria-labelledby="reserve-title">
     <div class="modal-dialog">
       <button class="modal-close" type="button" id="close-reserve" aria-label="Close reservation dialog">
@@ -698,7 +940,17 @@
         <div class="modal-header">
           <p class="eyebrow">Marine Drive &middot; South Mumbai</p>
           <h2 id="reserve-title">Reserve a Table</h2>
-          <p class="modal-subtitle">Select your preferred table on our architectural floor plan and choose your evening slot.</p>
+          <p class="modal-subtitle">Choose regular dining or our private coastal alcove, then pick your preferred table on the floor plan.</p>
+
+          <!-- Dining Mode Toggle: Main Dining vs Private Dining (Up to 14) -->
+          <div class="booking-mode-toggle" role="group" aria-label="Dining experience type">
+            <button type="button" class="mode-btn is-active" data-booking-mode="standard" aria-pressed="true">
+              Main Dining (1&ndash;6 Guests)
+            </button>
+            <button type="button" class="mode-btn" data-booking-mode="private" aria-pressed="false">
+              Private Dining Alcove (7&ndash;14 Guests)
+            </button>
+          </div>
         </div>
 
         <div class="reserve-layout">
@@ -710,116 +962,148 @@
               <span><i class="legend-dot legend-dot--taken"></i>Booked</span>
             </div>
 
-            <div class="floorplan" aria-label="Minimalistic curved restaurant floor plan">
-              <svg class="floorplan-svg" viewBox="0 0 440 430" role="group" aria-label="Interactive dining room seating layout">
-                <!-- Gentle Marine Drive coastline arc outside window -->
-                <path class="fp-sea-wave" d="M 38 42 Q 220 -2 402 42" fill="none"/>
-                <text class="fp-zone-title" x="220" y="24" text-anchor="middle">MARINE DRIVE &middot; SEA-FACING WINDOWS</text>
+            <div class="floorplan-stage">
+              <div class="floorplan-tooltip" id="floorplan-tooltip" hidden></div>
 
-                <!-- Curved architectural room boundary -->
-                <path class="fp-room-shell" d="M 26 74 Q 220 18 414 74 L 414 388 Q 414 406 396 406 L 44 406 Q 26 406 26 388 Z"/>
+              <div class="floorplan" aria-label="Minimalistic curved restaurant floor plan">
+                <svg class="floorplan-svg" viewBox="0 0 440 430" role="group" aria-label="Interactive dining room seating layout">
+                  <!-- Gentle Marine Drive coastline arc outside window -->
+                  <path class="fp-sea-wave" d="M 38 42 Q 220 -2 402 42" fill="none"/>
+                  <text class="fp-zone-title" x="220" y="24" text-anchor="middle">MARINE DRIVE &middot; SEA-FACING WINDOWS</text>
 
-                <!-- Curved bay window mullion dashes -->
-                <path class="fp-window-arc" d="M 42 78 Q 220 26 398 78" fill="none"/>
+                  <!-- Curved architectural room boundary -->
+                  <path class="fp-room-shell" d="M 26 74 Q 220 18 414 74 L 414 388 Q 414 406 396 406 L 44 406 Q 26 406 26 388 Z"/>
 
-                <!-- Subtle dining room zone divider arc -->
-                <path class="fp-zone-arc" d="M 48 168 Q 220 144 392 168" fill="none"/>
-                <text class="fp-sub-title" x="220" y="182" text-anchor="middle">MAIN DINING ROOM</text>
+                  <!-- Curved bay window mullion dashes -->
+                  <path class="fp-window-arc" d="M 42 78 Q 220 26 398 78" fill="none"/>
 
-                <!-- Curved Open Kitchen / Chef's Counter Bar -->
-                <path class="fp-kitchen-arc" d="M 88 378 Q 220 318 352 378" fill="none"/>
-                <path class="fp-kitchen-inner" d="M 116 390 Q 220 344 324 390" fill="none"/>
-                <text class="fp-sub-title" x="220" y="395" text-anchor="middle">OPEN KITCHEN &middot; CHEF'S COUNTER</text>
+                  <!-- Subtle dining room zone divider arc -->
+                  <path class="fp-zone-arc" d="M 48 168 Q 220 144 392 168" fill="none"/>
+                  <text class="fp-sub-title" x="220" y="182" text-anchor="middle">MAIN DINING ROOM</text>
 
-                <!-- W1: 2-top bistro round table (Left Sea Window) -->
-                <g class="svg-table" role="button" tabindex="0" data-table-id="W1" data-zone="Sea-Facing Window" data-seats="2" aria-label="Table W1, Sea-Facing Window, 2 seats">
-                  <rect class="fp-chair" x="67" y="92" width="16" height="8" rx="4" transform="rotate(-16 75 96)"/>
-                  <rect class="fp-chair" x="103" y="128" width="16" height="8" rx="4" transform="rotate(-16 111 132)"/>
-                  <circle class="fp-top" cx="93" cy="114" r="18"/>
-                  <text class="fp-tcode" x="93" y="112" text-anchor="middle">W1</text>
-                  <text class="fp-tcap" x="93" y="123" text-anchor="middle">2p</text>
-                </g>
+                  <!-- Curved Open Kitchen / Chef's Counter Bar -->
+                  <path class="fp-kitchen-arc" d="M 88 378 Q 220 318 352 378" fill="none"/>
+                  <path class="fp-kitchen-inner" d="M 116 390 Q 220 344 324 390" fill="none"/>
+                  <text class="fp-sub-title" x="220" y="395" text-anchor="middle">OPEN KITCHEN &middot; CHEF'S COUNTER</text>
 
-                <!-- W2: 2-top bistro round table (Center Sea Window) -->
-                <g class="svg-table" role="button" tabindex="0" data-table-id="W2" data-zone="Sea-Facing Window" data-seats="2" aria-label="Table W2, Sea-Facing Window, 2 seats">
-                  <rect class="fp-chair" x="212" y="64" width="16" height="8" rx="4"/>
-                  <rect class="fp-chair" x="212" y="118" width="16" height="8" rx="4"/>
-                  <circle class="fp-top" cx="220" cy="95" r="18"/>
-                  <text class="fp-tcode" x="220" y="93" text-anchor="middle">W2</text>
-                  <text class="fp-tcap" x="220" y="104" text-anchor="middle">2p</text>
-                </g>
+                  <!-- Standard Dining Tables (1–6 Guests) -->
+                  <g class="svg-standard-group" id="svg-standard-group">
+                    <!-- W1: 2-top bistro round table (Left Sea Window) -->
+                    <g class="svg-table" role="button" tabindex="0" data-table-id="W1" data-zone="Sea-Facing Window" data-seats="2" data-ambiance="Direct Arabian Sea sunset view">
+                      <rect class="fp-chair" x="67" y="92" width="16" height="8" rx="4" transform="rotate(-16 75 96)"/>
+                      <rect class="fp-chair" x="103" y="128" width="16" height="8" rx="4" transform="rotate(-16 111 132)"/>
+                      <circle class="fp-top" cx="93" cy="114" r="18"/>
+                      <text class="fp-tcode" x="93" y="112" text-anchor="middle">W1</text>
+                      <text class="fp-tcap" x="93" y="123" text-anchor="middle">2p</text>
+                    </g>
 
-                <!-- W3: 4-top curved-edge window table (Right Sea Window) -->
-                <g class="svg-table" role="button" tabindex="0" data-table-id="W3" data-zone="Sea-Facing Window" data-seats="4" aria-label="Table W3, Sea-Facing Window, 4 seats">
-                  <rect class="fp-chair" x="319" y="83" width="16" height="8" rx="4" transform="rotate(14 327 87)"/>
-                  <rect class="fp-chair" x="351" y="91" width="16" height="8" rx="4" transform="rotate(14 359 95)"/>
-                  <rect class="fp-chair" x="309" y="129" width="16" height="8" rx="4" transform="rotate(14 317 133)"/>
-                  <rect class="fp-chair" x="341" y="137" width="16" height="8" rx="4" transform="rotate(14 349 141)"/>
-                  <rect class="fp-top" x="307" y="98" width="60" height="30" rx="10" transform="rotate(14 337 113)"/>
-                  <text class="fp-tcode" x="337" y="111" text-anchor="middle">W3</text>
-                  <text class="fp-tcap" x="337" y="122" text-anchor="middle">4p</text>
-                </g>
+                    <!-- W2: 2-top bistro round table (Center Sea Window) -->
+                    <g class="svg-table" role="button" tabindex="0" data-table-id="W2" data-zone="Sea-Facing Window" data-seats="2" data-ambiance="Center bay window for two">
+                      <rect class="fp-chair" x="212" y="64" width="16" height="8" rx="4"/>
+                      <rect class="fp-chair" x="212" y="118" width="16" height="8" rx="4"/>
+                      <circle class="fp-top" cx="220" cy="95" r="18"/>
+                      <text class="fp-tcode" x="220" y="93" text-anchor="middle">W2</text>
+                      <text class="fp-tcap" x="220" y="104" text-anchor="middle">2p</text>
+                    </g>
 
-                <!-- M1: 4-top dining table (Main Room Upper Left) -->
-                <g class="svg-table" role="button" tabindex="0" data-table-id="M1" data-zone="Main Dining Room" data-seats="4" aria-label="Table M1, Main Dining Room, 4 seats">
-                  <rect class="fp-chair" x="96" y="198" width="16" height="8" rx="4"/>
-                  <rect class="fp-chair" x="132" y="198" width="16" height="8" rx="4"/>
-                  <rect class="fp-chair" x="96" y="248" width="16" height="8" rx="4"/>
-                  <rect class="fp-chair" x="132" y="248" width="16" height="8" rx="4"/>
-                  <rect class="fp-top" x="88" y="210" width="68" height="34" rx="10"/>
-                  <text class="fp-tcode" x="122" y="225" text-anchor="middle">M1</text>
-                  <text class="fp-tcap" x="122" y="236" text-anchor="middle">4p</text>
-                </g>
+                    <!-- W3: 4-top curved-edge window table (Right Sea Window) -->
+                    <g class="svg-table" role="button" tabindex="0" data-table-id="W3" data-zone="Sea-Facing Window" data-seats="4" data-ambiance="Panoramic Marine Drive corner booth">
+                      <rect class="fp-chair" x="319" y="83" width="16" height="8" rx="4" transform="rotate(14 327 87)"/>
+                      <rect class="fp-chair" x="351" y="91" width="16" height="8" rx="4" transform="rotate(14 359 95)"/>
+                      <rect class="fp-chair" x="309" y="129" width="16" height="8" rx="4" transform="rotate(14 317 133)"/>
+                      <rect class="fp-chair" x="341" y="137" width="16" height="8" rx="4" transform="rotate(14 349 141)"/>
+                      <rect class="fp-top" x="307" y="98" width="60" height="30" rx="10" transform="rotate(14 337 113)"/>
+                      <text class="fp-tcode" x="337" y="111" text-anchor="middle">W3</text>
+                      <text class="fp-tcap" x="337" y="122" text-anchor="middle">4p</text>
+                    </g>
 
-                <!-- M2: 4-top dining table (Main Room Upper Right) -->
-                <g class="svg-table" role="button" tabindex="0" data-table-id="M2" data-zone="Main Dining Room" data-seats="4" aria-label="Table M2, Main Dining Room, 4 seats">
-                  <rect class="fp-chair" x="292" y="198" width="16" height="8" rx="4"/>
-                  <rect class="fp-chair" x="328" y="198" width="16" height="8" rx="4"/>
-                  <rect class="fp-chair" x="292" y="248" width="16" height="8" rx="4"/>
-                  <rect class="fp-chair" x="328" y="248" width="16" height="8" rx="4"/>
-                  <rect class="fp-top" x="284" y="210" width="68" height="34" rx="10"/>
-                  <text class="fp-tcode" x="318" y="225" text-anchor="middle">M2</text>
-                  <text class="fp-tcap" x="318" y="236" text-anchor="middle">4p</text>
-                </g>
+                    <!-- M1: 4-top dining table (Main Room Upper Left) -->
+                    <g class="svg-table" role="button" tabindex="0" data-table-id="M1" data-zone="Main Dining Room" data-seats="4" data-ambiance="Warm candlelit heart of the salon">
+                      <rect class="fp-chair" x="96" y="198" width="16" height="8" rx="4"/>
+                      <rect class="fp-chair" x="132" y="198" width="16" height="8" rx="4"/>
+                      <rect class="fp-chair" x="96" y="248" width="16" height="8" rx="4"/>
+                      <rect class="fp-chair" x="132" y="248" width="16" height="8" rx="4"/>
+                      <rect class="fp-top" x="88" y="210" width="68" height="34" rx="10"/>
+                      <text class="fp-tcode" x="122" y="225" text-anchor="middle">M1</text>
+                      <text class="fp-tcap" x="122" y="236" text-anchor="middle">4p</text>
+                    </g>
 
-                <!-- M3: 2-top intimate square table (Main Room Lower Left) -->
-                <g class="svg-table" role="button" tabindex="0" data-table-id="M3" data-zone="Main Dining Room" data-seats="2" aria-label="Table M3, Main Dining Room, 2 seats">
-                  <rect class="fp-chair" x="77" y="294" width="8" height="16" rx="4"/>
-                  <rect class="fp-chair" x="129" y="294" width="8" height="16" rx="4"/>
-                  <rect class="fp-top" x="89" y="284" width="36" height="36" rx="10"/>
-                  <text class="fp-tcode" x="107" y="300" text-anchor="middle">M3</text>
-                  <text class="fp-tcap" x="107" y="311" text-anchor="middle">2p</text>
-                </g>
+                    <!-- M2: 4-top dining table (Main Room Upper Right) -->
+                    <g class="svg-table" role="button" tabindex="0" data-table-id="M2" data-zone="Main Dining Room" data-seats="4" data-ambiance="Quiet dining salon table">
+                      <rect class="fp-chair" x="292" y="198" width="16" height="8" rx="4"/>
+                      <rect class="fp-chair" x="328" y="198" width="16" height="8" rx="4"/>
+                      <rect class="fp-chair" x="292" y="248" width="16" height="8" rx="4"/>
+                      <rect class="fp-chair" x="328" y="248" width="16" height="8" rx="4"/>
+                      <rect class="fp-top" x="284" y="210" width="68" height="34" rx="10"/>
+                      <text class="fp-tcode" x="318" y="225" text-anchor="middle">M2</text>
+                      <text class="fp-tcap" x="318" y="236" text-anchor="middle">4p</text>
+                    </g>
 
-                <!-- M4: 6-top grand round sharing table (Main Room Center-Right) -->
-                <g class="svg-table" role="button" tabindex="0" data-table-id="M4" data-zone="Main Dining Room" data-seats="6" aria-label="Table M4, Main Dining Room, 6 seats">
-                  <rect class="fp-chair" x="262" y="256" width="16" height="8" rx="4"/>
-                  <rect class="fp-chair" x="296" y="274" width="16" height="8" rx="4" transform="rotate(60 304 278)"/>
-                  <rect class="fp-chair" x="296" y="312" width="16" height="8" rx="4" transform="rotate(120 304 316)"/>
-                  <rect class="fp-chair" x="262" y="330" width="16" height="8" rx="4"/>
-                  <rect class="fp-chair" x="228" y="312" width="16" height="8" rx="4" transform="rotate(60 236 316)"/>
-                  <rect class="fp-chair" x="228" y="274" width="16" height="8" rx="4" transform="rotate(120 236 278)"/>
-                  <circle class="fp-top" cx="270" cy="297" r="29"/>
-                  <text class="fp-tcode" x="270" y="295" text-anchor="middle">M4</text>
-                  <text class="fp-tcap" x="270" y="307" text-anchor="middle">6p</text>
-                </g>
+                    <!-- M3: 2-top intimate square table (Main Room Lower Left) -->
+                    <g class="svg-table" role="button" tabindex="0" data-table-id="M3" data-zone="Main Dining Room" data-seats="2" data-ambiance="Intimate corner table for two">
+                      <rect class="fp-chair" x="77" y="294" width="8" height="16" rx="4"/>
+                      <rect class="fp-chair" x="129" y="294" width="8" height="16" rx="4"/>
+                      <rect class="fp-top" x="89" y="284" width="36" height="36" rx="10"/>
+                      <text class="fp-tcode" x="107" y="300" text-anchor="middle">M3</text>
+                      <text class="fp-tcap" x="107" y="311" text-anchor="middle">2p</text>
+                    </g>
 
-                <!-- C1: 2-seat Chef's Counter Left Curve -->
-                <g class="svg-table" role="button" tabindex="0" data-table-id="C1" data-zone="Chef's Counter" data-seats="2" aria-label="Seats C1, Chef's Counter, 2 seats">
-                  <circle class="fp-stool" cx="122" cy="347" r="6"/>
-                  <circle class="fp-stool" cx="152" cy="336" r="6"/>
-                  <rect class="fp-top" x="106" y="324" width="60" height="24" rx="12" transform="rotate(-18 136 336)"/>
-                  <text class="fp-tcode" x="136" y="339" text-anchor="middle">C1 &middot; 2p</text>
-                </g>
+                    <!-- M4: 6-top grand round sharing table (Main Room Center-Right) -->
+                    <g class="svg-table" role="button" tabindex="0" data-table-id="M4" data-zone="Main Dining Room" data-seats="6" data-ambiance="Grand 6-seat sharing round">
+                      <rect class="fp-chair" x="262" y="256" width="16" height="8" rx="4"/>
+                      <rect class="fp-chair" x="296" y="274" width="16" height="8" rx="4" transform="rotate(60 304 278)"/>
+                      <rect class="fp-chair" x="296" y="312" width="16" height="8" rx="4" transform="rotate(120 304 316)"/>
+                      <rect class="fp-chair" x="262" y="330" width="16" height="8" rx="4"/>
+                      <rect class="fp-chair" x="228" y="312" width="16" height="8" rx="4" transform="rotate(60 236 316)"/>
+                      <rect class="fp-chair" x="228" y="274" width="16" height="8" rx="4" transform="rotate(120 236 278)"/>
+                      <circle class="fp-top" cx="270" cy="297" r="29"/>
+                      <text class="fp-tcode" x="270" y="295" text-anchor="middle">M4</text>
+                      <text class="fp-tcap" x="270" y="307" text-anchor="middle">6p</text>
+                    </g>
 
-                <!-- C2: 2-seat Chef's Counter Right Curve -->
-                <g class="svg-table" role="button" tabindex="0" data-table-id="C2" data-zone="Chef's Counter" data-seats="2" aria-label="Seats C2, Chef's Counter, 2 seats">
-                  <circle class="fp-stool" cx="288" cy="336" r="6"/>
-                  <circle class="fp-stool" cx="318" cy="347" r="6"/>
-                  <rect class="fp-top" x="274" y="324" width="60" height="24" rx="12" transform="rotate(18 304 336)"/>
-                  <text class="fp-tcode" x="304" y="339" text-anchor="middle">C2 &middot; 2p</text>
-                </g>
-              </svg>
+                    <!-- C1: 2-seat Chef's Counter Left Curve -->
+                    <g class="svg-table" role="button" tabindex="0" data-table-id="C1" data-zone="Chef's Counter" data-seats="2" data-ambiance="Live truffle &amp; pasta plating view">
+                      <circle class="fp-stool" cx="122" cy="347" r="6"/>
+                      <circle class="fp-stool" cx="152" cy="336" r="6"/>
+                      <rect class="fp-top" x="106" y="324" width="60" height="24" rx="12" transform="rotate(-18 136 336)"/>
+                      <text class="fp-tcode" x="136" y="339" text-anchor="middle">C1 &middot; 2p</text>
+                    </g>
+
+                    <!-- C2: 2-seat Chef's Counter Right Curve -->
+                    <g class="svg-table" role="button" tabindex="0" data-table-id="C2" data-zone="Chef's Counter" data-seats="2" data-ambiance="Front-row pass with Chef Lorenzo">
+                      <circle class="fp-stool" cx="288" cy="336" r="6"/>
+                      <circle class="fp-stool" cx="318" cy="347" r="6"/>
+                      <rect class="fp-top" x="274" y="324" width="60" height="24" rx="12" transform="rotate(18 304 336)"/>
+                      <text class="fp-tcode" x="304" y="339" text-anchor="middle">C2 &middot; 2p</text>
+                    </g>
+                  </g>
+
+                  <!-- Private Coastal Dining Alcove (7–14 Guests) -->
+                  <g class="svg-private-group" id="svg-private-group" hidden>
+                    <rect class="fp-alcove-frame" x="62" y="196" width="316" height="122" rx="26"/>
+                    <g class="svg-table svg-table--private" role="button" tabindex="0" data-table-id="P1" data-zone="Private Coastal Alcove" data-seats="14" data-ambiance="Private chef-curated dining room for up to 14 guests">
+                      <!-- 12 perimeter seats + 2 head seats = 14 seats -->
+                      <rect class="fp-chair" x="128" y="218" width="18" height="8" rx="4"/>
+                      <rect class="fp-chair" x="166" y="218" width="18" height="8" rx="4"/>
+                      <rect class="fp-chair" x="204" y="218" width="18" height="8" rx="4"/>
+                      <rect class="fp-chair" x="242" y="218" width="18" height="8" rx="4"/>
+                      <rect class="fp-chair" x="280" y="218" width="18" height="8" rx="4"/>
+                      <rect class="fp-chair" x="128" y="288" width="18" height="8" rx="4"/>
+                      <rect class="fp-chair" x="166" y="288" width="18" height="8" rx="4"/>
+                      <rect class="fp-chair" x="204" y="288" width="18" height="8" rx="4"/>
+                      <rect class="fp-chair" x="242" y="288" width="18" height="8" rx="4"/>
+                      <rect class="fp-chair" x="280" y="288" width="18" height="8" rx="4"/>
+                      <rect class="fp-chair" x="94" y="240" width="8" height="16" rx="4"/>
+                      <rect class="fp-chair" x="94" y="262" width="8" height="16" rx="4"/>
+                      <rect class="fp-chair" x="338" y="240" width="8" height="16" rx="4"/>
+                      <rect class="fp-chair" x="338" y="262" width="8" height="16" rx="4"/>
+                      <rect class="fp-top" x="108" y="232" width="224" height="50" rx="18"/>
+                      <text class="fp-tcode" x="220" y="254" text-anchor="middle">PRIVATE ALCOVE &middot; P1</text>
+                      <text class="fp-tcap" x="220" y="267" text-anchor="middle">7 to 14 Guests</text>
+                    </g>
+                  </g>
+                </svg>
+              </div>
             </div>
 
             <p class="selected-table-readout" id="selected-table-readout">
@@ -879,13 +1163,13 @@
             </div>
 
             <label>
-              <span>Occasion or Dietary Notes (Optional)</span>
+              <span>Occasion, Tasting Menu or Pre-Order Notes (Optional)</span>
               <input type="text" id="res-notes" placeholder="Anniversary, Blue Lobster pre-order, allergies...">
             </label>
 
             <p class="form-hint" id="table-capacity-warning" hidden></p>
 
-            <button type="submit" class="btn btn-crimson btn-full">Confirm Table Booking</button>
+            <button type="submit" class="btn btn-crimson btn-full" id="reserve-submit-btn">Confirm Table Booking</button>
           </form>
         </div>
       </div>
@@ -893,18 +1177,19 @@
       <!-- Confirmed / Booked View -->
       <div id="reserve-confirmed-view" class="reserve-confirmed" hidden>
         <div class="booked-badge" aria-hidden="true">&#10003;</div>
-        <p class="eyebrow">Reservation Confirmed</p>
+        <p class="eyebrow" id="booked-status-eyebrow">Reservation Confirmed</p>
         <h3>Your Table is Booked</h3>
         <p class="booked-ref">Reference: <strong id="booked-ref-code">VA-2026-1042</strong></p>
 
         <dl class="booked-summary" id="booked-summary"></dl>
 
-        <p class="booked-note">
-          Your table selection has been held locally for this session. You can also send a copy directly to our Marine Drive concierge desk.
+        <p class="booked-note" id="booked-note">
+          Your table is reserved for this session. Add the evening to your calendar or send a copy to our Marine Drive concierge.
         </p>
 
         <div class="booked-actions">
-          <a id="booked-mailto" href="#" class="btn btn-crimson">Email Concierge Copy</a>
+          <button type="button" class="btn btn-crimson" id="download-ics-btn">Add to Calendar (.ics)</button>
+          <a id="booked-mailto" href="#" class="btn btn-outline-crimson">Email Concierge Copy</a>
           <button type="button" class="btn btn-outline-crimson" id="book-another">Modify / Book Another</button>
         </div>
       </div>
@@ -924,6 +1209,6 @@
     </figure>
   </div>
 
-  <script src="script.js?v=4"></script>
+  <script src="script.js?v=5"></script>
 </body>
 </html>

@@ -5,11 +5,13 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   initMobileNav();
-  initChefSpotlight();
-  initMenuFiltering();
+  const updateGliders = initSlidingGliders();
+  initChefSpotlight(updateGliders);
+  initMenuFiltering(updateGliders);
   initScrollEffects();
   initLightbox();
-  initReservationModal();
+  const reservationApi = initReservationModal();
+  initTastingAndShortlist(reservationApi);
 });
 
 function initMobileNav() {
@@ -32,7 +34,33 @@ function initMobileNav() {
   });
 }
 
-function initChefSpotlight() {
+function initSlidingGliders() {
+  const containers = Array.from(document.querySelectorAll(".sliding-tabs"));
+
+  const positionGlider = (container) => {
+    const glider = container.querySelector(".tab-glider");
+    const activeTab = container.querySelector(".is-active");
+    if (!glider || !activeTab) return;
+
+    glider.style.width = `${activeTab.offsetWidth}px`;
+    glider.style.height = `${activeTab.offsetHeight}px`;
+    glider.style.transform = `translate(${activeTab.offsetLeft}px, ${activeTab.offsetTop}px)`;
+  };
+
+  const updateAll = () => {
+    containers.forEach(positionGlider);
+    document.documentElement.classList.add("js-glider-ready");
+  };
+  window.addEventListener("resize", updateAll);
+  if (document.fonts && document.fonts.ready) {
+    document.fonts.ready.then(updateAll);
+  }
+  updateAll();
+
+  return updateAll;
+}
+
+function initChefSpotlight(updateGliders) {
   const tabs = document.querySelectorAll("[data-chef-tab]");
   const panels = document.querySelectorAll("[data-chef-panel]");
   if (!tabs.length || !panels.length) return;
@@ -52,29 +80,107 @@ function initChefSpotlight() {
         panel.classList.toggle("is-active", matches);
         panel.hidden = !matches;
       });
+
+      updateGliders?.();
     });
   });
 }
 
-function initMenuFiltering() {
+function initTastingAndShortlist(reservationApi) {
+  const toggleBtn = document.getElementById("toggle-tasting");
+  const drawer = document.getElementById("tasting-drawer");
+  const reserveTastingBtn = document.getElementById("reserve-tasting-btn");
+  const shortlistButtons = Array.from(document.querySelectorAll("[data-shortlist-dish]"));
+  const banner = document.getElementById("shortlist-banner");
+  const countEl = document.getElementById("shortlist-count");
+  const itemsEl = document.getElementById("shortlist-items");
+  const shortlistReserveBtn = document.getElementById("shortlist-reserve-btn");
+  const shortlistClearBtn = document.getElementById("shortlist-clear-btn");
+
+  const shortlist = new Set();
+
+  toggleBtn?.addEventListener("click", () => {
+    if (!drawer) return;
+    const isExpanded = toggleBtn.getAttribute("aria-expanded") === "true";
+    drawer.hidden = isExpanded;
+    toggleBtn.setAttribute("aria-expanded", String(!isExpanded));
+  });
+
+  const syncShortlistUI = () => {
+    shortlistButtons.forEach((btn) => {
+      const dish = btn.getAttribute("data-shortlist-dish") || "";
+      const added = shortlist.has(dish);
+      btn.classList.toggle("is-added", added);
+      btn.setAttribute("aria-pressed", String(added));
+      if (btn.classList.contains("mini-shortlist")) {
+        btn.textContent = added ? "✓ Added" : "+ Pre-Order";
+      } else {
+        btn.textContent = added ? "✓ In Evening Notes" : "+ Add to Evening Notes";
+      }
+    });
+
+    if (banner && countEl && itemsEl) {
+      banner.hidden = shortlist.size === 0;
+      countEl.textContent = `${shortlist.size} ${shortlist.size === 1 ? "dish" : "dishes"} selected for your evening`;
+      itemsEl.textContent = Array.from(shortlist).join(" · ");
+    }
+  };
+
+  shortlistButtons.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const dish = btn.getAttribute("data-shortlist-dish") || "";
+      if (!dish) return;
+      if (shortlist.has(dish)) {
+        shortlist.delete(dish);
+      } else {
+        shortlist.add(dish);
+      }
+      syncShortlistUI();
+    });
+  });
+
+  shortlistClearBtn?.addEventListener("click", () => {
+    shortlist.clear();
+    syncShortlistUI();
+  });
+
+  shortlistReserveBtn?.addEventListener("click", () => {
+    const prefill = shortlist.size ? `Pre-order request: ${Array.from(shortlist).join(", ")}` : "";
+    reservationApi?.openWithOptions({ notes: prefill });
+  });
+
+  reserveTastingBtn?.addEventListener("click", () => {
+    reservationApi?.openWithOptions({
+      notes: "5-Course Coastal Tasting Menu (₹6,800 per guest)",
+    });
+  });
+}
+
+function initMenuFiltering(updateGliders) {
   const categoryTabs = document.querySelectorAll(".menu-tab");
   const filterPills = document.querySelectorAll(".filter-pill");
+  const searchInput = document.getElementById("menu-search-input");
   const menuItems = document.querySelectorAll(".menu-item");
   const emptyState = document.getElementById("menu-empty");
   const resetBtn = document.getElementById("reset-menu-filters");
 
   let activeCategory = "all";
   let activeFilter = "all";
+  let searchQuery = "";
 
   const applyFilters = () => {
     let visibleCount = 0;
+    const query = searchQuery.trim().toLowerCase();
 
     menuItems.forEach((item) => {
       const itemCategory = item.getAttribute("data-category") || "";
       const itemTags = (item.getAttribute("data-tags") || "").split(/\s+/).filter(Boolean);
+      const itemText = item.textContent ? item.textContent.toLowerCase() : "";
+
       const matchesCategory = activeCategory === "all" || itemCategory === activeCategory;
       const matchesFilter = activeFilter === "all" || itemTags.includes(activeFilter);
-      const show = matchesCategory && matchesFilter;
+      const matchesQuery = !query || itemText.includes(query);
+      const show = matchesCategory && matchesFilter && matchesQuery;
 
       item.hidden = !show;
       if (show) visibleCount += 1;
@@ -92,6 +198,7 @@ function initMenuFiltering() {
       btn.classList.toggle("is-active", isActive);
       btn.setAttribute("aria-selected", String(isActive));
     });
+    updateGliders?.();
     applyFilters();
   };
 
@@ -117,7 +224,14 @@ function initMenuFiltering() {
     });
   });
 
+  searchInput?.addEventListener("input", () => {
+    searchQuery = searchInput.value || "";
+    applyFilters();
+  });
+
   resetBtn?.addEventListener("click", () => {
+    searchQuery = "";
+    if (searchInput) searchInput.value = "";
     setCategory("all");
     setFilter("all");
   });
@@ -130,6 +244,8 @@ function initMenuFiltering() {
       if (!targetDishId) return;
 
       event.preventDefault();
+      searchQuery = "";
+      if (searchInput) searchInput.value = "";
       setFilter("all");
       setCategory(targetCategory);
 
@@ -150,6 +266,8 @@ function initScrollEffects() {
   const revealEls = Array.from(document.querySelectorAll(".reveal"));
   const sectionEls = document.querySelectorAll("section[data-section]");
   const navLinks = document.querySelectorAll("a[data-nav-section]");
+  const parallaxEls = Array.from(document.querySelectorAll("[data-parallax]"));
+  const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   if (!("IntersectionObserver" in window)) {
     revealEls.forEach((el) => el.classList.add("is-visible"));
@@ -167,7 +285,6 @@ function initScrollEffects() {
     });
   };
 
-  // Reveal elements already above or near the viewport before enabling CSS hiding
   revealVisibleNow();
   document.documentElement.classList.add("js-reveal");
 
@@ -188,9 +305,6 @@ function initScrollEffects() {
       revealObserver.observe(el);
     }
   });
-
-  window.addEventListener("scroll", revealVisibleNow, { passive: true });
-  window.addEventListener("hashchange", () => window.setTimeout(revealVisibleNow, 60));
 
   const setActiveNav = (activeName) => {
     navLinks.forEach((link) => {
@@ -219,8 +333,35 @@ function initScrollEffects() {
     if (current) setActiveNav(current);
   };
 
-  window.addEventListener("scroll", updateActiveNavOnScroll, { passive: true });
+  let parallaxTicking = false;
+  const updateParallax = () => {
+    parallaxTicking = false;
+    if (prefersReducedMotion || window.innerWidth <= 980) {
+      parallaxEls.forEach((el) => el.style.setProperty("--parallax-y", "0px"));
+      return;
+    }
+    const viewportMid = window.innerHeight * 0.5;
+    parallaxEls.forEach((el) => {
+      const speed = Number(el.getAttribute("data-parallax") || 0.04);
+      const rect = el.getBoundingClientRect();
+      const offset = Math.max(-22, Math.min(22, (viewportMid - (rect.top + rect.height * 0.5)) * speed));
+      el.style.setProperty("--parallax-y", `${offset.toFixed(1)}px`);
+    });
+  };
+
+  const onScroll = () => {
+    revealVisibleNow();
+    updateActiveNavOnScroll();
+    if (!parallaxTicking) {
+      parallaxTicking = true;
+      window.requestAnimationFrame(updateParallax);
+    }
+  };
+
+  window.addEventListener("scroll", onScroll, { passive: true });
+  window.addEventListener("hashchange", () => window.setTimeout(revealVisibleNow, 60));
   updateActiveNavOnScroll();
+  updateParallax();
 }
 
 function initLightbox() {
@@ -282,6 +423,11 @@ function initReservationModal() {
   const modal = document.getElementById("reserve-modal");
   const closeBtn = document.getElementById("close-reserve");
   const openTriggers = document.querySelectorAll("[data-open-reserve]");
+  const privateTrigger = document.getElementById("open-private-dining");
+  const modeButtons = Array.from(document.querySelectorAll("[data-booking-mode]"));
+  const standardGroup = document.getElementById("svg-standard-group");
+  const privateGroup = document.getElementById("svg-private-group");
+  const tooltipEl = document.getElementById("floorplan-tooltip");
   const formView = document.getElementById("reserve-form-view");
   const confirmedView = document.getElementById("reserve-confirmed-view");
   const form = document.getElementById("reserve-form");
@@ -295,26 +441,43 @@ function initReservationModal() {
   const tableNodes = Array.from(document.querySelectorAll(".svg-table"));
   const readoutEl = document.getElementById("selected-table-readout");
   const warningEl = document.getElementById("table-capacity-warning");
+  const statusEyebrowEl = document.getElementById("booked-status-eyebrow");
   const refCodeEl = document.getElementById("booked-ref-code");
   const summaryEl = document.getElementById("booked-summary");
+  const bookedNoteEl = document.getElementById("booked-note");
+  const downloadIcsBtn = document.getElementById("download-ics-btn");
   const mailtoEl = document.getElementById("booked-mailto");
   const bookAnotherBtn = document.getElementById("book-another");
+  const submitBtn = document.getElementById("reserve-submit-btn");
 
-  const submitBtn = form.querySelector('button[type="submit"]');
+  if (!modal || !form || !formView || !confirmedView) return null;
 
-  if (!modal || !form || !formView || !confirmedView) return;
-
-  // Baseline slot occupancy (per date + slot) plus bookings made during this session
+  const STORAGE_KEY = "vai_avanti_reservations_v1";
   const baseOccupancy = {
     "5:30 PM": ["M2"],
     "7:00 PM": ["W2", "M2"],
     "8:30 PM": ["W1", "M4"],
     "9:45 PM": ["C1"],
   };
+
+  const loadPersistedBookings = () => {
+    try {
+      const raw = window.localStorage.getItem(STORAGE_KEY);
+      if (!raw) return {};
+      const parsed = JSON.parse(raw);
+      return parsed && typeof parsed === "object" ? parsed : {};
+    } catch {
+      return {};
+    }
+  };
+
+  const persistedBookings = loadPersistedBookings();
   const dateSlotReservations = new Map();
 
+  let bookingMode = "standard";
   let selectedTableId = "W1";
   let lastFocused = null;
+  let lastBookedPayload = null;
 
   const formatIsoDate = (dateObj) => {
     const yyyy = dateObj.getFullYear();
@@ -331,9 +494,22 @@ function initReservationModal() {
   const getTakenSet = (isoDate, slot) => {
     const key = `${isoDate}|${slot}`;
     if (!dateSlotReservations.has(key)) {
-      dateSlotReservations.set(key, new Set(baseOccupancy[slot] || []));
+      const saved = Array.isArray(persistedBookings[key]) ? persistedBookings[key] : [];
+      dateSlotReservations.set(key, new Set([...(baseOccupancy[slot] || []), ...saved]));
     }
     return dateSlotReservations.get(key);
+  };
+
+  const persistTableBooking = (isoDate, slot, tableId) => {
+    const key = `${isoDate}|${slot}`;
+    const taken = getTakenSet(isoDate, slot);
+    taken.add(tableId);
+    persistedBookings[key] = Array.from(taken);
+    try {
+      window.localStorage.setItem(STORAGE_KEY, JSON.stringify(persistedBookings));
+    } catch {
+      // Ignore storage quota / private-mode restrictions
+    }
   };
 
   if (dateInput) {
@@ -346,8 +522,45 @@ function initReservationModal() {
     dateInput.value = formatIsoDate(defaultDate);
   }
 
+  const getActiveTables = () =>
+    tableNodes.filter((el) =>
+      bookingMode === "private"
+        ? el.getAttribute("data-table-id") === "P1"
+        : el.getAttribute("data-table-id") !== "P1"
+    );
+
   const getSelectedNode = () =>
-    tableNodes.find((btn) => btn.getAttribute("data-table-id") === selectedTableId);
+    getActiveTables().find((el) => el.getAttribute("data-table-id") === selectedTableId);
+
+  const syncSelectOptionsForMode = () => {
+    if (guestsSelect) {
+      guestsSelect.textContent = "";
+      const min = bookingMode === "private" ? 7 : 1;
+      const max = bookingMode === "private" ? 14 : 6;
+      const def = bookingMode === "private" ? 10 : 2;
+      for (let count = min; count <= max; count += 1) {
+        const opt = document.createElement("option");
+        opt.value = String(count);
+        opt.textContent = `${count} ${count === 1 ? "Guest" : "Guests"}`;
+        if (count === def) opt.selected = true;
+        guestsSelect.appendChild(opt);
+      }
+    }
+
+    if (zoneSelect) {
+      zoneSelect.textContent = "";
+      const zones =
+        bookingMode === "private"
+          ? ["Private Coastal Alcove"]
+          : ["Sea-Facing Window", "Main Dining Room", "Chef's Counter"];
+      zones.forEach((z) => {
+        const opt = document.createElement("option");
+        opt.value = z;
+        opt.textContent = z;
+        zoneSelect.appendChild(opt);
+      });
+    }
+  };
 
   const updateValidationHint = () => {
     if (!warningEl) return;
@@ -385,16 +598,19 @@ function initReservationModal() {
     const dateVal = dateInput ? dateInput.value : "";
     const slot = timeSelect ? timeSelect.value : "7:00 PM";
     const takenSet = getTakenSet(dateVal, slot);
+    const activeTables = getActiveTables();
 
-    // Ensure selectedTableId is valid and available in the current date/slot
-    if (!selectedTableId || takenSet.has(selectedTableId)) {
-      const firstAvail = tableNodes.find(
-        (btn) => !takenSet.has(btn.getAttribute("data-table-id") || "")
+    if (standardGroup) standardGroup.toggleAttribute("hidden", bookingMode === "private");
+    if (privateGroup) privateGroup.toggleAttribute("hidden", bookingMode !== "private");
+
+    if (!selectedTableId || takenSet.has(selectedTableId) || !getSelectedNode()) {
+      const firstAvail = activeTables.find(
+        (el) => !takenSet.has(el.getAttribute("data-table-id") || "")
       );
       selectedTableId = firstAvail ? firstAvail.getAttribute("data-table-id") || "" : "";
     }
 
-    tableNodes.forEach((el) => {
+    activeTables.forEach((el) => {
       const id = el.getAttribute("data-table-id") || "";
       const zone = el.getAttribute("data-zone") || "";
       const seats = el.getAttribute("data-seats") || "2";
@@ -418,19 +634,43 @@ function initReservationModal() {
         const zone = node.getAttribute("data-zone") || "";
         const seats = node.getAttribute("data-seats") || "2";
         const strong = document.createElement("strong");
-        strong.textContent = `Table ${selectedTableId}`;
+        strong.textContent = idLabel(selectedTableId);
         readoutEl.append("Selected: ", strong, ` · ${zone} (Up to ${seats} guests)`);
         if (zoneSelect && zoneSelect.value !== zone) {
           zoneSelect.value = zone;
         }
       } else {
-        readoutEl.textContent = "All tables are currently booked for this slot. Please try another time.";
+        readoutEl.textContent =
+          bookingMode === "private"
+            ? "The Private Coastal Alcove is already booked for this time slot."
+            : "All tables are currently booked for this slot. Please try another time.";
       }
     }
 
     updateValidationHint();
   };
 
+  const idLabel = (id) => (id === "P1" ? "Private Alcove P1" : `Table ${id}`);
+
+  const setBookingMode = (mode) => {
+    bookingMode = mode === "private" ? "private" : "standard";
+    selectedTableId = bookingMode === "private" ? "P1" : "W1";
+    modeButtons.forEach((btn) => {
+      const active = btn.getAttribute("data-booking-mode") === bookingMode;
+      btn.classList.toggle("is-active", active);
+      btn.setAttribute("aria-pressed", String(active));
+    });
+    syncSelectOptionsForMode();
+    renderFloorPlan();
+  };
+
+  modeButtons.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      setBookingMode(btn.getAttribute("data-booking-mode") || "standard");
+    });
+  });
+
+  // Hover & focus ambiance tooltip on SVG tables
   tableNodes.forEach((el) => {
     const selectTable = () => {
       if (el.classList.contains("is-taken")) return;
@@ -438,7 +678,24 @@ function initReservationModal() {
       renderFloorPlan();
     };
 
+    const showTooltip = () => {
+      if (!tooltipEl) return;
+      const id = el.getAttribute("data-table-id") || "";
+      const ambiance = el.getAttribute("data-ambiance") || "";
+      const taken = el.classList.contains("is-taken");
+      tooltipEl.textContent = taken ? `${idLabel(id)} · Already Booked` : `${idLabel(id)} · ${ambiance}`;
+      tooltipEl.hidden = false;
+    };
+
+    const hideTooltip = () => {
+      if (tooltipEl) tooltipEl.hidden = true;
+    };
+
     el.addEventListener("click", selectTable);
+    el.addEventListener("mouseenter", showTooltip);
+    el.addEventListener("focus", showTooltip);
+    el.addEventListener("mouseleave", hideTooltip);
+    el.addEventListener("blur", hideTooltip);
     el.addEventListener("keydown", (event) => {
       if (event.key === "Enter" || event.key === " ") {
         event.preventDefault();
@@ -457,18 +714,19 @@ function initReservationModal() {
     const takenSet = getTakenSet(dateVal, slot);
     const partySize = guestsSelect ? Number(guestsSelect.value) : 2;
     const zone = zoneSelect.value;
+    const activeTables = getActiveTables();
 
     const match =
-      tableNodes.find(
-        (btn) =>
-          btn.getAttribute("data-zone") === zone &&
-          !takenSet.has(btn.getAttribute("data-table-id") || "") &&
-          Number(btn.getAttribute("data-seats") || 2) >= partySize
+      activeTables.find(
+        (el) =>
+          el.getAttribute("data-zone") === zone &&
+          !takenSet.has(el.getAttribute("data-table-id") || "") &&
+          Number(el.getAttribute("data-seats") || 2) >= partySize
       ) ||
-      tableNodes.find(
-        (btn) =>
-          btn.getAttribute("data-zone") === zone &&
-          !takenSet.has(btn.getAttribute("data-table-id") || "")
+      activeTables.find(
+        (el) =>
+          el.getAttribute("data-zone") === zone &&
+          !takenSet.has(el.getAttribute("data-table-id") || "")
       );
 
     if (match) {
@@ -477,11 +735,14 @@ function initReservationModal() {
     }
   });
 
-  const openModal = () => {
+  const openModal = ({ mode = "standard", notes = "" } = {}) => {
     lastFocused = document.activeElement;
     formView.hidden = false;
     confirmedView.hidden = true;
-    renderFloorPlan();
+    setBookingMode(mode);
+    if (notes && notesInput) {
+      notesInput.value = notes;
+    }
     modal.hidden = false;
     document.body.style.overflow = "hidden";
     closeBtn?.focus();
@@ -497,8 +758,9 @@ function initReservationModal() {
   };
 
   openTriggers.forEach((trigger) => {
-    trigger.addEventListener("click", openModal);
+    trigger.addEventListener("click", () => openModal({ mode: "standard" }));
   });
+  privateTrigger?.addEventListener("click", () => openModal({ mode: "private" }));
 
   closeBtn?.addEventListener("click", closeModal);
   modal.addEventListener("click", (event) => {
@@ -508,7 +770,55 @@ function initReservationModal() {
     if (event.key === "Escape" && !modal.hidden) closeModal();
   });
 
-  form.addEventListener("submit", (event) => {
+  // RFC 5545 Calendar Invite Generator
+  const downloadCalendarInvite = (booking) => {
+    const [hourStr, minAndPeriod] = booking.time.split(":");
+    const [minStr, period] = minAndPeriod.split(" ");
+    let hour = Number(hourStr);
+    if (period === "PM" && hour !== 12) hour += 12;
+    if (period === "AM" && hour === 12) hour = 0;
+
+    const cleanDate = booking.date.replace(/-/g, "");
+    const pad = (n) => String(n).padStart(2, "0");
+    const dtStart = `${cleanDate}T${pad(hour)}${minStr}00`;
+    const endHour = (hour + 2) % 24;
+    const dtEnd = `${cleanDate}T${pad(endHour)}${minStr}00`;
+
+    const lines = [
+      "BEGIN:VCALENDAR",
+      "VERSION:2.0",
+      "PRODID:-//Vai Avanti//Table Reservation//EN",
+      "BEGIN:VEVENT",
+      `UID:${booking.reference}@vaiavanti.example`,
+      `DTSTART:${dtStart}`,
+      `DTEND:${dtEnd}`,
+      `SUMMARY:Dinner at Vai Avanti (${idLabel(booking.tableId)})`,
+      "LOCATION:Marine Drive, South Mumbai (SoBo), Mumbai 400020",
+      `DESCRIPTION:Reference: ${booking.reference}\\nGuests: ${booking.guests}\\nZone: ${booking.zone}${
+        booking.notes ? `\\nNotes: ${booking.notes}` : ""
+      }`,
+      "END:VEVENT",
+      "END:VCALENDAR",
+    ].join("\r\n");
+
+    const blob = new Blob([lines], { type: "text/calendar;charset=utf-8" });
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement("a");
+    link.href = url;
+    link.download = `Vai-Avanti-${booking.reference}.ics`;
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+    URL.revokeObjectURL(url);
+  };
+
+  downloadIcsBtn?.addEventListener("click", () => {
+    if (lastBookedPayload) {
+      downloadCalendarInvite(lastBookedPayload);
+    }
+  });
+
+  form.addEventListener("submit", async (event) => {
     event.preventDefault();
     const node = getSelectedNode();
     const dateVal = dateInput?.value || "";
@@ -538,16 +848,74 @@ function initReservationModal() {
     const zone = node.getAttribute("data-zone") || zoneSelect?.value || "Main Dining Room";
     const notesVal = (notesInput?.value || "").trim();
 
-    getTakenSet(dateVal, slot).add(selectedTableId);
+    if (submitBtn) {
+      submitBtn.disabled = true;
+      submitBtn.textContent = "Confirming Table...";
+    }
 
-    const refCode = `VA-2026-${Math.floor(1000 + Math.random() * 9000)}`;
+    let refCode = `VA-2026-${Math.floor(1000 + Math.random() * 9000)}`;
+    let deliveredByApi = false;
+
+    try {
+      const resp = await fetch("/api/reserve", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          name: guestName,
+          contact: contactVal,
+          date: dateVal,
+          time: slot,
+          guests: partySize,
+          tableId: selectedTableId,
+          zone,
+          notes: notesVal,
+        }),
+      });
+      if (resp.ok) {
+        const data = await resp.json();
+        if (data?.reference) refCode = data.reference;
+        deliveredByApi = Boolean(data?.emailSent);
+      }
+    } catch {
+      // Static hosting without Cloudflare Function falls back seamlessly to local persistence + mailto
+    } finally {
+      if (submitBtn) {
+        submitBtn.disabled = false;
+        submitBtn.textContent = "Confirm Table Booking";
+      }
+    }
+
+    persistTableBooking(dateVal, slot, selectedTableId);
+
+    lastBookedPayload = {
+      reference: refCode,
+      name: guestName,
+      contact: contactVal,
+      date: dateVal,
+      time: slot,
+      guests: partySize,
+      tableId: selectedTableId,
+      zone,
+      notes: notesVal,
+    };
+
     if (refCodeEl) refCodeEl.textContent = refCode;
+    if (statusEyebrowEl) {
+      statusEyebrowEl.textContent = deliveredByApi
+        ? "Confirmed & Sent to Concierge"
+        : "Reservation Confirmed";
+    }
+    if (bookedNoteEl) {
+      bookedNoteEl.textContent = deliveredByApi
+        ? "Your table reservation has been logged with our Marine Drive concierge desk. Download a calendar invite below."
+        : "Your table selection is saved in this browser for your selected date and time. Add it to your calendar or email a copy to our concierge.";
+    }
 
     if (summaryEl) {
       summaryEl.textContent = "";
       const rows = [
         ["Guest", guestName],
-        ["Table", `Table ${selectedTableId} (${zone})`],
+        ["Seating", `${idLabel(selectedTableId)} (${zone})`],
         ["Date & Time", `${dateVal} at ${slot}`],
         ["Party Size", `${partySize} ${partySize === 1 ? "Guest" : "Guests"}`],
         ["Contact", contactVal],
@@ -574,7 +942,7 @@ function initReservationModal() {
           `Date: ${dateVal}\n` +
           `Time: ${slot}\n` +
           `Party Size: ${partySize}\n` +
-          `Preferred Table: Table ${selectedTableId} (${zone})\n` +
+          `Preferred Seating: ${idLabel(selectedTableId)} (${zone})\n` +
           (notesVal ? `Notes: ${notesVal}\n` : "")
       );
       mailtoEl.href = `mailto:reservations@vaiavanti.example?subject=${subject}&body=${body}`;
@@ -589,4 +957,6 @@ function initReservationModal() {
     confirmedView.hidden = true;
     renderFloorPlan();
   });
+
+  return { openWithOptions: openModal };
 }
