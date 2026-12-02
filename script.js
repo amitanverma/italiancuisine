@@ -493,10 +493,7 @@ function initReservationPage() {
 
   // Manage Booking Drawer elements
   const manageDrawer = document.getElementById("manage-drawer");
-  const openManageBtns = [
-    document.getElementById("open-manage-drawer"),
-    document.getElementById("hero-manage-btn"),
-  ].filter(Boolean);
+  const openManageBtns = [document.getElementById("hero-manage-btn")].filter(Boolean);
   const closeManageBtn = document.getElementById("close-manage-drawer");
   const manageForm = document.getElementById("manage-lookup-form");
   const manageRefInput = document.getElementById("manage-ref-input");

@@ -180,14 +180,14 @@ select {
   font-weight: 600;
 }
 
-.primary-nav a {
+.primary-nav a:not(.nav-cta) {
   position: relative;
   color: var(--burgundy);
   padding: 0.25rem 0;
   transition: color 0.2s ease;
 }
 
-.primary-nav a::after {
+.primary-nav a:not(.nav-cta)::after {
   content: "";
   position: absolute;
   left: 0;
@@ -200,18 +200,18 @@ select {
   transition: transform 0.22s ease;
 }
 
-.primary-nav a:hover,
-.primary-nav a:focus-visible,
-.primary-nav a.is-active {
+.primary-nav a:not(.nav-cta):hover,
+.primary-nav a:not(.nav-cta):focus-visible,
+.primary-nav a:not(.nav-cta).is-active {
   color: var(--crimson);
 }
 
-.primary-nav a.is-active::after,
-.primary-nav a:hover::after {
+.primary-nav a:not(.nav-cta).is-active::after,
+.primary-nav a:not(.nav-cta):hover::after {
   transform: scaleX(1);
 }
 
-.nav-cta {
+.primary-nav .nav-cta {
   appearance: none;
   display: inline-flex;
   align-items: center;
@@ -229,9 +229,11 @@ select {
   transition: background-color 0.2s ease, transform 0.2s ease;
 }
 
-.nav-cta:hover,
-.nav-cta:focus-visible {
+.primary-nav .nav-cta:hover,
+.primary-nav .nav-cta:focus-visible,
+.primary-nav .nav-cta[aria-current="page"] {
   background-color: var(--burgundy);
+  color: var(--bg-cream);
   transform: translateY(-1px);
 }
 
