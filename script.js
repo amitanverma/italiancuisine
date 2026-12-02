@@ -833,6 +833,15 @@ function initReservationPage() {
     if (match) {
       selectedTableId = match.getAttribute("data-table-id") || selectedTableId;
       renderFloorPlan();
+    } else {
+      const currentNode = getSelectedNode();
+      if (currentNode) {
+        zoneSelect.value = currentNode.getAttribute("data-zone") || zoneSelect.value;
+      }
+      if (warningEl) {
+        warningEl.hidden = false;
+        warningEl.textContent = `All ${zone} tables are currently booked for ${slot}. Please pick another zone or time.`;
+      }
     }
   });
 
@@ -874,6 +883,11 @@ function initReservationPage() {
     return lines;
   };
 
+  const truncatePdfField = (text, maxLen) => {
+    const clean = String(text || "").trim();
+    return clean.length > maxLen ? `${clean.slice(0, maxLen - 3).trimEnd()}...` : clean;
+  };
+
   // Builds a single-page A4 branded PDF 1.4 confirmation with booking details and Terms & Conditions
   const buildReservationPdfBlob = (booking) => {
     const cmds = [];
@@ -899,7 +913,7 @@ function initReservationPage() {
     drawText("F4", 12, 400, 742, `REF: ${booking.reference}`, "0.976 0.945 0.871");
 
     // Greeting
-    drawText("F2", 16, 44, 662, `Dear ${booking.name},`, "0.612 0.125 0.125");
+    drawText("F2", 16, 44, 662, `Dear ${truncatePdfField(booking.name, 40)},`, "0.612 0.125 0.125");
     drawText(
       "F3",
       10,
@@ -915,7 +929,7 @@ function initReservationPage() {
 
     const drawField = (x, yLabel, label, val) => {
       drawText("F4", 7.5, x, yLabel, label, "0.612 0.125 0.125");
-      drawText("F4", 10.5, x, yLabel - 15, val, "0.169 0.051 0.051");
+      drawText("F4", 10.5, x, yLabel - 15, truncatePdfField(val, 34), "0.169 0.051 0.051");
     };
 
     drawField(64, 600, "BOOKING REFERENCE", booking.reference);
@@ -936,10 +950,14 @@ function initReservationPage() {
     drawField(308, 474, "CONTACT", booking.contact);
 
     drawText("F4", 7.5, 64, 434, "OCCASION / PRE-ORDER NOTES", "0.612 0.125 0.125");
-    const noteLines = wrapPlainLines(
+    const allNoteLines = wrapPlainLines(
       booking.notes || "None specified (standard a la carte service)",
-      78
-    ).slice(0, 2);
+      76
+    );
+    const noteLines = allNoteLines.slice(0, 2);
+    if (allNoteLines.length > 2) {
+      noteLines[1] = truncatePdfField(noteLines[1], 74);
+    }
     noteLines.forEach((line, idx) => {
       drawText("F3", 9.8, 64, 419 - idx * 13, line, "0.169 0.051 0.051");
     });
@@ -1117,7 +1135,7 @@ function initReservationPage() {
     if (!manageDrawer) return;
     drawerTrigger = document.activeElement;
     renderRecentRefs();
-    if (lastBookedPayload && manageRefInput && !manageRefInput.value) {
+    if (lastBookedPayload && manageRefInput && activeManagedRef !== lastBookedPayload.reference) {
       manageRefInput.value = lastBookedPayload.reference;
       lookupBooking(lastBookedPayload.reference);
     }
@@ -1229,6 +1247,13 @@ function initReservationPage() {
         const data = await resp.json();
         if (data?.reference) refCode = data.reference;
         deliveredByApi = Boolean(data?.emailSent);
+      } else if (resp.status === 400) {
+        const errData = await resp.json().catch(() => ({}));
+        if (warningEl) {
+          warningEl.hidden = false;
+          warningEl.textContent = errData?.error || "Please check your reservation details.";
+        }
+        return;
       }
     } catch {
       // Static hosting without Cloudflare Function falls back seamlessly to local persistence + mailto

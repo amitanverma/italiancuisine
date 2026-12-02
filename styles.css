@@ -2624,7 +2624,7 @@ html.js-reveal .reveal.is-visible {
     flex-direction: column;
   }
 
-  .site-footer {
+  .has-mobile-bar .site-footer {
     padding-bottom: 5.5rem;
   }
 
