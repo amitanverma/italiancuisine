@@ -1592,14 +1592,14 @@ h3 {
   background: var(--crimson);
 }
 
-/* Scroll Reveal */
-.reveal {
+/* Scroll Reveal (progressive enhancement: visible unless JS enables reveal) */
+html.js-reveal .reveal {
   opacity: 0;
   transform: translateY(18px);
   transition: opacity 0.55s ease, transform 0.55s ease;
 }
 
-.reveal.is-visible {
+html.js-reveal .reveal.is-visible {
   opacity: 1;
   transform: none;
 }
@@ -1609,7 +1609,7 @@ h3 {
     scroll-behavior: auto;
   }
 
-  .reveal {
+  html.js-reveal .reveal {
     opacity: 1;
     transform: none;
     transition: none;

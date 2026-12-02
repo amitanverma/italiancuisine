@@ -147,7 +147,7 @@ function initMenuFiltering() {
 }
 
 function initScrollEffects() {
-  const revealEls = document.querySelectorAll(".reveal");
+  const revealEls = Array.from(document.querySelectorAll(".reveal"));
   const sectionEls = document.querySelectorAll("section[data-section]");
   const navLinks = document.querySelectorAll("a[data-nav-section]");
 
@@ -156,19 +156,41 @@ function initScrollEffects() {
     return;
   }
 
+  const revealVisibleNow = () => {
+    const triggerBottom = (window.innerHeight || document.documentElement.clientHeight) + 120;
+    revealEls.forEach((el) => {
+      if (el.classList.contains("is-visible")) return;
+      const rect = el.getBoundingClientRect();
+      if (rect.top <= triggerBottom) {
+        el.classList.add("is-visible");
+      }
+    });
+  };
+
+  // Reveal elements already above or near the viewport before enabling CSS hiding
+  revealVisibleNow();
+  document.documentElement.classList.add("js-reveal");
+
   const revealObserver = new IntersectionObserver(
     (entries, observer) => {
       entries.forEach((entry) => {
-        if (entry.isIntersecting) {
+        if (entry.isIntersecting || entry.boundingClientRect.top <= window.innerHeight + 120) {
           entry.target.classList.add("is-visible");
           observer.unobserve(entry.target);
         }
       });
     },
-    { threshold: 0.12 }
+    { threshold: 0.01, rootMargin: "120px 0px 120px 0px" }
   );
 
-  revealEls.forEach((el) => revealObserver.observe(el));
+  revealEls.forEach((el) => {
+    if (!el.classList.contains("is-visible")) {
+      revealObserver.observe(el);
+    }
+  });
+
+  window.addEventListener("scroll", revealVisibleNow, { passive: true });
+  window.addEventListener("hashchange", () => window.setTimeout(revealVisibleNow, 60));
 
   const navObserver = new IntersectionObserver(
     (entries) => {
