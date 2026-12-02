@@ -120,29 +120,22 @@ select {
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
-  width: 36px;
-  height: 36px;
-  border-radius: 10px;
-  background-color: var(--burgundy);
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 32% 28%, var(--crimson) 0%, var(--burgundy) 78%);
+  border: 1.5px solid rgba(249, 241, 222, 0.55);
   box-shadow: 0 5px 14px rgba(93, 18, 18, 0.24);
-}
-
-.brand-crest::after {
-  content: "";
-  position: absolute;
-  inset: 3px;
-  border-radius: 7px;
-  border: 1px solid rgba(249, 241, 222, 0.38);
-  pointer-events: none;
 }
 
 .brand-crest-v {
   font-family: var(--font-script);
-  font-size: 1.9rem;
+  font-size: 1.55rem;
   font-weight: 400;
   line-height: 1;
   color: var(--bg-cream);
-  transform: translate(-1px, 2px);
+  padding-top: 3px;
+  padding-right: 3px;
 }
 
 .brand-wordmark {
@@ -1865,31 +1858,39 @@ html.js-glider-ready .menu-tab.is-active {
   pointer-events: none;
 }
 
-.svg-table:hover:not(.is-taken) .fp-top,
-.svg-table:focus-visible:not(.is-taken) .fp-top {
-  fill: rgba(156, 32, 32, 0.09);
+.svg-table:hover:not(.is-taken):not(.is-selected) .fp-top,
+.svg-table:focus-visible:not(.is-taken):not(.is-selected) .fp-top {
+  fill: rgba(156, 32, 32, 0.1);
   stroke-width: 2.2;
 }
 
-.svg-table:hover:not(.is-taken) .fp-chair,
-.svg-table:hover:not(.is-taken) .fp-stool {
-  fill: rgba(156, 32, 32, 0.14);
+.svg-table:hover:not(.is-taken):not(.is-selected) .fp-chair,
+.svg-table:hover:not(.is-taken):not(.is-selected) .fp-stool {
+  fill: rgba(156, 32, 32, 0.16);
 }
 
-.svg-table.is-selected .fp-top {
+.svg-table.is-selected .fp-top,
+.svg-table.is-selected:hover .fp-top,
+.svg-table.is-selected:focus-visible .fp-top {
   fill: var(--crimson);
   stroke: var(--burgundy);
-  stroke-width: 2;
+  stroke-width: 2.2;
 }
 
 .svg-table.is-selected .fp-chair,
-.svg-table.is-selected .fp-stool {
+.svg-table.is-selected .fp-stool,
+.svg-table.is-selected:hover .fp-chair,
+.svg-table.is-selected:hover .fp-stool {
   fill: var(--burgundy);
   stroke: var(--burgundy);
 }
 
 .svg-table.is-selected .fp-tcode,
-.svg-table.is-selected .fp-tcap {
+.svg-table.is-selected .fp-tcap,
+.svg-table.is-selected:hover .fp-tcode,
+.svg-table.is-selected:hover .fp-tcap,
+.svg-table.is-selected:focus-visible .fp-tcode,
+.svg-table.is-selected:focus-visible .fp-tcap {
   fill: var(--bg-cream);
 }
 
