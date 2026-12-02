@@ -20,7 +20,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Great+Vibes&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=8">
+  <link rel="stylesheet" href="styles.css?v=9">
 </head>
 <body>
   <header class="site-header">
@@ -50,6 +50,7 @@
         <button type="button" class="nav-cta" data-open-reserve>Reserve a Table</button>
       </nav>
     </div>
+    <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
   </header>
 
   <main id="top">
@@ -1180,7 +1181,11 @@
 
       <!-- Confirmed / Booked View -->
       <div id="reserve-confirmed-view" class="reserve-confirmed" hidden>
-        <div class="booked-badge" aria-hidden="true">&#10003;</div>
+        <div class="booked-badge" aria-hidden="true">
+          <svg class="booked-check" viewBox="0 0 32 32" width="30" height="30" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+            <path class="booked-check-path" d="M7.5 16.5l5.5 5.5 11.5-12"/>
+          </svg>
+        </div>
         <p class="eyebrow" id="booked-status-eyebrow">Reservation Confirmed</p>
         <h3>Your Table is Booked</h3>
         <p class="booked-ref">Reference: <strong id="booked-ref-code">VA-2026-1042</strong></p>
@@ -1213,6 +1218,6 @@
     </figure>
   </div>
 
-  <script src="script.js?v=8"></script>
+  <script src="script.js?v=9"></script>
 </body>
 </html>

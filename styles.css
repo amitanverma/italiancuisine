@@ -100,6 +100,19 @@ select {
   border-bottom: 1px solid var(--border-crimson);
 }
 
+.scroll-progress {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 2.5px;
+  background: linear-gradient(90deg, var(--burgundy) 0%, var(--crimson) 100%);
+  transform-origin: left center;
+  transform: scaleX(var(--scroll-progress, 0));
+  pointer-events: none;
+  will-change: transform;
+}
+
 .header-inner {
   display: flex;
   align-items: center;
@@ -421,6 +434,78 @@ h3 {
 
 .hero {
   padding: 4rem 0 5rem;
+  overflow: hidden;
+}
+
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: -12% -8%;
+  z-index: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(circle at 26% 36%, rgba(205, 58, 58, 0.28) 0%, transparent 48%),
+    radial-gradient(circle at 78% 42%, rgba(249, 241, 222, 0.1) 0%, transparent 44%);
+  animation: heroGlow 10s ease-in-out infinite alternate;
+}
+
+@keyframes heroGlow {
+  0% {
+    opacity: 0.65;
+    transform: scale(1) translate3d(0, 0, 0);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1.06) translate3d(1.5%, -1.5%, 0);
+  }
+}
+
+@keyframes heroRise {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes kenBurns {
+  0% {
+    transform: scale(1);
+  }
+  100% {
+    transform: scale(1.055);
+  }
+}
+
+.hero-eyebrow {
+  animation: heroRise 0.6s 0.05s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.hero-title .title-script {
+  animation: heroRise 0.65s 0.16s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.hero-title .title-serif {
+  animation: heroRise 0.65s 0.28s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.hero-lead {
+  animation: heroRise 0.65s 0.38s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.hero-actions {
+  animation: heroRise 0.65s 0.48s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.hero-strip {
+  animation: heroRise 0.65s 0.58s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.hero-visual {
+  animation: heroRise 0.78s 0.32s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 .hero-split {
@@ -536,11 +621,12 @@ h3 {
   width: 100%;
   aspect-ratio: 4 / 3;
   object-fit: cover;
-  transition: transform 0.4s ease;
+  animation: kenBurns 16s ease-in-out infinite alternate;
+  will-change: transform;
 }
 
-.hero-frame:hover img {
-  transform: scale(1.03);
+.hero-frame:hover {
+  border-color: rgba(249, 241, 222, 0.62);
 }
 
 .hero-caption {
@@ -1573,6 +1659,12 @@ html.js-glider-ready .menu-tab.is-active {
   justify-content: center;
   padding: 1.25rem;
   overflow-y: auto;
+  opacity: 0;
+  transition: opacity 0.24s ease;
+}
+
+.modal.is-open {
+  opacity: 1;
 }
 
 .modal[hidden] {
@@ -1589,6 +1681,14 @@ html.js-glider-ready .menu-tab.is-active {
   border-radius: 24px;
   padding: 2.25rem;
   box-shadow: var(--shadow-deep);
+  opacity: 0;
+  transform: translateY(14px) scale(0.97);
+  transition: opacity 0.28s cubic-bezier(0.22, 1, 0.36, 1), transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.modal.is-open .modal-dialog {
+  opacity: 1;
+  transform: none;
 }
 
 .modal-close {
@@ -1989,18 +2089,57 @@ html.js-glider-ready .menu-tab.is-active {
 }
 
 .booked-badge {
-  width: 58px;
-  height: 58px;
+  position: relative;
+  width: 62px;
+  height: 62px;
   margin: 0 auto 1rem;
   border-radius: 50%;
   background: var(--crimson);
   color: var(--bg-cream);
-  font-size: 1.65rem;
-  font-weight: 700;
   display: flex;
   align-items: center;
   justify-content: center;
   box-shadow: 0 10px 24px rgba(156, 32, 32, 0.28);
+}
+
+.booked-badge::after {
+  content: "";
+  position: absolute;
+  inset: -4px;
+  border-radius: 50%;
+  border: 2px solid var(--crimson);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.booked-check-path {
+  stroke-dasharray: 36;
+  stroke-dashoffset: 36;
+}
+
+.reserve-confirmed:not([hidden]) .booked-check-path {
+  animation: checkDraw 0.52s 0.16s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.reserve-confirmed:not([hidden]) .booked-badge::after {
+  animation: bookedRipple 0.9s 0.12s ease-out forwards;
+}
+
+@keyframes checkDraw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes bookedRipple {
+  0% {
+    transform: scale(0.92);
+    opacity: 0.75;
+  }
+  100% {
+    transform: scale(1.48);
+    opacity: 0;
+  }
 }
 
 .reserve-confirmed h3 {
@@ -2074,6 +2213,12 @@ html.js-glider-ready .menu-tab.is-active {
   align-items: center;
   justify-content: center;
   padding: 1.5rem;
+  opacity: 0;
+  transition: opacity 0.24s ease;
+}
+
+.lightbox.is-open {
+  opacity: 1;
 }
 
 .lightbox[hidden] {
@@ -2084,6 +2229,14 @@ html.js-glider-ready .menu-tab.is-active {
   margin: 0;
   max-width: min(920px, 94vw);
   text-align: center;
+  opacity: 0;
+  transform: scale(0.96);
+  transition: opacity 0.26s cubic-bezier(0.22, 1, 0.36, 1), transform 0.26s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.lightbox.is-open .lightbox-figure {
+  opacity: 1;
+  transform: none;
 }
 
 .lightbox-figure img {
@@ -2152,8 +2305,23 @@ html.js-reveal .reveal.is-visible {
     transform: none !important;
   }
 
-  .map-pulse {
+  .map-pulse,
+  .hero::before,
+  .hero-eyebrow,
+  .hero-title .title-script,
+  .hero-title .title-serif,
+  .hero-lead,
+  .hero-actions,
+  .hero-strip,
+  .hero-visual,
+  .hero-frame img,
+  .reserve-confirmed:not([hidden]) .booked-badge::after {
     animation: none;
+  }
+
+  .reserve-confirmed:not([hidden]) .booked-check-path {
+    animation: none;
+    stroke-dashoffset: 0;
   }
 
   * {

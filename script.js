@@ -333,6 +333,15 @@ function initScrollEffects() {
     if (current) setActiveNav(current);
   };
 
+  const progressEl = document.getElementById("scroll-progress");
+
+  const updateScrollProgress = () => {
+    if (!progressEl) return;
+    const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+    const ratio = maxScroll > 0 ? Math.min(1, Math.max(0, window.scrollY / maxScroll)) : 0;
+    progressEl.style.setProperty("--scroll-progress", ratio.toFixed(4));
+  };
+
   let parallaxTicking = false;
   const updateParallax = () => {
     parallaxTicking = false;
@@ -352,6 +361,7 @@ function initScrollEffects() {
   const onScroll = () => {
     revealVisibleNow();
     updateActiveNavOnScroll();
+    updateScrollProgress();
     if (!parallaxTicking) {
       parallaxTicking = true;
       window.requestAnimationFrame(updateParallax);
@@ -359,9 +369,44 @@ function initScrollEffects() {
   };
 
   window.addEventListener("scroll", onScroll, { passive: true });
+  window.addEventListener("resize", updateScrollProgress, { passive: true });
   window.addEventListener("hashchange", () => window.setTimeout(revealVisibleNow, 60));
   updateActiveNavOnScroll();
+  updateScrollProgress();
   updateParallax();
+}
+
+const dialogCloseTimers = new WeakMap();
+
+function openAnimatedOverlay(el) {
+  const prevTimer = dialogCloseTimers.get(el);
+  if (prevTimer) {
+    window.clearTimeout(prevTimer);
+    dialogCloseTimers.delete(el);
+  }
+  el.hidden = false;
+  document.body.style.overflow = "hidden";
+  // Force style flush so opacity:0 -> .is-open transitions reliably on every open
+  void el.offsetWidth;
+  el.classList.add("is-open");
+}
+
+function closeAnimatedOverlay(el, onClosed) {
+  if (el.hidden) return;
+  el.classList.remove("is-open");
+  document.body.style.overflow = "";
+  const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (reduced) {
+    el.hidden = true;
+    onClosed?.();
+    return;
+  }
+  const timer = window.setTimeout(() => {
+    el.hidden = true;
+    dialogCloseTimers.delete(el);
+    onClosed?.();
+  }, 240);
+  dialogCloseTimers.set(el, timer);
 }
 
 function initLightbox() {
@@ -375,14 +420,13 @@ function initLightbox() {
   let lastTrigger = null;
 
   const closeLightbox = () => {
-    if (lightbox.hidden) return;
-    lightbox.hidden = true;
-    lightboxImg.src = "";
-    document.body.style.overflow = "";
-    if (lastTrigger instanceof HTMLElement) {
-      lastTrigger.focus();
-    }
-    lastTrigger = null;
+    closeAnimatedOverlay(lightbox, () => {
+      lightboxImg.src = "";
+      if (lastTrigger instanceof HTMLElement) {
+        lastTrigger.focus();
+      }
+      lastTrigger = null;
+    });
   };
 
   zoomableImages.forEach((img) => {
@@ -394,8 +438,7 @@ function initLightbox() {
       lightboxImg.src = img.currentSrc || img.src;
       lightboxImg.alt = img.alt;
       lightboxCaption.textContent = img.getAttribute("data-lightbox") || img.alt;
-      lightbox.hidden = false;
-      document.body.style.overflow = "hidden";
+      openAnimatedOverlay(lightbox);
       if (lightboxClose instanceof HTMLElement) {
         lightboxClose.focus();
       }
@@ -761,18 +804,16 @@ function initReservationModal() {
     if (notes && notesInput) {
       notesInput.value = notes;
     }
-    modal.hidden = false;
-    document.body.style.overflow = "hidden";
+    openAnimatedOverlay(modal);
     closeBtn?.focus();
   };
 
   const closeModal = () => {
-    if (modal.hidden) return;
-    modal.hidden = true;
-    document.body.style.overflow = "";
-    if (lastFocused instanceof HTMLElement) {
-      lastFocused.focus();
-    }
+    closeAnimatedOverlay(modal, () => {
+      if (lastFocused instanceof HTMLElement) {
+        lastFocused.focus();
+      }
+    });
   };
 
   openTriggers.forEach((trigger) => {
