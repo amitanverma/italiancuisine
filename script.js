@@ -43,4 +43,60 @@ document.addEventListener("DOMContentLoaded", () => {
       });
     });
   });
+
+  // Accessible image lightbox for restaurant & dish photography
+  const lightbox = document.getElementById("lightbox");
+  const lightboxImg = document.getElementById("lightbox-img");
+  const lightboxCaption = document.getElementById("lightbox-caption");
+  const lightboxClose = document.querySelector(".lightbox-close");
+  const zoomableImages = document.querySelectorAll("img[data-lightbox]");
+  let lastTrigger = null;
+
+  const closeLightbox = () => {
+    if (!lightbox || lightbox.hidden) return;
+    lightbox.hidden = true;
+    if (lightboxImg) lightboxImg.src = "";
+    if (lastTrigger instanceof HTMLElement) {
+      lastTrigger.focus();
+    }
+    lastTrigger = null;
+  };
+
+  if (lightbox && lightboxImg && lightboxCaption) {
+    zoomableImages.forEach((img) => {
+      img.setAttribute("tabindex", "0");
+      img.setAttribute("role", "button");
+
+      const openImage = () => {
+        lastTrigger = img;
+        lightboxImg.src = img.currentSrc || img.src;
+        lightboxImg.alt = img.alt;
+        lightboxCaption.textContent = img.getAttribute("data-lightbox") || img.alt;
+        lightbox.hidden = false;
+        if (lightboxClose instanceof HTMLElement) {
+          lightboxClose.focus();
+        }
+      };
+
+      img.addEventListener("click", openImage);
+      img.addEventListener("keydown", (event) => {
+        if (event.key === "Enter" || event.key === " ") {
+          event.preventDefault();
+          openImage();
+        }
+      });
+    });
+
+    lightboxClose?.addEventListener("click", closeLightbox);
+    lightbox.addEventListener("click", (event) => {
+      if (event.target === lightbox) {
+        closeLightbox();
+      }
+    });
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape") {
+        closeLightbox();
+      }
+    });
+  }
 });

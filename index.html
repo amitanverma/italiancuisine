@@ -3,11 +3,11 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Vai Avanti — Italian Kitchen &amp; Dining</title>
-  <meta name="description" content="Vai Avanti — Fresh handmade pasta, wood-fired classics, and warm Italian hospitality.">
+  <title>Vai Avanti — Fine Italian Dining on Marine Drive, South Mumbai</title>
+  <meta name="description" content="Vai Avanti — An elegant seaside Italian fine-dining restaurant on Marine Drive, South Mumbai, featuring rare Blue Lobster, handmade pasta, and authentic Italian artistry.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Great+Vibes&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -15,7 +15,10 @@
     <div class="container header-inner">
       <a href="#top" class="brand" aria-label="Vai Avanti home">
         <span class="brand-mark" aria-hidden="true"></span>
-        <span class="brand-name">Vai Avanti</span>
+        <span class="brand-wordmark">
+          <span class="brand-script">Vai</span>
+          <span class="brand-name">Avanti</span>
+        </span>
       </a>
 
       <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" aria-label="Toggle navigation menu">
@@ -25,85 +28,224 @@
       </button>
 
       <nav id="primary-nav" class="primary-nav" aria-label="Primary">
-        <a href="#about">Our Story</a>
+        <a href="#about">About Us</a>
+        <a href="#chefs">Our Chefs</a>
+        <a href="#signatures">Signature Dishes</a>
         <a href="#menu">Menu</a>
-        <a href="#gallery">Gallery</a>
         <a href="#visit" class="nav-cta">Visit Us</a>
       </nav>
     </div>
   </header>
 
   <main id="top">
-    <section class="hero">
-      <div class="container hero-grid">
-        <div class="hero-content">
-          <p class="eyebrow">Authentic Italian Kitchen</p>
-          <h1>Warm plates, fresh pasta, and evenings meant to linger.</h1>
+    <!-- Hero (Inspired by Cover Slide) -->
+    <section class="hero diamond-backdrop">
+      <div class="container hero-inner">
+        <div class="slide-topbar" aria-label="Restaurant highlights">
+          <span class="topbar-label">Newly<br>Opened</span>
+          <span class="topbar-rule" aria-hidden="true"></span>
+          <span class="year-pill">2026</span>
+          <span class="topbar-rule" aria-hidden="true"></span>
+          <span class="topbar-label topbar-label--right">Fine<br>Dining</span>
+        </div>
+
+        <div class="hero-center">
+          <h1 class="hero-title" aria-label="Vai Avanti">
+            <span class="title-script">Vai</span>
+            <span class="title-serif">Avanti</span>
+          </h1>
           <p class="hero-lead">
-            Welcome to <strong>Vai Avanti</strong> — a neighborhood Italian restaurant celebrating simple seasonal ingredients, slow-simmered sauces, and handmade pasta crafted daily.
+            An elegant seaside Italian restaurant on Marine Drive in the heart of South Mumbai — celebrating rare delicacies, handmade pasta, and convivial evenings by the water.
           </p>
           <div class="hero-actions">
-            <a href="#menu" class="btn btn-primary">Explore the Menu</a>
-            <a href="#visit" class="btn btn-outline">Hours &amp; Location</a>
-          </div>
-        </div>
-
-        <div class="hero-media">
-          <div class="photo-placeholder photo-placeholder--hero" role="img" aria-label="Placeholder for main restaurant photograph">
-            <span class="placeholder-tag">Photo Coming Soon</span>
-            <p class="placeholder-title">Signature Dish &amp; Dining Room</p>
-            <p class="placeholder-hint">Add photograph in <code>Images/</code></p>
+            <a href="#signatures" class="btn btn-cream">Signature Dishes</a>
+            <a href="#menu" class="btn btn-outline-cream">Explore Full Menu</a>
           </div>
         </div>
       </div>
     </section>
 
-    <div class="accent-ribbon" aria-hidden="true"></div>
-
+    <!-- About Us (Page 2) -->
     <section id="about" class="section about">
-      <div class="container about-grid">
-        <div class="about-media">
-          <div class="photo-placeholder photo-placeholder--tall" role="img" aria-label="Placeholder for kitchen or pasta-making photograph">
-            <span class="placeholder-tag">Photo Coming Soon</span>
-            <p class="placeholder-title">From Our Kitchen</p>
-            <p class="placeholder-hint">Add photograph in <code>Images/</code></p>
-          </div>
+      <div class="container">
+        <div class="slide-topbar slide-topbar--crimson" aria-hidden="true">
+          <span class="topbar-label">Newly<br>Opened</span>
+          <span class="year-pill year-pill--crimson">2026</span>
+          <span class="topbar-label topbar-label--right">Fine<br>Dining</span>
         </div>
 
-        <div class="about-content">
-          <p class="eyebrow">Our Story</p>
-          <h2>Tradition that keeps moving forward.</h2>
-          <p>
-            <em>Vai Avanti</em> means "go forward" — a tribute to family recipes carried across generations and brought to life with bright local produce, olive oil, and patience.
-          </p>
-          <p>
-            From crisp Roman-style starters to hand-rolled tagliatelle and citrus-kissed desserts, every plate is prepared to share around a lively table.
-          </p>
-          <div class="highlights">
-            <div class="highlight-card">
-              <h3>Handmade Pasta</h3>
-              <p>Rolled fresh every morning using stone-ground semolina and pasture eggs.</p>
+        <div class="about-layout">
+          <figure class="framed-photo framed-photo--left">
+            <img
+              src="Images/Core%20Elements%20of%20a%20Brand%20Strategy.jpg"
+              alt="Marine Drive coastline in South Mumbai at sunset near Vai Avanti"
+              loading="eager"
+              data-lightbox="Marine Drive, South Mumbai — Our seaside home in the heart of SoBo"
+            >
+          </figure>
+
+          <div class="about-content">
+            <h2 class="stacked-heading stacked-heading--crimson">
+              <span class="heading-script">About</span>
+              <span class="heading-serif">US</span>
+            </h2>
+            <p>
+              Located on Marine Drive, Vai Avanti is an elegant seaside restaurant in the heart of South Mumbai. Our restaurant offers a warm, inviting atmosphere where guests can truly immerse themselves in the ambience. Alongside serving authentic Italian cuisine, we take pride in using exceptional, high-quality ingredients and rare delicacies, including Blue Lobster.
+            </p>
+            <p>
+              We are passionate about our food and committed to maintaining the highest standards of quality. For us, dining is far more than simply enjoying a meal. We strive to offer our guests an exceptional experience through exquisite cuisine, impeccable service and a convivial atmosphere where they can unwind, connect and savour every moment.
+            </p>
+            <div class="about-pillars">
+              <div class="pillar-item">
+                <h3>Seaside SoBo</h3>
+                <p>Sweeping Marine Drive views and warm coastal elegance.</p>
+              </div>
+              <div class="pillar-item">
+                <h3>Rare Delicacies</h3>
+                <p>Featuring Blue Lobster, fresh truffles, and handmade pasta.</p>
+              </div>
             </div>
-            <div class="highlight-card">
-              <h3>Seasonal Produce</h3>
-              <p>Sun-ripened tomatoes, fragrant basil, and market vegetables at their peak.</p>
+          </div>
+
+          <figure class="framed-photo framed-photo--right">
+            <img
+              src="Images/Core%20Elements%20of%20a%20Brand%20Strategy%20(1).jpg"
+              alt="Overhead spread of authentic Italian spaghetti with fresh basil, shaved Parmigiano, tomatoes, and red wine"
+              loading="lazy"
+              data-lightbox="Authentic Italian table spread with fresh pasta, basil, and wine"
+            >
+          </figure>
+        </div>
+
+        <div class="crimson-bar" aria-hidden="true"></div>
+      </div>
+    </section>
+
+    <!-- Meet Our Chefs (Page 3) -->
+    <section id="chefs" class="section chefs-section">
+      <div class="container">
+        <div class="crimson-showcase">
+          <span class="corner-diamond corner-diamond--tl" aria-hidden="true"></span>
+          <span class="corner-diamond corner-diamond--tr" aria-hidden="true"></span>
+          <span class="corner-diamond corner-diamond--bl" aria-hidden="true"></span>
+          <span class="corner-diamond corner-diamond--br" aria-hidden="true"></span>
+
+          <div class="chefs-grid">
+            <div class="chef-cards">
+              <article class="cream-card chef-card">
+                <h3>Chef Alessandro Moretti – Executive Head Chef</h3>
+                <p>
+                  Leading our culinary team is Chef Alessandro Moretti, a Michelin-starred chef renowned for his mastery of traditional Italian cuisine. With decades of expertise, he brings innovation, precision and authentic Italian artistry to every creation.
+                </p>
+              </article>
+
+              <article class="cream-card chef-card">
+                <h3>Chef Lorenzo Bellini – Head of Speciality Cuisine</h3>
+                <p>
+                  Working alongside him is Chef Lorenzo Bellini, a distinguished chef specialising in exquisite seafood and rare ingredients. His expertise in delicacies such as Blue Lobster and fresh truffles brings an extraordinary touch to the Vai Avanti experience.
+                </p>
+              </article>
+            </div>
+
+            <div class="cream-card chef-portrait-card">
+              <div class="chef-portrait-inner">
+                <h2 class="stacked-heading stacked-heading--crimson stacked-heading--compact">
+                  <span class="heading-script">Meet Our</span>
+                  <span class="heading-serif">Chefs</span>
+                </h2>
+                <figure class="chef-photo-frame">
+                  <img
+                    src="Images/Core%20Elements%20of%20a%20Brand%20Strategy%20(2).jpg"
+                    alt="Executive Head Chef Alessandro Moretti and Head of Speciality Cuisine Lorenzo Bellini in Vai Avanti chef coats"
+                    loading="lazy"
+                    data-lightbox="Chef Alessandro Moretti &amp; Chef Lorenzo Bellini in the Vai Avanti kitchen"
+                  >
+                </figure>
+              </div>
             </div>
           </div>
         </div>
       </div>
     </section>
 
+    <!-- Signature Dishes (Page 4) -->
+    <section id="signatures" class="section signatures-section">
+      <div class="container">
+        <div class="crimson-showcase crimson-showcase--burgundy">
+          <span class="corner-diamond corner-diamond--tl" aria-hidden="true"></span>
+          <span class="corner-diamond corner-diamond--tr" aria-hidden="true"></span>
+          <span class="corner-diamond corner-diamond--bl" aria-hidden="true"></span>
+          <span class="corner-diamond corner-diamond--br" aria-hidden="true"></span>
+
+          <div class="signatures-header">
+            <h2 class="inline-mixed-heading">
+              <span class="heading-script heading-script--cream">Signature</span>
+              <span class="heading-serif heading-serif--cream">Dishes</span>
+            </h2>
+          </div>
+
+          <div class="signatures-grid">
+            <article class="cream-card signature-card">
+              <figure class="signature-media">
+                <img
+                  src="Images/Core%20Elements%20of%20a%20Brand%20Strategy%20(3).jpg"
+                  alt="Linguine all'astice served with whole Blue Lobster, cherry tomatoes, basil, and white wine by a seaside window"
+                  loading="lazy"
+                  data-lightbox="Linguine all'astice — Exclusively featuring the exceptionally rare Blue Lobster"
+                >
+              </figure>
+              <div class="signature-body">
+                <h3>Linguine all'astice</h3>
+                <p>Exclusively featuring the exceptionally rare Blue Lobster, found in just 1 in 2 million.</p>
+              </div>
+            </article>
+
+            <article class="cream-card signature-card">
+              <figure class="signature-media">
+                <img
+                  src="Images/Core%20Elements%20of%20a%20Brand%20Strategy%20(4).jpg"
+                  alt="Pizza Mastunicola topped with fresh basil and aged cheese grated tableside"
+                  loading="lazy"
+                  data-lightbox="Pizza Mastunicola — Traditional Neapolitan heritage pizza with strutto and aged cheese"
+                >
+              </figure>
+              <div class="signature-body">
+                <h3>Pizza Mastunicola</h3>
+                <p>Traditionally prepared with rendered pork lard (strutto) instead of olive oil or tomato sauce.</p>
+              </div>
+            </article>
+
+            <article class="cream-card signature-card">
+              <figure class="signature-media">
+                <img
+                  src="Images/Core%20Elements%20of%20a%20Brand%20Strategy%20(5).jpg"
+                  alt="Ravioli Ricotta e Spinaci al Tartufo garnished with shaved black truffle and fresh basil"
+                  loading="lazy"
+                  data-lightbox="Ravioli Ricotta e Spinaci al Tartufo — Handcrafted ravioli with truffle cream and aged cheese"
+                >
+              </figure>
+              <div class="signature-body">
+                <h3>Ravioli Ricotta e Spinaci al Tartufo</h3>
+                <p>Handcrafted ricotta and spinach ravioli, finished with a luxurious truffle cream sauce and aged Parmigiano or Pecorino Romano.</p>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Full Menu -->
     <section id="menu" class="section menu-section">
       <div class="container">
         <div class="section-header">
-          <p class="eyebrow">The Menu</p>
+          <p class="eyebrow">The Complete Menu</p>
           <h2>Crafted for every course</h2>
-          <p class="section-subtitle">Select a category below to browse our dishes. Seasonal specials change weekly.</p>
+          <p class="section-subtitle">Explore our signature creations alongside every course from our kitchen. Select a category below to browse.</p>
         </div>
 
         <div class="menu-tabs" role="tablist" aria-label="Menu categories">
           <button class="menu-tab is-active" type="button" role="tab" aria-selected="true" data-category="antipasti">Antipasti</button>
-          <button class="menu-tab" type="button" role="tab" aria-selected="false" data-category="primi">Primi</button>
+          <button class="menu-tab" type="button" role="tab" aria-selected="false" data-category="primi">Primi &amp; Pizze</button>
           <button class="menu-tab" type="button" role="tab" aria-selected="false" data-category="secondi">Secondi</button>
           <button class="menu-tab" type="button" role="tab" aria-selected="false" data-category="dolci">Dolci &amp; Drinks</button>
         </div>
@@ -141,6 +283,27 @@
           </div>
 
           <div class="menu-grid" data-panel="primi" role="tabpanel" hidden>
+            <article class="menu-item menu-item--signature">
+              <div class="menu-item-head">
+                <h3>Linguine all'astice <span class="badge-signature">Signature</span></h3>
+                <span class="price">Seasonal</span>
+              </div>
+              <p>Exclusively featuring the exceptionally rare Blue Lobster, found in just 1 in 2 million.</p>
+            </article>
+            <article class="menu-item menu-item--signature">
+              <div class="menu-item-head">
+                <h3>Ravioli Ricotta e Spinaci al Tartufo <span class="badge-signature">Signature</span></h3>
+                <span class="price">Seasonal</span>
+              </div>
+              <p>Handcrafted ricotta and spinach ravioli, finished with a luxurious truffle cream sauce and aged Parmigiano or Pecorino Romano.</p>
+            </article>
+            <article class="menu-item menu-item--signature">
+              <div class="menu-item-head">
+                <h3>Pizza Mastunicola <span class="badge-signature">Signature</span></h3>
+                <span class="price">Seasonal</span>
+              </div>
+              <p>Traditionally prepared with rendered pork lard (strutto) instead of olive oil or tomato sauce.</p>
+            </article>
             <article class="menu-item">
               <div class="menu-item-head">
                 <h3>Tagliatelle al Ragù</h3>
@@ -236,55 +399,42 @@
       </div>
     </section>
 
-    <section id="gallery" class="section gallery">
-      <div class="container">
-        <div class="section-header">
-          <p class="eyebrow">Atmosphere</p>
-          <h2>A glimpse inside Vai Avanti</h2>
-          <p class="section-subtitle">Photography placeholders ready for your upcoming restaurant photos in the <code>Images/</code> folder.</p>
+    <!-- Thank You & Visit Us (Page 8 + Location/Hours) -->
+    <section id="visit" class="section outro diamond-backdrop">
+      <div class="container outro-inner">
+        <div class="slide-topbar" aria-hidden="true">
+          <span class="topbar-label">Newly<br>Opened</span>
+          <span class="topbar-rule"></span>
+          <span class="year-pill">2026</span>
+          <span class="topbar-rule"></span>
+          <span class="topbar-label topbar-label--right">Fine<br>Dining</span>
         </div>
 
-        <div class="gallery-grid">
-          <div class="photo-placeholder photo-placeholder--card" role="img" aria-label="Gallery placeholder 1">
-            <span class="placeholder-tag">Future Photo 01</span>
-            <p class="placeholder-title">Dining Room</p>
-            <p class="placeholder-hint"><code>Images/</code></p>
-          </div>
-          <div class="photo-placeholder photo-placeholder--card" role="img" aria-label="Gallery placeholder 2">
-            <span class="placeholder-tag">Future Photo 02</span>
-            <p class="placeholder-title">Fresh Pasta</p>
-            <p class="placeholder-hint"><code>Images/</code></p>
-          </div>
-          <div class="photo-placeholder photo-placeholder--card" role="img" aria-label="Gallery placeholder 3">
-            <span class="placeholder-tag">Future Photo 03</span>
-            <p class="placeholder-title">Wood-Fired Classics</p>
-            <p class="placeholder-hint"><code>Images/</code></p>
-          </div>
+        <div class="outro-message">
+          <h2 class="inline-mixed-heading inline-mixed-heading--hero">
+            <span class="heading-script heading-script--cream">Thank</span>
+            <span class="heading-serif heading-serif--cream">You</span>
+          </h2>
+          <p class="outro-lead">
+            Thank you for exploring our restaurant. We are committed to serving delicious meals, quality ingredients, and memorable dining experiences for every customer, so make sure not to miss out and visit us in the heart of SoBo.
+          </p>
         </div>
-      </div>
-    </section>
 
-    <section id="visit" class="section visit">
-      <div class="container visit-card">
-        <div class="visit-info">
-          <p class="eyebrow">Hours &amp; Location</p>
-          <h2>Join us for dinner</h2>
-          <p>Walk-ins are always welcome at our bar and patio. For larger groups or evening tables, reach out by phone or email.</p>
-
+        <div class="visit-card">
           <div class="visit-details">
             <div>
-              <h3>Address</h3>
-              <p>124 Via Roma, Suite 100<br>Your City, ST 00000</p>
+              <h3>Location</h3>
+              <p>Marine Drive, South Mumbai (SoBo)<br>Mumbai, Maharashtra</p>
             </div>
             <div>
-              <h3>Hours</h3>
-              <p>Tue – Thu: 5:00 PM – 9:30 PM<br>Fri – Sun: 4:30 PM – 10:30 PM<br>Monday: Closed</p>
+              <h3>Dining Hours</h3>
+              <p>Tue – Thu: 5:00 PM – 10:30 PM<br>Fri – Sun: 12:30 PM – 11:30 PM<br>Monday: Closed</p>
             </div>
             <div>
-              <h3>Contact</h3>
+              <h3>Reservations</h3>
               <p>
-                <a href="tel:+15550142890">(555) 014-2890</a><br>
-                <a href="mailto:hello@vaiavanti.example">hello@vaiavanti.example</a>
+                <a href="tel:+912255501428">+91 22 5550 1428</a><br>
+                <a href="mailto:reservations@vaiavanti.example">reservations@vaiavanti.example</a>
               </p>
             </div>
           </div>
@@ -295,10 +445,22 @@
 
   <footer class="site-footer">
     <div class="container footer-inner">
-      <p class="footer-brand">Vai Avanti</p>
-      <p class="footer-copy">&copy; <span id="year"></span> Vai Avanti Italian Restaurant. All rights reserved.</p>
+      <p class="footer-brand">
+        <span class="brand-script">Vai</span>
+        <span class="brand-name">Avanti</span>
+      </p>
+      <p class="footer-copy">&copy; <span id="year"></span> Vai Avanti — Fine Italian Dining, Marine Drive, South Mumbai.</p>
     </div>
   </footer>
+
+  <!-- Lightbox Modal -->
+  <div class="lightbox" id="lightbox" hidden role="dialog" aria-modal="true" aria-label="Enlarged photograph">
+    <button class="lightbox-close" type="button" aria-label="Close photograph">&times;</button>
+    <figure class="lightbox-figure">
+      <img src="" alt="" id="lightbox-img">
+      <figcaption id="lightbox-caption"></figcaption>
+    </figure>
+  </div>
 
   <script src="script.js"></script>
 </body>

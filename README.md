@@ -1,18 +1,13 @@
 # Vai Avanti
 
-Static website for the **Vai Avanti** Italian restaurant, designed for hosting with GitHub and Cloudflare Pages (free tier) with no backend.
+Static website for **Vai Avanti**, a fine Italian dining restaurant located on Marine Drive in South Mumbai (SoBo), designed for hosting with GitHub and Cloudflare Pages (free tier) with no backend.
 
 ## Project Structure
 
-- `index.html` — Main single-page website in English
-- `styles.css` — Styling with `#F4F3EE` background and light red-to-yellow accents
-- `script.js` — Client-side menu category tabs and mobile navigation
-- `Images/` — Folder reserved for future restaurant photographs (currently empty apart from `.gitkeep`)
-
-## Adding Photographs Later
-
-1. Place your photograph files (e.g., `.jpg`, `.webp`, `.png`) inside the `Images/` directory.
-2. Replace the `.photo-placeholder` blocks in `index.html` with `<img src="Images/your-photo.jpg" alt="...">` elements.
+- `index.html` — Single-page website featuring Hero, About Us, Meet Our Chefs, Signature Dishes, full tabbed Menu, and Visit Us sections
+- `styles.css` — Styling derived from `Core Elements of a Brand Strategy.pdf` using warm cream (`#F9F1DE`), crimson (`#9C2020`), and deep burgundy (`#5D1212` / `#611A1A`) with `Great Vibes`, `Cormorant Garamond`, and `Plus Jakarta Sans` typography
+- `script.js` — Client-side menu category tabs, mobile navigation toggle, and accessible photograph lightbox
+- `Images/` — 6 restaurant, chef, Marine Drive, and signature dish photographs
 
 ## Deploying to Cloudflare Pages (Free Tier)
 
