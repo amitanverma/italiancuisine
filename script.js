@@ -633,9 +633,13 @@ function initReservationModal() {
       if (node) {
         const zone = node.getAttribute("data-zone") || "";
         const seats = node.getAttribute("data-seats") || "2";
+        const ambiance = node.getAttribute("data-ambiance") || "";
         const strong = document.createElement("strong");
         strong.textContent = idLabel(selectedTableId);
         readoutEl.append("Selected: ", strong, ` · ${zone} (Up to ${seats} guests)`);
+        if (tooltipEl && ambiance) {
+          tooltipEl.textContent = `${idLabel(selectedTableId)} · ${ambiance}`;
+        }
         if (zoneSelect && zoneSelect.value !== zone) {
           zoneSelect.value = zone;
         }
@@ -670,7 +674,7 @@ function initReservationModal() {
     });
   });
 
-  // Hover & focus ambiance tooltip on SVG tables
+  // Hover & focus ambiance preview below SVG floor plan
   tableNodes.forEach((el) => {
     const selectTable = () => {
       if (el.classList.contains("is-taken")) return;
@@ -684,11 +688,15 @@ function initReservationModal() {
       const ambiance = el.getAttribute("data-ambiance") || "";
       const taken = el.classList.contains("is-taken");
       tooltipEl.textContent = taken ? `${idLabel(id)} · Already Booked` : `${idLabel(id)} · ${ambiance}`;
-      tooltipEl.hidden = false;
     };
 
     const hideTooltip = () => {
-      if (tooltipEl) tooltipEl.hidden = true;
+      if (!tooltipEl) return;
+      const node = getSelectedNode();
+      const ambiance = node?.getAttribute("data-ambiance") || "";
+      tooltipEl.textContent = ambiance
+        ? `${idLabel(selectedTableId)} · ${ambiance}`
+        : "Hover or tap any table to preview its view";
     };
 
     el.addEventListener("click", selectTable);
