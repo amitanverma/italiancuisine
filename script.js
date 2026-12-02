@@ -511,6 +511,8 @@ function initReservationPage() {
 
   const STORAGE_KEY = "vai_avanti_reservations_v1";
   const RECORDS_KEY = "vai_avanti_booking_records_v1";
+  const IDB_NAME = "VaiAvantiStore";
+  const IDB_STORE = "kv";
   const baseOccupancy = {
     "5:30 PM": ["M2"],
     "7:00 PM": ["W2", "M2"],
@@ -518,27 +520,104 @@ function initReservationPage() {
     "9:45 PM": ["C1"],
   };
 
-  const readJsonStorage = (key) => {
+  const readCookieJson = (key) => {
     try {
-      const raw = window.localStorage.getItem(key);
-      if (!raw) return {};
-      const parsed = JSON.parse(raw);
+      const prefix = `${encodeURIComponent(key)}=`;
+      const hit = document.cookie.split("; ").find((part) => part.startsWith(prefix));
+      if (!hit) return {};
+      const parsed = JSON.parse(decodeURIComponent(hit.slice(prefix.length)));
       return parsed && typeof parsed === "object" ? parsed : {};
     } catch {
       return {};
     }
   };
 
+  const writeCookieJson = (key, data) => {
+    try {
+      const encoded = encodeURIComponent(JSON.stringify(data));
+      if (encoded.length < 3600) {
+        document.cookie = `${encodeURIComponent(key)}=${encoded}; path=/; max-age=2592000; SameSite=Lax`;
+      }
+    } catch {
+      // Ignore cookie write errors (e.g., restricted environments)
+    }
+  };
+
+  const openIdb = () =>
+    new Promise((resolve) => {
+      if (!("indexedDB" in window)) {
+        resolve(null);
+        return;
+      }
+      try {
+        const req = window.indexedDB.open(IDB_NAME, 1);
+        req.onupgradeneeded = () => {
+          const db = req.result;
+          if (!db.objectStoreNames.contains(IDB_STORE)) {
+            db.createObjectStore(IDB_STORE);
+          }
+        };
+        req.onsuccess = () => resolve(req.result);
+        req.onerror = () => resolve(null);
+      } catch {
+        resolve(null);
+      }
+    });
+
+  const idbGet = async (key) => {
+    const db = await openIdb();
+    if (!db) return null;
+    return new Promise((resolve) => {
+      try {
+        const tx = db.transaction(IDB_STORE, "readonly");
+        const req = tx.objectStore(IDB_STORE).get(key);
+        req.onsuccess = () => resolve(req.result && typeof req.result === "object" ? req.result : null);
+        req.onerror = () => resolve(null);
+      } catch {
+        resolve(null);
+      }
+    });
+  };
+
+  const idbSet = async (key, value) => {
+    const db = await openIdb();
+    if (!db) return;
+    try {
+      const tx = db.transaction(IDB_STORE, "readwrite");
+      tx.objectStore(IDB_STORE).put(value, key);
+    } catch {
+      // Ignore IndexedDB errors
+    }
+  };
+
+  const readJsonStorage = (key) => {
+    let fromLs = {};
+    try {
+      const raw = window.localStorage.getItem(key);
+      if (raw) {
+        const parsed = JSON.parse(raw);
+        if (parsed && typeof parsed === "object") fromLs = parsed;
+      }
+    } catch {
+      // Fall back to cookie
+    }
+    const fromCookie = readCookieJson(key);
+    return { ...fromCookie, ...fromLs };
+  };
+
   const writeJsonStorage = (key, data) => {
     try {
       window.localStorage.setItem(key, JSON.stringify(data));
     } catch {
-      // Ignore storage quota / private-mode restrictions
+      // Ignore localStorage quota / private-mode restrictions
     }
+    writeCookieJson(key, data);
+    idbSet(key, data);
   };
 
-  const persistedOccupancy = readJsonStorage(STORAGE_KEY);
-  const bookingRecords = readJsonStorage(RECORDS_KEY);
+  let persistedOccupancy = readJsonStorage(STORAGE_KEY);
+  let bookingRecords = readJsonStorage(RECORDS_KEY);
+  const remoteSlotCache = new Map();
   const dateSlotReservations = new Map();
 
   let bookingMode = "standard";
@@ -559,16 +638,27 @@ function initReservationPage() {
     return new Date(`${isoDate}T00:00:00`).getDay() === 1;
   };
 
+  const syncFromStorage = () => {
+    persistedOccupancy = { ...readJsonStorage(STORAGE_KEY), ...persistedOccupancy };
+    bookingRecords = { ...readJsonStorage(RECORDS_KEY), ...bookingRecords };
+  };
+
   const getTakenSet = (isoDate, slot) => {
     const key = `${isoDate}|${slot}`;
-    if (!dateSlotReservations.has(key)) {
-      const saved = Array.isArray(persistedOccupancy[key]) ? persistedOccupancy[key] : [];
-      dateSlotReservations.set(key, new Set([...(baseOccupancy[slot] || []), ...saved]));
-    }
-    return dateSlotReservations.get(key);
+    const saved = Array.isArray(readJsonStorage(STORAGE_KEY)[key])
+      ? readJsonStorage(STORAGE_KEY)[key]
+      : Array.isArray(persistedOccupancy[key])
+      ? persistedOccupancy[key]
+      : [];
+    const remote = remoteSlotCache.get(key) || [];
+    const localMem = dateSlotReservations.get(key) ? Array.from(dateSlotReservations.get(key)) : [];
+    const merged = new Set([...(baseOccupancy[slot] || []), ...saved, ...remote, ...localMem]);
+    dateSlotReservations.set(key, merged);
+    return merged;
   };
 
   const persistTableBooking = (booking) => {
+    syncFromStorage();
     const key = `${booking.date}|${booking.time}`;
     const taken = getTakenSet(booking.date, booking.time);
     taken.add(booking.tableId);
@@ -580,9 +670,16 @@ function initReservationPage() {
   };
 
   const releaseTableBooking = (booking) => {
+    syncFromStorage();
     const key = `${booking.date}|${booking.time}`;
     const taken = getTakenSet(booking.date, booking.time);
     taken.delete(booking.tableId);
+    if (remoteSlotCache.has(key)) {
+      remoteSlotCache.set(
+        key,
+        remoteSlotCache.get(key).filter((id) => id !== booking.tableId)
+      );
+    }
     persistedOccupancy[key] = Array.from(taken);
     writeJsonStorage(STORAGE_KEY, persistedOccupancy);
 
@@ -591,6 +688,32 @@ function initReservationPage() {
       writeJsonStorage(RECORDS_KEY, bookingRecords);
     }
   };
+
+  // Hydrate from IndexedDB & refresh live slot availability from Cloudflare KV/D1 if bound
+  (async () => {
+    const [idbOcc, idbRec] = await Promise.all([idbGet(STORAGE_KEY), idbGet(RECORDS_KEY)]);
+    let changed = false;
+    if (idbOcc) {
+      persistedOccupancy = { ...idbOcc, ...persistedOccupancy };
+      changed = true;
+    }
+    if (idbRec) {
+      bookingRecords = { ...idbRec, ...bookingRecords };
+      changed = true;
+    }
+    if (changed) {
+      renderFloorPlan();
+      renderRecentRefs();
+    }
+  })();
+
+  window.addEventListener("storage", () => {
+    persistedOccupancy = readJsonStorage(STORAGE_KEY);
+    bookingRecords = readJsonStorage(RECORDS_KEY);
+    dateSlotReservations.clear();
+    renderFloorPlan();
+    renderRecentRefs();
+  });
 
   if (dateInput) {
     const defaultDate = new Date();
@@ -802,8 +925,14 @@ function initReservationPage() {
     });
   });
 
-  dateInput?.addEventListener("change", renderFloorPlan);
-  timeSelect?.addEventListener("change", renderFloorPlan);
+  dateInput?.addEventListener("change", () => {
+    renderFloorPlan();
+    syncRemoteSlotOccupancy();
+  });
+  timeSelect?.addEventListener("change", () => {
+    renderFloorPlan();
+    syncRemoteSlotOccupancy();
+  });
   guestsSelect?.addEventListener("change", updateValidationHint);
 
   zoneSelect?.addEventListener("change", () => {
@@ -1078,9 +1207,45 @@ function initReservationPage() {
     });
   };
 
+  const normalizeLookupRef = (raw) => {
+    const cleaned = String(raw || "")
+      .trim()
+      .toUpperCase()
+      .replace(/^REF:\s*/i, "")
+      .replace(/\s+/g, "");
+    if (/^\d{4}$/.test(cleaned)) return `VA-2026-${cleaned}`;
+    if (/^VA2026\d{4}$/.test(cleaned)) return `VA-2026-${cleaned.slice(-4)}`;
+    return cleaned;
+  };
+
+  const findLocalRecord = (rawQuery) => {
+    syncFromStorage();
+    const rawTrim = String(rawQuery || "").trim();
+    if (!rawTrim) return null;
+
+    const normalizedRef = normalizeLookupRef(rawTrim);
+    if (bookingRecords[normalizedRef]) {
+      return bookingRecords[normalizedRef];
+    }
+
+    const lower = rawTrim.toLowerCase();
+    const digitsOnly = rawTrim.replace(/\D/g, "");
+    const allRecords = Object.values(bookingRecords).reverse();
+    return (
+      allRecords.find((rec) => {
+        const nameMatch = String(rec?.name || "").toLowerCase().includes(lower);
+        const contactMatch = String(rec?.contact || "").toLowerCase().includes(lower);
+        const phoneDigitsMatch =
+          digitsOnly.length >= 6 && String(rec?.contact || "").replace(/\D/g, "").includes(digitsOnly);
+        return nameMatch || contactMatch || phoneDigitsMatch;
+      }) || null
+    );
+  };
+
   // Manage Booking Drawer logic
   const renderRecentRefs = () => {
     if (!recentRefsWrap || !recentRefsList) return;
+    syncFromStorage();
     const refs = Object.keys(bookingRecords).reverse().slice(0, 6);
     recentRefsList.textContent = "";
     recentRefsWrap.hidden = refs.length === 0;
@@ -1099,23 +1264,11 @@ function initReservationPage() {
     });
   };
 
-  const lookupBooking = (rawRef) => {
-    const ref = String(rawRef || "").trim().toUpperCase();
-    if (!manageFeedback || !manageResult) return;
-    const record = bookingRecords[ref];
-
-    if (!record) {
-      activeManagedRef = "";
-      manageResult.hidden = true;
-      manageFeedback.hidden = false;
-      manageFeedback.textContent = `No reservation found for reference "${ref}" in this browser.`;
-      return;
-    }
-
-    activeManagedRef = ref;
-    manageFeedback.hidden = true;
-    manageResult.hidden = false;
-    if (manageResultRef) manageResultRef.textContent = ref;
+  const showManagedRecord = (record) => {
+    activeManagedRef = record.reference;
+    if (manageFeedback) manageFeedback.hidden = true;
+    if (manageResult) manageResult.hidden = false;
+    if (manageResultRef) manageResultRef.textContent = record.reference;
     if (manageStatusPill) {
       manageStatusPill.textContent = record.status || "Confirmed";
     }
@@ -1126,6 +1279,64 @@ function initReservationPage() {
       manageDownloadPdfBtn.hidden = record.status === "Cancelled";
     }
     renderBookingSummary(manageSummary, record);
+  };
+
+  const lookupBooking = async (rawQuery) => {
+    const query = String(rawQuery || "").trim();
+    if (!manageFeedback || !manageResult || !query) return;
+
+    let record = findLocalRecord(query);
+
+    // If not found locally, query server (/api/reserve?ref=...) in case KV/D1 persistence is active
+    if (!record) {
+      const normalizedRef = normalizeLookupRef(query);
+      manageFeedback.hidden = false;
+      manageFeedback.textContent = "Searching reservation...";
+      manageResult.hidden = true;
+      try {
+        const resp = await fetch(`/api/reserve?ref=${encodeURIComponent(normalizedRef)}`);
+        if (resp.ok) {
+          const data = await resp.json();
+          if (data?.found && data?.booking) {
+            record = data.booking;
+            bookingRecords[record.reference] = record;
+            writeJsonStorage(RECORDS_KEY, bookingRecords);
+            renderRecentRefs();
+          }
+        }
+      } catch {
+        // Offline or plain static host
+      }
+    }
+
+    if (!record) {
+      activeManagedRef = "";
+      manageResult.hidden = true;
+      manageFeedback.hidden = false;
+      manageFeedback.textContent = `No reservation found for "${query}". Double-check your VA-2026-XXXX code or name.`;
+      return;
+    }
+
+    showManagedRecord(record);
+  };
+
+  const syncRemoteSlotOccupancy = async () => {
+    const dateVal = dateInput ? dateInput.value : "";
+    const slot = timeSelect ? timeSelect.value : "7:00 PM";
+    if (!dateVal || !slot) return;
+    try {
+      const resp = await fetch(
+        `/api/reserve?date=${encodeURIComponent(dateVal)}&time=${encodeURIComponent(slot)}`
+      );
+      if (!resp.ok) return;
+      const data = await resp.json();
+      if (data?.persisted && Array.isArray(data.taken)) {
+        remoteSlotCache.set(`${dateVal}|${slot}`, data.taken);
+        renderFloorPlan();
+      }
+    } catch {
+      // Plain static host without Functions
+    }
   };
 
   const openManageDrawer = () => {
@@ -1170,9 +1381,14 @@ function initReservationPage() {
     if (rec) downloadReservationPdf(rec);
   });
 
-  manageCancelBtn?.addEventListener("click", () => {
+  manageCancelBtn?.addEventListener("click", async () => {
     const rec = bookingRecords[activeManagedRef];
     if (!rec || rec.status === "Cancelled") return;
+    try {
+      await fetch(`/api/reserve?ref=${encodeURIComponent(activeManagedRef)}`, { method: "DELETE" });
+    } catch {
+      // Static fallback
+    }
     releaseTableBooking(rec);
     renderFloorPlan();
     renderRecentRefs();
@@ -1186,6 +1402,7 @@ function initReservationPage() {
   if (window.location.hash === "#manage") {
     openManageDrawer();
   }
+  syncRemoteSlotOccupancy();
 
   form.addEventListener("submit", async (event) => {
     event.preventDefault();
@@ -1244,7 +1461,7 @@ function initReservationPage() {
         const data = await resp.json();
         if (data?.reference) refCode = data.reference;
         deliveredByApi = Boolean(data?.emailSent);
-      } else if (resp.status === 400) {
+      } else if (resp.status === 400 || resp.status === 409) {
         const errData = await resp.json().catch(() => ({}));
         if (warningEl) {
           warningEl.hidden = false;

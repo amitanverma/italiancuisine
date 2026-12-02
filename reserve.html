@@ -18,7 +18,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Great+Vibes&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=13">
+  <link rel="stylesheet" href="styles.css?v=14">
 </head>
 <body>
   <header class="site-header">
@@ -358,14 +358,14 @@
       <div class="drawer-head">
         <p class="eyebrow">Booking Lookup</p>
         <h2 id="manage-drawer-title">Manage Your Booking</h2>
-        <p class="modal-subtitle">Enter your <code>VA-2026-XXXX</code> reference saved in this browser to re-download your PDF or cancel your table.</p>
+        <p class="modal-subtitle">Enter your <code>VA-2026-XXXX</code> code (or 4 digits, name, or phone) to re-download your PDF or cancel your table.</p>
       </div>
 
       <form class="manage-lookup-form" id="manage-lookup-form">
         <label>
-          <span>Booking Reference</span>
+          <span>Reference, Name, or Phone</span>
           <div class="lookup-row">
-            <input type="text" id="manage-ref-input" placeholder="VA-2026-1234" autocomplete="off" required>
+            <input type="text" id="manage-ref-input" placeholder="VA-2026-1234 or name" autocomplete="off" required>
             <button type="submit" class="btn btn-crimson">Find Booking</button>
           </div>
         </label>
@@ -394,6 +394,6 @@
     </div>
   </div>
 
-  <script src="script.js?v=13"></script>
+  <script src="script.js?v=14"></script>
 </body>
 </html>
