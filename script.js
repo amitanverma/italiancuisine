@@ -488,7 +488,7 @@ function initReservationModal() {
   const refCodeEl = document.getElementById("booked-ref-code");
   const summaryEl = document.getElementById("booked-summary");
   const bookedNoteEl = document.getElementById("booked-note");
-  const downloadIcsBtn = document.getElementById("download-ics-btn");
+  const downloadPdfBtn = document.getElementById("download-pdf-btn");
   const mailtoEl = document.getElementById("booked-mailto");
   const bookAnotherBtn = document.getElementById("book-another");
   const submitBtn = document.getElementById("reserve-submit-btn");
@@ -829,51 +829,198 @@ function initReservationModal() {
     if (event.key === "Escape" && !modal.hidden) closeModal();
   });
 
-  // RFC 5545 Calendar Invite Generator
-  const downloadCalendarInvite = (booking) => {
-    const [hourStr, minAndPeriod] = booking.time.split(":");
-    const [minStr, period] = minAndPeriod.split(" ");
-    let hour = Number(hourStr);
-    if (period === "PM" && hour !== 12) hour += 12;
-    if (period === "AM" && hour === 12) hour = 0;
+  const sanitizePdfText = (value) =>
+    String(value || "")
+      .replace(/₹/g, "Rs. ")
+      .replace(/[—–]/g, "-")
+      .replace(/[•·]/g, "|")
+      .replace(/[’‘]/g, "'")
+      .replace(/[“”]/g, '"')
+      .replace(/[^\x20-\x7E]/g, " ")
+      .replace(/\\/g, "\\\\")
+      .replace(/\(/g, "\\(")
+      .replace(/\)/g, "\\)");
 
-    const cleanDate = booking.date.replace(/-/g, "");
-    const pad = (n) => String(n).padStart(2, "0");
-    const dtStart = `${cleanDate}T${pad(hour)}${minStr}00`;
-    const endHour = (hour + 2) % 24;
-    const dtEnd = `${cleanDate}T${pad(endHour)}${minStr}00`;
+  const wrapPlainLines = (text, maxChars) => {
+    const words = String(text || "").trim().split(/\s+/).filter(Boolean);
+    if (!words.length) return [];
+    const lines = [];
+    let current = words[0];
+    for (let i = 1; i < words.length; i += 1) {
+      if (current.length + 1 + words[i].length <= maxChars) {
+        current += ` ${words[i]}`;
+      } else {
+        lines.push(current);
+        current = words[i];
+      }
+    }
+    lines.push(current);
+    return lines;
+  };
 
-    const lines = [
-      "BEGIN:VCALENDAR",
-      "VERSION:2.0",
-      "PRODID:-//Vai Avanti//Table Reservation//EN",
-      "BEGIN:VEVENT",
-      `UID:${booking.reference}@vaiavanti.example`,
-      `DTSTART:${dtStart}`,
-      `DTEND:${dtEnd}`,
-      `SUMMARY:Dinner at Vai Avanti (${idLabel(booking.tableId)})`,
-      "LOCATION:Marine Drive, South Mumbai (SoBo), Mumbai 400020",
-      `DESCRIPTION:Reference: ${booking.reference}\\nGuests: ${booking.guests}\\nZone: ${booking.zone}${
-        booking.notes ? `\\nNotes: ${booking.notes}` : ""
-      }`,
-      "END:VEVENT",
-      "END:VCALENDAR",
-    ].join("\r\n");
+  // Builds a single-page A4 branded PDF 1.4 confirmation with booking details and Terms & Conditions
+  const buildReservationPdfBlob = (booking) => {
+    const cmds = [];
+    const drawText = (font, size, x, y, text, rgb = "0.169 0.051 0.051") => {
+      cmds.push(`BT /${font} ${size} Tf ${rgb} rg 1 0 0 1 ${x} ${y} Tm (${sanitizePdfText(text)}) Tj ET`);
+    };
 
-    const blob = new Blob([lines], { type: "text/calendar;charset=utf-8" });
+    // Cream page canvas (#F9F1DE) + outer crimson frame (#9C2020)
+    cmds.push("0.976 0.945 0.871 rg 0 0 595 842 re f");
+    cmds.push("0.612 0.125 0.125 RG 1 w 24 24 547 794 re S");
+
+    // Deep burgundy header banner (#5D1212) + inner cream hairline
+    cmds.push("0.365 0.071 0.071 rg 24 694 547 124 re f");
+    cmds.push("0.976 0.945 0.871 RG 0.7 w 32 702 531 108 re S");
+
+    drawText("F1", 30, 48, 760, "Vai Avanti", "0.976 0.945 0.871");
+    drawText("F4", 8.5, 48, 736, "MARINE DRIVE  |  SOUTH MUMBAI  |  FINE ITALIAN DINING", "0.976 0.945 0.871");
+    drawText("F3", 8.5, 48, 718, "OFFICIAL TABLE RESERVATION CONFIRMATION", "0.94 0.86 0.76");
+
+    // Reference badge on header right
+    cmds.push("0.612 0.125 0.125 rg 0.976 0.945 0.871 RG 0.9 w 384 726 164 58 re B");
+    drawText("F4", 8, 400, 764, "RESERVATION CONFIRMED", "0.976 0.945 0.871");
+    drawText("F4", 12, 400, 742, `REF: ${booking.reference}`, "0.976 0.945 0.871");
+
+    // Greeting
+    drawText("F2", 16, 44, 662, `Dear ${booking.name},`, "0.612 0.125 0.125");
+    drawText(
+      "F3",
+      10,
+      44,
+      642,
+      "We are delighted to confirm your upcoming dining experience overlooking Marine Drive.",
+      "0.361 0.161 0.161"
+    );
+
+    // Reservation Details Card (#FCF7EC with crimson border + 4pt accent bar)
+    cmds.push("0.988 0.969 0.925 rg 0.612 0.125 0.125 RG 0.8 w 44 394 507 230 re B");
+    cmds.push("0.612 0.125 0.125 rg 44 394 4 230 re f");
+
+    const drawField = (x, yLabel, label, val) => {
+      drawText("F4", 7.5, x, yLabel, label, "0.612 0.125 0.125");
+      drawText("F4", 10.5, x, yLabel - 15, val, "0.169 0.051 0.051");
+    };
+
+    drawField(64, 600, "BOOKING REFERENCE", booking.reference);
+    drawField(308, 600, "STATUS", "Confirmed");
+
+    drawField(64, 558, "DATE", booking.date);
+    drawField(308, 558, "TIME SLOT", booking.time);
+
+    drawField(
+      64,
+      516,
+      "PARTY SIZE",
+      `${booking.guests} ${booking.guests === 1 ? "Guest" : "Guests"}`
+    );
+    drawField(308, 516, "ASSIGNED SEATING", `${idLabel(booking.tableId)} (${booking.zone})`);
+
+    drawField(64, 474, "GUEST NAME", booking.name);
+    drawField(308, 474, "CONTACT", booking.contact);
+
+    drawText("F4", 7.5, 64, 434, "OCCASION / PRE-ORDER NOTES", "0.612 0.125 0.125");
+    const noteLines = wrapPlainLines(
+      booking.notes || "None specified (standard a la carte service)",
+      78
+    ).slice(0, 2);
+    noteLines.forEach((line, idx) => {
+      drawText("F3", 9.8, 64, 419 - idx * 13, line, "0.169 0.051 0.051");
+    });
+
+    // Arrival & Concierge Strip (#F2E6CC)
+    cmds.push("0.949 0.902 0.800 rg 0.612 0.125 0.125 RG 0.6 w 44 316 507 62 re B");
+    drawText("F4", 7.5, 58, 360, "LOCATION", "0.612 0.125 0.125");
+    drawText("F3", 8.5, 58, 346, "Marine Drive, South Mumbai", "0.169 0.051 0.051");
+    drawText("F3", 8.5, 58, 333, "Mumbai, Maharashtra 400020", "0.361 0.161 0.161");
+
+    drawText("F4", 7.5, 224, 360, "DINING HOURS", "0.612 0.125 0.125");
+    drawText("F3", 8.5, 224, 346, "Tue-Thu: 5:00 PM - 10:30 PM", "0.169 0.051 0.051");
+    drawText("F3", 8.5, 224, 333, "Fri-Sun: 12:30 PM - 11:30 PM", "0.361 0.161 0.161");
+
+    drawText("F4", 7.5, 390, 360, "CONCIERGE", "0.612 0.125 0.125");
+    drawText("F3", 8.5, 390, 346, "+91 22 5550 1428", "0.169 0.051 0.051");
+    drawText("F3", 8.5, 390, 333, "reservations@vaiavanti.example", "0.361 0.161 0.161");
+
+    // Terms & Conditions at bottom
+    cmds.push("0.612 0.125 0.125 RG 0.8 w 44 294 m 551 294 l S");
+    drawText("F4", 9.5, 44, 276, "TERMS & CONDITIONS", "0.612 0.125 0.125");
+
+    const terms = [
+      "1. Table Hold: Reserved tables are held for 15 minutes past the booking time. Kindly call our concierge if delayed.",
+      "2. Modifications & Cancellations: Please inform us at least 4 hours prior (24 hours for Private Alcove & Blue Lobster pre-orders).",
+      "3. Rare Delicacies: Wild Blue Lobster (Linguine all'astice) and tasting pre-orders remain subject to daily coastal catch availability.",
+      "4. Operating Schedule: Vai Avanti is open Tuesday through Sunday and remains closed on Mondays.",
+      "5. Dress Code & Seating: Smart Elegant attire is requested. Requested table locations are honoured wherever operationally possible.",
+      "6. Valet & Arrival: Complimentary valet parking is provided at the Marine Drive entrance; please present this pass upon arrival.",
+    ];
+
+    let cursorY = 256;
+    terms.forEach((clause) => {
+      const wrapped = wrapPlainLines(clause, 102);
+      wrapped.forEach((line) => {
+        drawText("F3", 8.4, 44, cursorY, line, "0.26 0.11 0.11");
+        cursorY -= 11.5;
+      });
+      cursorY -= 5;
+    });
+
+    // Page footer
+    cmds.push("0.612 0.125 0.125 RG 0.5 w 44 52 m 551 52 l S");
+    drawText(
+      "F1",
+      11,
+      44,
+      36,
+      "Vai Avanti  -  Marine Drive, South Mumbai  -  We look forward to welcoming you.",
+      "0.612 0.125 0.125"
+    );
+
+    const stream = cmds.join("\n");
+    const objects = [
+      "1 0 obj\n<< /Type /Catalog /Pages 2 0 R >>\nendobj\n",
+      "2 0 obj\n<< /Type /Pages /Kids [3 0 R] /Count 1 >>\nendobj\n",
+      "3 0 obj\n<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 4 0 R /F2 5 0 R /F3 6 0 R /F4 7 0 R >> >> /Contents 8 0 R >>\nendobj\n",
+      "4 0 obj\n<< /Type /Font /Subtype /Type1 /BaseFont /Times-BoldItalic /Encoding /WinAnsiEncoding >>\nendobj\n",
+      "5 0 obj\n<< /Type /Font /Subtype /Type1 /BaseFont /Times-Bold /Encoding /WinAnsiEncoding >>\nendobj\n",
+      "6 0 obj\n<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>\nendobj\n",
+      "7 0 obj\n<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>\nendobj\n",
+      `8 0 obj\n<< /Length ${stream.length} >>\nstream\n${stream}\nendstream\nendobj\n`,
+    ];
+
+    let pdf = "%PDF-1.4\n";
+    const offsets = [0];
+    objects.forEach((obj) => {
+      offsets.push(pdf.length);
+      pdf += obj;
+    });
+
+    const xrefOffset = pdf.length;
+    pdf += `xref\n0 ${objects.length + 1}\n`;
+    pdf += "0000000000 65535 f \n";
+    for (let i = 1; i <= objects.length; i += 1) {
+      pdf += `${String(offsets[i]).padStart(10, "0")} 00000 n \n`;
+    }
+    pdf += `trailer\n<< /Size ${objects.length + 1} /Root 1 0 R >>\nstartxref\n${xrefOffset}\n%%EOF\n`;
+
+    return new Blob([pdf], { type: "application/pdf" });
+  };
+
+  const downloadReservationPdf = (booking) => {
+    const blob = buildReservationPdfBlob(booking);
     const url = URL.createObjectURL(blob);
     const link = document.createElement("a");
     link.href = url;
-    link.download = `Vai-Avanti-${booking.reference}.ics`;
+    link.download = `Vai-Avanti-${booking.reference}.pdf`;
     document.body.appendChild(link);
     link.click();
     link.remove();
     URL.revokeObjectURL(url);
   };
 
-  downloadIcsBtn?.addEventListener("click", () => {
+  downloadPdfBtn?.addEventListener("click", () => {
     if (lastBookedPayload) {
-      downloadCalendarInvite(lastBookedPayload);
+      downloadReservationPdf(lastBookedPayload);
     }
   });
 
@@ -966,8 +1113,8 @@ function initReservationModal() {
     }
     if (bookedNoteEl) {
       bookedNoteEl.textContent = deliveredByApi
-        ? "Your table reservation has been logged with our Marine Drive concierge desk. Download a calendar invite below."
-        : "Your table selection is saved in this browser for your selected date and time. Add it to your calendar or email a copy to our concierge.";
+        ? "Your table reservation has been logged with our Marine Drive concierge desk. Download your one-page PDF pass below."
+        : "Your table selection is saved in this browser for your selected date and time. Download your one-page PDF confirmation or email a copy to our concierge.";
     }
 
     if (summaryEl) {
