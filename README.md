@@ -4,9 +4,10 @@ Website for **Vai Avanti**, a fine Italian dining restaurant located on Marine D
 
 ## Project Structure
 
-- `index.html` — Single-page website featuring an editorial Split Hero, About Us coastal collage, interactive Meet Our Chefs spotlight, 5-Course Coastal Tasting Menu, Signature Dishes with dish shortlist/pre-order, 28-item searchable & filterable Menu (`₹`), custom Marine Drive SVG map, and Reserve a Table modal with curved SVG floor plan + Private Dining Alcove (up to 14 guests)
+- `index.html` — Main restaurant flow website featuring an editorial Split Hero, About Us coastal collage, interactive Meet Our Chefs spotlight, 5-Course Coastal Tasting Menu, Signature Dishes with dish shortlist/pre-order, 28-item searchable & filterable Menu (`₹`), and Visit Us with custom Marine Drive SVG map
+- `reserve.html` — Dedicated reservation subpage featuring the two-wing curved SVG floor plan + Private Dining Alcove (up to 14 guests), one-page PDF confirmation pass, and slide-in Manage Booking (`VA-2026-XXXX`) drawer
 - `styles.css` — Cotton-paper SVG grain texture, radial lighting, alternating `#5D1212` burgundy / `#F9F1DE` cream / `#9C2020` crimson bands, sliding tab gliders, and `Great Vibes` / `Cormorant Garamond` / `Plus Jakarta Sans` typography
-- `script.js` — Table floor-plan state with `localStorage` persistence, hover ambiance tooltips, one-page PDF confirmation generator, evening pre-order shortlist, live menu search & dietary filtering, scroll parallax, and photo lightbox
+- `script.js` — Table floor-plan state with `localStorage` booking records & cancellation, hover ambiance tooltips, one-page PDF confirmation generator, evening pre-order shortlist, live menu search & dietary filtering, scroll parallax, and photo lightbox
 - `functions/api/reserve.js` — Cloudflare Pages Function (`POST /api/reserve`) for reservation validation and optional email delivery
 - `Images/` — 6 restaurant, chef, Marine Drive, and signature dish photographs
 

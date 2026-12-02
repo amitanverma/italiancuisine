@@ -20,7 +20,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Great+Vibes&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=10">
+  <link rel="stylesheet" href="styles.css?v=11">
 </head>
 <body>
   <header class="site-header">
@@ -47,7 +47,7 @@
         <a href="#signatures" data-nav-section="signatures">Signatures</a>
         <a href="#menu" data-nav-section="menu">Menu</a>
         <a href="#visit" data-nav-section="visit">Visit</a>
-        <button type="button" class="nav-cta" data-open-reserve>Reserve a Table</button>
+        <a href="reserve.html" class="nav-cta">Reserve a Table</a>
       </nav>
     </div>
     <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
@@ -73,7 +73,7 @@
           </p>
 
           <div class="hero-actions">
-            <button type="button" class="btn btn-cream" data-open-reserve>Reserve a Table</button>
+            <a href="reserve.html" class="btn btn-cream">Reserve a Table</a>
             <a href="#menu" class="btn btn-outline-cream">Explore the Menu</a>
           </div>
 
@@ -424,7 +424,7 @@
             <h2 class="menu-heading">Crafted for every course</h2>
             <p class="section-lead">Search ingredients, filter by dietary preference, or add dishes to your evening pre-order notes.</p>
           </div>
-          <button type="button" class="btn btn-crimson" data-open-reserve>Book a Table</button>
+          <a href="reserve.html" class="btn btn-crimson">Book a Table</a>
         </div>
 
         <div class="menu-controls reveal">
@@ -817,8 +817,9 @@
             Thank you for exploring our restaurant. We are committed to serving delicious meals, quality ingredients, and memorable dining experiences for every customer, so make sure not to miss out and visit us in the heart of SoBo.
           </p>
           <div class="outro-actions">
-            <button type="button" class="btn btn-cream" data-open-reserve>Reserve Your Table</button>
-            <button type="button" class="btn btn-outline-cream" id="open-private-dining">Inquire Private Dining (Up to 14)</button>
+            <a href="reserve.html" class="btn btn-cream">Reserve Your Table</a>
+            <a href="reserve.html?mode=private" class="btn btn-outline-cream">Private Dining (Up to 14)</a>
+            <a href="reserve.html#manage" class="btn btn-outline-cream">Manage Booking</a>
           </div>
         </div>
 
@@ -921,288 +922,7 @@
   <!-- Sticky Mobile Quick-Action Bar -->
   <div class="mobile-bar" aria-label="Quick actions">
     <a href="#menu" class="mobile-bar-link">Menu</a>
-    <button type="button" class="mobile-bar-cta" data-open-reserve>Reserve a Table</button>
-  </div>
-
-  <!-- Interactive Reserve a Table Modal with Curved SVG Floor Plan & Private Dining -->
-  <div class="modal" id="reserve-modal" hidden role="dialog" aria-modal="true" aria-labelledby="reserve-title">
-    <div class="modal-dialog">
-      <button class="modal-close" type="button" id="close-reserve" aria-label="Close reservation dialog">
-        <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
-          <path d="M6 6l12 12M18 6L6 18"/>
-        </svg>
-      </button>
-
-      <!-- Reservation Form View -->
-      <div id="reserve-form-view">
-        <div class="modal-header">
-          <p class="eyebrow">Marine Drive &middot; South Mumbai</p>
-          <h2 id="reserve-title">Reserve a Table</h2>
-          <p class="modal-subtitle">Choose regular dining or our private coastal alcove, then pick your preferred table on the floor plan.</p>
-
-          <!-- Dining Mode Toggle: Main Dining vs Private Dining (Up to 14) -->
-          <div class="booking-mode-toggle" role="group" aria-label="Dining experience type">
-            <button type="button" class="mode-btn is-active" data-booking-mode="standard" aria-pressed="true">
-              Main Dining (1&ndash;6 Guests)
-            </button>
-            <button type="button" class="mode-btn" data-booking-mode="private" aria-pressed="false">
-              Private Dining Alcove (7&ndash;14 Guests)
-            </button>
-          </div>
-        </div>
-
-        <div class="reserve-layout">
-          <!-- Minimalistic Curved Architectural Restaurant Floor Plan -->
-          <div class="floorplan-panel">
-            <div class="floorplan-legend">
-              <span><i class="legend-dot legend-dot--avail"></i>Available</span>
-              <span><i class="legend-dot legend-dot--selected"></i>Selected</span>
-              <span><i class="legend-dot legend-dot--taken"></i>Booked</span>
-            </div>
-
-            <div class="floorplan-stage">
-              <div class="floorplan" aria-label="Minimalistic curved restaurant floor plan">
-                <svg class="floorplan-svg" viewBox="0 0 540 460" role="group" aria-label="Interactive dining room and private alcove seating layout">
-                  <!-- Sea-facing promenade label & parallel coastal ripple -->
-                  <text class="fp-zone-title" x="270" y="20" text-anchor="middle">MARINE DRIVE &middot; SEA-FACING WINDOWS</text>
-                  <path class="fp-sea-wave" d="M 36 44 Q 270 24 504 44" fill="none"/>
-
-                  <!-- Concentric curved architectural room boundary -->
-                  <path class="fp-room-shell" d="M 24 78 Q 270 28 516 78 L 516 428 Q 516 444 500 444 L 40 444 Q 24 444 24 428 Z"/>
-
-                  <!-- Parallel curved bay window arc (+8px offset inside wall) -->
-                  <path class="fp-window-arc" d="M 38 86 Q 270 36 502 86" fill="none"/>
-
-                  <!-- Physical Partition Wall separating Main Dining Wing & Private Coastal Alcove -->
-                  <line class="fp-partition-wall" x1="368" y1="66" x2="368" y2="232"/>
-                  <line class="fp-doorway" x1="368" y1="232" x2="368" y2="294"/>
-                  <line class="fp-partition-wall" x1="368" y1="294" x2="368" y2="444"/>
-
-                  <!-- Main Dining Wing Divider Arc -->
-                  <path class="fp-zone-arc" d="M 40 176 Q 196 154 352 176" fill="none"/>
-                  <text class="fp-sub-title" x="196" y="188" text-anchor="middle">MAIN DINING ROOM</text>
-
-                  <!-- Curved Open Kitchen / Chef's Counter Bar -->
-                  <path class="fp-kitchen-arc" d="M 58 426 Q 196 376 334 426" fill="none"/>
-                  <path class="fp-kitchen-inner" d="M 90 436 Q 196 394 302 436" fill="none"/>
-                  <text class="fp-sub-title" x="196" y="434" text-anchor="middle">OPEN KITCHEN &middot; CHEF'S COUNTER</text>
-
-                  <!-- Private Coastal Alcove Wing Header -->
-                  <text class="fp-sub-title" x="442" y="114" text-anchor="middle">PRIVATE ALCOVE</text>
-
-                  <!-- Standard Dining Tables (1–6 Guests) in Main Wing -->
-                  <g class="svg-standard-group" id="svg-standard-group">
-                    <!-- W1: 2-top bistro round table (Left Sea Window) -->
-                    <g class="svg-table" role="button" tabindex="0" data-table-id="W1" data-zone="Sea-Facing Window" data-seats="2" data-ambiance="Direct Arabian Sea sunset view" transform="rotate(-9 88 126)">
-                      <rect class="fp-chair" x="80.5" y="99" width="15" height="7" rx="3.5"/>
-                      <rect class="fp-chair" x="80.5" y="146" width="15" height="7" rx="3.5"/>
-                      <circle class="fp-top" cx="88" cy="126" r="17"/>
-                      <text class="fp-tcode" x="88" y="124" text-anchor="middle" transform="rotate(9 88 126)">W1</text>
-                      <text class="fp-tcap" x="88" y="135" text-anchor="middle" transform="rotate(9 88 126)">2p</text>
-                    </g>
-
-                    <!-- W2: 2-top bistro round table (Center Sea Window) -->
-                    <g class="svg-table" role="button" tabindex="0" data-table-id="W2" data-zone="Sea-Facing Window" data-seats="2" data-ambiance="Center bay window for two">
-                      <rect class="fp-chair" x="188.5" y="83" width="15" height="7" rx="3.5"/>
-                      <rect class="fp-chair" x="188.5" y="130" width="15" height="7" rx="3.5"/>
-                      <circle class="fp-top" cx="196" cy="110" r="17"/>
-                      <text class="fp-tcode" x="196" y="108" text-anchor="middle">W2</text>
-                      <text class="fp-tcap" x="196" y="119" text-anchor="middle">2p</text>
-                    </g>
-
-                    <!-- W3: 4-top curved-edge window table (Right Sea Window) -->
-                    <g class="svg-table" role="button" tabindex="0" data-table-id="W3" data-zone="Sea-Facing Window" data-seats="4" data-ambiance="Panoramic Marine Drive corner booth" transform="rotate(7 304 122)">
-                      <rect class="fp-chair" x="283" y="97" width="14" height="7" rx="3.5"/>
-                      <rect class="fp-chair" x="311" y="97" width="14" height="7" rx="3.5"/>
-                      <rect class="fp-chair" x="283" y="140" width="14" height="7" rx="3.5"/>
-                      <rect class="fp-chair" x="311" y="140" width="14" height="7" rx="3.5"/>
-                      <rect class="fp-top" x="276" y="108" width="56" height="28" rx="9"/>
-                      <text class="fp-tcode" x="304" y="120" text-anchor="middle" transform="rotate(-7 304 122)">W3</text>
-                      <text class="fp-tcap" x="304" y="131" text-anchor="middle" transform="rotate(-7 304 122)">4p</text>
-                    </g>
-
-                    <!-- M1: 4-top dining table (Main Room Upper Left) -->
-                    <g class="svg-table" role="button" tabindex="0" data-table-id="M1" data-zone="Main Dining Room" data-seats="4" data-ambiance="Warm candlelit heart of the salon">
-                      <rect class="fp-chair" x="88" y="197" width="15" height="7" rx="3.5"/>
-                      <rect class="fp-chair" x="117" y="197" width="15" height="7" rx="3.5"/>
-                      <rect class="fp-chair" x="88" y="244" width="15" height="7" rx="3.5"/>
-                      <rect class="fp-chair" x="117" y="244" width="15" height="7" rx="3.5"/>
-                      <rect class="fp-top" x="76" y="208" width="68" height="32" rx="9"/>
-                      <text class="fp-tcode" x="110" y="222" text-anchor="middle">M1</text>
-                      <text class="fp-tcap" x="110" y="233" text-anchor="middle">4p</text>
-                    </g>
-
-                    <!-- M2: 4-top dining table (Main Room Upper Right) -->
-                    <g class="svg-table" role="button" tabindex="0" data-table-id="M2" data-zone="Main Dining Room" data-seats="4" data-ambiance="Quiet dining salon table">
-                      <rect class="fp-chair" x="260" y="197" width="15" height="7" rx="3.5"/>
-                      <rect class="fp-chair" x="289" y="197" width="15" height="7" rx="3.5"/>
-                      <rect class="fp-chair" x="260" y="244" width="15" height="7" rx="3.5"/>
-                      <rect class="fp-chair" x="289" y="244" width="15" height="7" rx="3.5"/>
-                      <rect class="fp-top" x="248" y="208" width="68" height="32" rx="9"/>
-                      <text class="fp-tcode" x="282" y="222" text-anchor="middle">M2</text>
-                      <text class="fp-tcap" x="282" y="233" text-anchor="middle">4p</text>
-                    </g>
-
-                    <!-- M3: 2-top intimate square table (Main Room Lower Left) -->
-                    <g class="svg-table" role="button" tabindex="0" data-table-id="M3" data-zone="Main Dining Room" data-seats="2" data-ambiance="Intimate corner table for two">
-                      <rect class="fp-chair" x="75" y="296" width="7" height="16" rx="3.5"/>
-                      <rect class="fp-chair" x="126" y="296" width="7" height="16" rx="3.5"/>
-                      <rect class="fp-top" x="86" y="286" width="36" height="36" rx="9"/>
-                      <text class="fp-tcode" x="104" y="302" text-anchor="middle">M3</text>
-                      <text class="fp-tcap" x="104" y="313" text-anchor="middle">2p</text>
-                    </g>
-
-                    <!-- M4: 6-top grand round sharing table (Radial Symmetry around 262, 302) -->
-                    <g class="svg-table" role="button" tabindex="0" data-table-id="M4" data-zone="Main Dining Room" data-seats="6" data-ambiance="Grand 6-seat sharing round">
-                      <rect class="fp-chair" x="254.5" y="264.5" width="15" height="7" rx="3.5" transform="rotate(0 262 302)"/>
-                      <rect class="fp-chair" x="254.5" y="264.5" width="15" height="7" rx="3.5" transform="rotate(60 262 302)"/>
-                      <rect class="fp-chair" x="254.5" y="264.5" width="15" height="7" rx="3.5" transform="rotate(120 262 302)"/>
-                      <rect class="fp-chair" x="254.5" y="264.5" width="15" height="7" rx="3.5" transform="rotate(180 262 302)"/>
-                      <rect class="fp-chair" x="254.5" y="264.5" width="15" height="7" rx="3.5" transform="rotate(240 262 302)"/>
-                      <rect class="fp-chair" x="254.5" y="264.5" width="15" height="7" rx="3.5" transform="rotate(300 262 302)"/>
-                      <circle class="fp-top" cx="262" cy="302" r="26"/>
-                      <text class="fp-tcode" x="262" y="300" text-anchor="middle">M4</text>
-                      <text class="fp-tcap" x="262" y="311" text-anchor="middle">6p</text>
-                    </g>
-
-                    <!-- C1: 2-seat Chef's Counter Left Curve -->
-                    <g class="svg-table" role="button" tabindex="0" data-table-id="C1" data-zone="Chef's Counter" data-seats="2" data-ambiance="Live truffle &amp; pasta plating view" transform="rotate(-13 128 386)">
-                      <circle class="fp-stool" cx="115" cy="367" r="5.5"/>
-                      <circle class="fp-stool" cx="141" cy="367" r="5.5"/>
-                      <rect class="fp-top" x="100" y="377" width="56" height="19" rx="9.5"/>
-                      <text class="fp-tcode" x="128" y="390" text-anchor="middle">C1 &middot; 2p</text>
-                    </g>
-
-                    <!-- C2: 2-seat Chef's Counter Right Curve -->
-                    <g class="svg-table" role="button" tabindex="0" data-table-id="C2" data-zone="Chef's Counter" data-seats="2" data-ambiance="Front-row pass with Chef Lorenzo" transform="rotate(13 264 386)">
-                      <circle class="fp-stool" cx="251" cy="367" r="5.5"/>
-                      <circle class="fp-stool" cx="277" cy="367" r="5.5"/>
-                      <rect class="fp-top" x="236" y="377" width="56" height="19" rx="9.5"/>
-                      <text class="fp-tcode" x="264" y="390" text-anchor="middle">C2 &middot; 2p</text>
-                    </g>
-                  </g>
-
-                  <!-- Dedicated Private Coastal Dining Alcove Wing (7–14 Guests) -->
-                  <g class="svg-private-group" id="svg-private-group">
-                    <rect class="fp-alcove-frame" x="386" y="130" width="112" height="278" rx="22"/>
-                    <g class="svg-table svg-table--private" role="button" tabindex="0" data-table-id="P1" data-zone="Private Coastal Alcove" data-seats="14" data-ambiance="Separate private dining wing for 7 to 14 guests">
-                      <!-- 2 top, 2 bottom, 5 left, 5 right = 14 chairs -->
-                      <rect class="fp-chair" x="423" y="148" width="15" height="7" rx="3.5"/>
-                      <rect class="fp-chair" x="446" y="148" width="15" height="7" rx="3.5"/>
-                      <rect class="fp-chair" x="423" y="381" width="15" height="7" rx="3.5"/>
-                      <rect class="fp-chair" x="446" y="381" width="15" height="7" rx="3.5"/>
-                      <rect class="fp-chair" x="407" y="178" width="7" height="18" rx="3.5"/>
-                      <rect class="fp-chair" x="407" y="219" width="7" height="18" rx="3.5"/>
-                      <rect class="fp-chair" x="407" y="260" width="7" height="18" rx="3.5"/>
-                      <rect class="fp-chair" x="407" y="301" width="7" height="18" rx="3.5"/>
-                      <rect class="fp-chair" x="407" y="342" width="7" height="18" rx="3.5"/>
-                      <rect class="fp-chair" x="470" y="178" width="7" height="18" rx="3.5"/>
-                      <rect class="fp-chair" x="470" y="219" width="7" height="18" rx="3.5"/>
-                      <rect class="fp-chair" x="470" y="260" width="7" height="18" rx="3.5"/>
-                      <rect class="fp-chair" x="470" y="301" width="7" height="18" rx="3.5"/>
-                      <rect class="fp-chair" x="470" y="342" width="7" height="18" rx="3.5"/>
-                      <rect class="fp-top" x="419" y="160" width="46" height="216" rx="16"/>
-                      <text class="fp-tcode" x="442" y="264" text-anchor="middle">P1</text>
-                      <text class="fp-tcap" x="442" y="278" text-anchor="middle">7&ndash;14p</text>
-                    </g>
-                  </g>
-                </svg>
-              </div>
-            </div>
-
-            <p class="floorplan-ambiance" id="floorplan-tooltip">Hover or tap any table to preview its view</p>
-            <p class="selected-table-readout" id="selected-table-readout">
-              Selected: <strong>Table W1</strong> &middot; Sea-Facing Window (Up to 2 guests)
-            </p>
-          </div>
-
-          <!-- Booking Details Form -->
-          <form class="reserve-form" id="reserve-form">
-            <div class="form-row">
-              <label>
-                <span>Date</span>
-                <input type="date" id="res-date" required>
-              </label>
-              <label>
-                <span>Time Slot</span>
-                <select id="res-time" required>
-                  <option value="5:30 PM">5:30 PM (Sunset)</option>
-                  <option value="7:00 PM" selected>7:00 PM</option>
-                  <option value="8:30 PM">8:30 PM</option>
-                  <option value="9:45 PM">9:45 PM</option>
-                </select>
-              </label>
-            </div>
-
-            <div class="form-row">
-              <label>
-                <span>Party Size</span>
-                <select id="res-guests" required>
-                  <option value="1">1 Guest</option>
-                  <option value="2" selected>2 Guests</option>
-                  <option value="3">3 Guests</option>
-                  <option value="4">4 Guests</option>
-                  <option value="5">5 Guests</option>
-                  <option value="6">6 Guests</option>
-                </select>
-              </label>
-              <label>
-                <span>Seating Zone</span>
-                <select id="res-zone" required>
-                  <option value="Sea-Facing Window">Sea-Facing Window</option>
-                  <option value="Main Dining Room">Main Dining Room</option>
-                  <option value="Chef's Counter">Chef's Counter</option>
-                </select>
-              </label>
-            </div>
-
-            <div class="form-row">
-              <label>
-                <span>Full Name</span>
-                <input type="text" id="res-name" placeholder="Your name" required>
-              </label>
-              <label>
-                <span>Phone or Email</span>
-                <input type="text" id="res-contact" placeholder="+91 ... or email" required>
-              </label>
-            </div>
-
-            <label>
-              <span>Occasion, Tasting Menu or Pre-Order Notes (Optional)</span>
-              <input type="text" id="res-notes" placeholder="Anniversary, Blue Lobster pre-order, allergies...">
-            </label>
-
-            <p class="form-hint" id="table-capacity-warning" hidden></p>
-
-            <button type="submit" class="btn btn-crimson btn-full" id="reserve-submit-btn">Confirm Table Booking</button>
-          </form>
-        </div>
-      </div>
-
-      <!-- Confirmed / Booked View -->
-      <div id="reserve-confirmed-view" class="reserve-confirmed" hidden>
-        <div class="booked-badge" aria-hidden="true">
-          <svg class="booked-check" viewBox="0 0 32 32" width="30" height="30" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
-            <path class="booked-check-path" d="M7.5 16.5l5.5 5.5 11.5-12"/>
-          </svg>
-        </div>
-        <p class="eyebrow" id="booked-status-eyebrow">Reservation Confirmed</p>
-        <h3>Your Table is Booked</h3>
-        <p class="booked-ref">Reference: <strong id="booked-ref-code">VA-2026-1042</strong></p>
-
-        <dl class="booked-summary" id="booked-summary"></dl>
-
-        <p class="booked-note" id="booked-note">
-          Your table is reserved for this session. Download your one-page PDF confirmation or email a copy to our Marine Drive concierge.
-        </p>
-
-        <div class="booked-actions">
-          <button type="button" class="btn btn-crimson" id="download-pdf-btn">Download Confirmation (PDF)</button>
-          <a id="booked-mailto" href="#" class="btn btn-outline-crimson">Email Concierge Copy</a>
-          <button type="button" class="btn btn-outline-crimson" id="book-another">Modify / Book Another</button>
-        </div>
-      </div>
-    </div>
+    <a href="reserve.html" class="mobile-bar-cta">Reserve a Table</a>
   </div>
 
   <!-- Lightbox Modal -->
@@ -1218,6 +938,6 @@
     </figure>
   </div>
 
-  <script src="script.js?v=10"></script>
+  <script src="script.js?v=11"></script>
 </body>
 </html>

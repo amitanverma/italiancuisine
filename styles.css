@@ -1647,48 +1647,80 @@ html.js-glider-ready .menu-tab.is-active {
   display: none;
 }
 
-/* Reservation Modal & Curved SVG Floor Plan */
-.modal {
-  position: fixed;
-  inset: 0;
-  z-index: 100;
-  background: rgba(32, 5, 5, 0.78);
-  backdrop-filter: blur(6px);
+/* Dedicated Reservation Subpage & Manage Booking Drawer */
+.reserve-hero {
+  padding: 2.75rem 0 3.25rem;
+}
+
+.reserve-hero-inner {
   display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 1.5rem 2rem;
+}
+
+.back-link {
+  display: inline-flex;
   align-items: center;
-  justify-content: center;
-  padding: 1.25rem;
-  overflow-y: auto;
-  opacity: 0;
-  transition: opacity 0.24s ease;
+  gap: 0.4rem;
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: rgba(249, 241, 222, 0.86);
+  margin-bottom: 0.85rem;
+  transition: color 0.2s ease, transform 0.2s ease;
 }
 
-.modal.is-open {
-  opacity: 1;
+.back-link:hover {
+  color: var(--bg-cream);
+  transform: translateX(-2px);
 }
 
-.modal[hidden] {
-  display: none;
+.reserve-hero-title {
+  margin-bottom: 0.65rem;
 }
 
-.modal-dialog {
-  position: relative;
-  width: min(980px, 100%);
-  max-height: 92vh;
-  overflow-y: auto;
-  background: var(--bg-cream);
-  color: var(--ink-dark);
-  border-radius: 24px;
-  padding: 2.25rem;
-  box-shadow: var(--shadow-deep);
-  opacity: 0;
-  transform: translateY(14px) scale(0.97);
-  transition: opacity 0.28s cubic-bezier(0.22, 1, 0.36, 1), transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+.reserve-hero-lead {
+  margin: 0;
+  max-width: 56ch;
+  color: rgba(249, 241, 222, 0.9);
+  font-size: 0.98rem;
 }
 
-.modal.is-open .modal-dialog {
-  opacity: 1;
-  transform: none;
+.reserve-workspace {
+  background-color: var(--bg-cream);
+  padding: 3.25rem 0 4.75rem;
+}
+
+.reserve-card-shell {
+  background: var(--bg-cream-soft);
+  border: 1px solid var(--border-crimson);
+  border-radius: 26px;
+  padding: 2.35rem;
+  box-shadow: var(--shadow-soft);
+}
+
+.reserve-shell-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 1.25rem 2rem;
+  margin-bottom: 1.75rem;
+  padding-bottom: 1.45rem;
+  border-bottom: 1px solid var(--border-crimson);
+}
+
+.reserve-shell-head h2 {
+  font-size: clamp(1.9rem, 3vw, 2.5rem);
+  color: var(--crimson);
+  margin-bottom: 0.3rem;
+}
+
+.modal-subtitle {
+  margin: 0;
+  color: var(--ink-muted);
+  font-size: 0.94rem;
 }
 
 .modal-close {
@@ -1715,21 +1747,192 @@ html.js-glider-ready .menu-tab.is-active {
   transform: scale(1.04);
 }
 
-.modal-header {
-  margin-bottom: 1.35rem;
-  padding-right: 3rem;
+/* Slide-In Manage Booking Drawer */
+.drawer {
+  position: fixed;
+  inset: 0;
+  z-index: 110;
+  background: rgba(32, 5, 5, 0.72);
+  backdrop-filter: blur(5px);
+  display: flex;
+  justify-content: flex-end;
+  opacity: 0;
+  transition: opacity 0.24s ease;
 }
 
-.modal-header h2 {
-  font-size: clamp(1.9rem, 3vw, 2.5rem);
+.drawer.is-open {
+  opacity: 1;
+}
+
+.drawer[hidden] {
+  display: none;
+}
+
+.drawer-panel {
+  position: relative;
+  width: min(460px, 100%);
+  height: 100%;
+  overflow-y: auto;
+  background: var(--bg-cream);
+  color: var(--ink-dark);
+  padding: 2.25rem 1.85rem;
+  box-shadow: -14px 0 42px rgba(24, 4, 4, 0.3);
+  transform: translateX(100%);
+  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.drawer.is-open .drawer-panel {
+  transform: translateX(0);
+}
+
+.drawer-head {
+  padding-right: 2.5rem;
+  margin-bottom: 1.5rem;
+}
+
+.drawer-head h2 {
+  font-size: 2rem;
   color: var(--crimson);
   margin-bottom: 0.35rem;
 }
 
-.modal-subtitle {
-  margin: 0 0 1rem;
+.drawer-head code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.85em;
+  padding: 0.1rem 0.35rem;
+  border-radius: 6px;
+  background: rgba(156, 32, 32, 0.1);
+  color: var(--crimson);
+}
+
+.manage-lookup-form label {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.manage-lookup-form span {
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
   color: var(--ink-muted);
+}
+
+.lookup-row {
+  display: flex;
+  gap: 0.6rem;
+}
+
+.lookup-row input {
+  flex: 1;
+  min-width: 0;
+  padding: 0.68rem 0.85rem;
+  border: 1px solid var(--border-crimson);
+  border-radius: 10px;
+  background: #FFFDF8;
+  color: var(--ink-dark);
   font-size: 0.94rem;
+  text-transform: uppercase;
+}
+
+.lookup-row input:focus {
+  outline: 2px solid rgba(156, 32, 32, 0.35);
+  border-color: var(--crimson);
+}
+
+.recent-refs {
+  margin-top: 1.15rem;
+}
+
+.recent-refs[hidden] {
+  display: none;
+}
+
+.recent-refs-label {
+  display: block;
+  font-size: 0.74rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--ink-muted);
+  margin-bottom: 0.5rem;
+}
+
+.recent-refs-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+.ref-chip {
+  appearance: none;
+  border: 1px solid var(--border-crimson);
+  background: var(--bg-cream-soft);
+  color: var(--crimson);
+  font-size: 0.78rem;
+  font-weight: 700;
+  padding: 0.34rem 0.75rem;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: all 0.18s ease;
+}
+
+.ref-chip:hover {
+  background: var(--crimson);
+  color: var(--bg-cream);
+}
+
+.manage-feedback {
+  margin: 1.15rem 0 0;
+  padding: 0.75rem 0.95rem;
+  border-radius: 12px;
+  background: rgba(156, 32, 32, 0.09);
+  border: 1px solid var(--border-crimson);
+  color: var(--crimson);
+  font-size: 0.86rem;
+  font-weight: 600;
+}
+
+.manage-feedback[hidden] {
+  display: none;
+}
+
+.manage-result {
+  margin-top: 1.4rem;
+  background: var(--bg-cream-soft);
+  border: 1px solid var(--border-crimson);
+  border-radius: 18px;
+  padding: 1.25rem;
+}
+
+.manage-result[hidden] {
+  display: none;
+}
+
+.manage-result-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 0.95rem;
+}
+
+.manage-result-head strong {
+  color: var(--crimson);
+  font-size: 0.95rem;
+}
+
+.manage-summary {
+  margin: 0 0 1rem;
+  grid-template-columns: 1fr;
+  padding: 0.9rem 1rem;
+}
+
+.manage-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
 }
 
 .booking-mode-toggle {
@@ -2413,8 +2616,12 @@ html.js-reveal .reveal.is-visible {
     padding-right: 1rem;
   }
 
-  .modal-dialog {
-    padding: 1.5rem 1.15rem;
+  .reserve-card-shell {
+    padding: 1.45rem 1.1rem;
+  }
+
+  .lookup-row {
+    flex-direction: column;
   }
 
   .site-footer {

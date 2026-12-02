@@ -10,8 +10,8 @@ document.addEventListener("DOMContentLoaded", () => {
   initMenuFiltering(updateGliders);
   initScrollEffects();
   initLightbox();
-  const reservationApi = initReservationModal();
-  initTastingAndShortlist(reservationApi);
+  initTastingAndShortlist();
+  initReservationPage();
 });
 
 function initMobileNav() {
@@ -86,7 +86,7 @@ function initChefSpotlight(updateGliders) {
   });
 }
 
-function initTastingAndShortlist(reservationApi) {
+function initTastingAndShortlist() {
   const toggleBtn = document.getElementById("toggle-tasting");
   const drawer = document.getElementById("tasting-drawer");
   const reserveTastingBtn = document.getElementById("reserve-tasting-btn");
@@ -96,6 +96,8 @@ function initTastingAndShortlist(reservationApi) {
   const itemsEl = document.getElementById("shortlist-items");
   const shortlistReserveBtn = document.getElementById("shortlist-reserve-btn");
   const shortlistClearBtn = document.getElementById("shortlist-clear-btn");
+
+  if (!toggleBtn && !shortlistButtons.length) return;
 
   const shortlist = new Set();
 
@@ -146,13 +148,13 @@ function initTastingAndShortlist(reservationApi) {
 
   shortlistReserveBtn?.addEventListener("click", () => {
     const prefill = shortlist.size ? `Pre-order request: ${Array.from(shortlist).join(", ")}` : "";
-    reservationApi?.openWithOptions({ notes: prefill });
+    const target = prefill ? `reserve.html?notes=${encodeURIComponent(prefill)}` : "reserve.html";
+    window.location.href = target;
   });
 
   reserveTastingBtn?.addEventListener("click", () => {
-    reservationApi?.openWithOptions({
-      notes: "5-Course Coastal Tasting Menu (₹6,800 per guest)",
-    });
+    const tastingNote = "5-Course Coastal Tasting Menu (₹6,800 per guest)";
+    window.location.href = `reserve.html?notes=${encodeURIComponent(tastingNote)}`;
   });
 }
 
@@ -462,11 +464,7 @@ function initLightbox() {
   });
 }
 
-function initReservationModal() {
-  const modal = document.getElementById("reserve-modal");
-  const closeBtn = document.getElementById("close-reserve");
-  const openTriggers = document.querySelectorAll("[data-open-reserve]");
-  const privateTrigger = document.getElementById("open-private-dining");
+function initReservationPage() {
   const modeButtons = Array.from(document.querySelectorAll("[data-booking-mode]"));
   const standardGroup = document.getElementById("svg-standard-group");
   const privateGroup = document.getElementById("svg-private-group");
@@ -493,9 +491,29 @@ function initReservationModal() {
   const bookAnotherBtn = document.getElementById("book-another");
   const submitBtn = document.getElementById("reserve-submit-btn");
 
-  if (!modal || !form || !formView || !confirmedView) return null;
+  // Manage Booking Drawer elements
+  const manageDrawer = document.getElementById("manage-drawer");
+  const openManageBtns = [
+    document.getElementById("open-manage-drawer"),
+    document.getElementById("hero-manage-btn"),
+  ].filter(Boolean);
+  const closeManageBtn = document.getElementById("close-manage-drawer");
+  const manageForm = document.getElementById("manage-lookup-form");
+  const manageRefInput = document.getElementById("manage-ref-input");
+  const recentRefsWrap = document.getElementById("recent-refs");
+  const recentRefsList = document.getElementById("recent-refs-list");
+  const manageFeedback = document.getElementById("manage-feedback");
+  const manageResult = document.getElementById("manage-result");
+  const manageStatusPill = document.getElementById("manage-status-pill");
+  const manageResultRef = document.getElementById("manage-result-ref");
+  const manageSummary = document.getElementById("manage-summary");
+  const manageDownloadPdfBtn = document.getElementById("manage-download-pdf");
+  const manageCancelBtn = document.getElementById("manage-cancel-booking");
+
+  if (!form || !formView || !confirmedView) return;
 
   const STORAGE_KEY = "vai_avanti_reservations_v1";
+  const RECORDS_KEY = "vai_avanti_booking_records_v1";
   const baseOccupancy = {
     "5:30 PM": ["M2"],
     "7:00 PM": ["W2", "M2"],
@@ -503,9 +521,9 @@ function initReservationModal() {
     "9:45 PM": ["C1"],
   };
 
-  const loadPersistedBookings = () => {
+  const readJsonStorage = (key) => {
     try {
-      const raw = window.localStorage.getItem(STORAGE_KEY);
+      const raw = window.localStorage.getItem(key);
       if (!raw) return {};
       const parsed = JSON.parse(raw);
       return parsed && typeof parsed === "object" ? parsed : {};
@@ -514,13 +532,23 @@ function initReservationModal() {
     }
   };
 
-  const persistedBookings = loadPersistedBookings();
+  const writeJsonStorage = (key, data) => {
+    try {
+      window.localStorage.setItem(key, JSON.stringify(data));
+    } catch {
+      // Ignore storage quota / private-mode restrictions
+    }
+  };
+
+  const persistedOccupancy = readJsonStorage(STORAGE_KEY);
+  const bookingRecords = readJsonStorage(RECORDS_KEY);
   const dateSlotReservations = new Map();
 
   let bookingMode = "standard";
   let selectedTableId = "W1";
-  let lastFocused = null;
   let lastBookedPayload = null;
+  let activeManagedRef = "";
+  let drawerTrigger = null;
 
   const formatIsoDate = (dateObj) => {
     const yyyy = dateObj.getFullYear();
@@ -537,21 +565,33 @@ function initReservationModal() {
   const getTakenSet = (isoDate, slot) => {
     const key = `${isoDate}|${slot}`;
     if (!dateSlotReservations.has(key)) {
-      const saved = Array.isArray(persistedBookings[key]) ? persistedBookings[key] : [];
+      const saved = Array.isArray(persistedOccupancy[key]) ? persistedOccupancy[key] : [];
       dateSlotReservations.set(key, new Set([...(baseOccupancy[slot] || []), ...saved]));
     }
     return dateSlotReservations.get(key);
   };
 
-  const persistTableBooking = (isoDate, slot, tableId) => {
-    const key = `${isoDate}|${slot}`;
-    const taken = getTakenSet(isoDate, slot);
-    taken.add(tableId);
-    persistedBookings[key] = Array.from(taken);
-    try {
-      window.localStorage.setItem(STORAGE_KEY, JSON.stringify(persistedBookings));
-    } catch {
-      // Ignore storage quota / private-mode restrictions
+  const persistTableBooking = (booking) => {
+    const key = `${booking.date}|${booking.time}`;
+    const taken = getTakenSet(booking.date, booking.time);
+    taken.add(booking.tableId);
+    persistedOccupancy[key] = Array.from(taken);
+    writeJsonStorage(STORAGE_KEY, persistedOccupancy);
+
+    bookingRecords[booking.reference] = { ...booking, status: "Confirmed" };
+    writeJsonStorage(RECORDS_KEY, bookingRecords);
+  };
+
+  const releaseTableBooking = (booking) => {
+    const key = `${booking.date}|${booking.time}`;
+    const taken = getTakenSet(booking.date, booking.time);
+    taken.delete(booking.tableId);
+    persistedOccupancy[key] = Array.from(taken);
+    writeJsonStorage(STORAGE_KEY, persistedOccupancy);
+
+    if (bookingRecords[booking.reference]) {
+      bookingRecords[booking.reference].status = "Cancelled";
+      writeJsonStorage(RECORDS_KEY, bookingRecords);
     }
   };
 
@@ -796,38 +836,14 @@ function initReservationModal() {
     }
   });
 
-  const openModal = ({ mode = "standard", notes = "" } = {}) => {
-    lastFocused = document.activeElement;
-    formView.hidden = false;
-    confirmedView.hidden = true;
-    setBookingMode(mode);
-    if (notes && notesInput) {
-      notesInput.value = notes;
-    }
-    openAnimatedOverlay(modal);
-    closeBtn?.focus();
-  };
-
-  const closeModal = () => {
-    closeAnimatedOverlay(modal, () => {
-      if (lastFocused instanceof HTMLElement) {
-        lastFocused.focus();
-      }
-    });
-  };
-
-  openTriggers.forEach((trigger) => {
-    trigger.addEventListener("click", () => openModal({ mode: "standard" }));
-  });
-  privateTrigger?.addEventListener("click", () => openModal({ mode: "private" }));
-
-  closeBtn?.addEventListener("click", closeModal);
-  modal.addEventListener("click", (event) => {
-    if (event.target === modal) closeModal();
-  });
-  document.addEventListener("keydown", (event) => {
-    if (event.key === "Escape" && !modal.hidden) closeModal();
-  });
+  // Initialize from URL query parameters (?mode=private&notes=...)
+  const params = new URLSearchParams(window.location.search);
+  const initialMode = params.get("mode") === "private" ? "private" : "standard";
+  const initialNotes = params.get("notes") || "";
+  setBookingMode(initialMode);
+  if (initialNotes && notesInput) {
+    notesInput.value = initialNotes;
+  }
 
   const sanitizePdfText = (value) =>
     String(value || "")
@@ -1024,6 +1040,138 @@ function initReservationModal() {
     }
   });
 
+  const renderBookingSummary = (dlEl, booking) => {
+    if (!dlEl) return;
+    dlEl.textContent = "";
+    const rows = [
+      ["Guest", booking.name],
+      ["Seating", `${idLabel(booking.tableId)} (${booking.zone})`],
+      ["Date & Time", `${booking.date} at ${booking.time}`],
+      ["Party Size", `${booking.guests} ${booking.guests === 1 ? "Guest" : "Guests"}`],
+      ["Contact", booking.contact],
+    ];
+    if (booking.notes) rows.push(["Notes", booking.notes]);
+
+    rows.forEach(([label, value]) => {
+      const wrapper = document.createElement("div");
+      const dt = document.createElement("dt");
+      const dd = document.createElement("dd");
+      dt.textContent = label;
+      dd.textContent = value;
+      wrapper.append(dt, dd);
+      dlEl.appendChild(wrapper);
+    });
+  };
+
+  // Manage Booking Drawer logic
+  const renderRecentRefs = () => {
+    if (!recentRefsWrap || !recentRefsList) return;
+    const refs = Object.keys(bookingRecords).reverse().slice(0, 6);
+    recentRefsList.textContent = "";
+    recentRefsWrap.hidden = refs.length === 0;
+
+    refs.forEach((ref) => {
+      const rec = bookingRecords[ref];
+      const chip = document.createElement("button");
+      chip.type = "button";
+      chip.className = "ref-chip";
+      chip.textContent = rec?.status === "Cancelled" ? `${ref} (Cancelled)` : ref;
+      chip.addEventListener("click", () => {
+        if (manageRefInput) manageRefInput.value = ref;
+        lookupBooking(ref);
+      });
+      recentRefsList.appendChild(chip);
+    });
+  };
+
+  const lookupBooking = (rawRef) => {
+    const ref = String(rawRef || "").trim().toUpperCase();
+    if (!manageFeedback || !manageResult) return;
+    const record = bookingRecords[ref];
+
+    if (!record) {
+      activeManagedRef = "";
+      manageResult.hidden = true;
+      manageFeedback.hidden = false;
+      manageFeedback.textContent = `No reservation found for reference "${ref}" in this browser.`;
+      return;
+    }
+
+    activeManagedRef = ref;
+    manageFeedback.hidden = true;
+    manageResult.hidden = false;
+    if (manageResultRef) manageResultRef.textContent = ref;
+    if (manageStatusPill) {
+      manageStatusPill.textContent = record.status || "Confirmed";
+    }
+    if (manageCancelBtn) {
+      manageCancelBtn.hidden = record.status === "Cancelled";
+    }
+    if (manageDownloadPdfBtn) {
+      manageDownloadPdfBtn.hidden = record.status === "Cancelled";
+    }
+    renderBookingSummary(manageSummary, record);
+  };
+
+  const openManageDrawer = () => {
+    if (!manageDrawer) return;
+    drawerTrigger = document.activeElement;
+    renderRecentRefs();
+    if (lastBookedPayload && manageRefInput && !manageRefInput.value) {
+      manageRefInput.value = lastBookedPayload.reference;
+      lookupBooking(lastBookedPayload.reference);
+    }
+    openAnimatedOverlay(manageDrawer);
+    closeManageBtn?.focus();
+  };
+
+  const closeManageDrawer = () => {
+    if (!manageDrawer) return;
+    closeAnimatedOverlay(manageDrawer, () => {
+      if (drawerTrigger instanceof HTMLElement) {
+        drawerTrigger.focus();
+      }
+    });
+  };
+
+  openManageBtns.forEach((btn) => btn.addEventListener("click", openManageDrawer));
+  closeManageBtn?.addEventListener("click", closeManageDrawer);
+  manageDrawer?.addEventListener("click", (event) => {
+    if (event.target === manageDrawer) closeManageDrawer();
+  });
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape" && manageDrawer && !manageDrawer.hidden) {
+      closeManageDrawer();
+    }
+  });
+
+  manageForm?.addEventListener("submit", (event) => {
+    event.preventDefault();
+    lookupBooking(manageRefInput?.value || "");
+  });
+
+  manageDownloadPdfBtn?.addEventListener("click", () => {
+    const rec = bookingRecords[activeManagedRef];
+    if (rec) downloadReservationPdf(rec);
+  });
+
+  manageCancelBtn?.addEventListener("click", () => {
+    const rec = bookingRecords[activeManagedRef];
+    if (!rec || rec.status === "Cancelled") return;
+    releaseTableBooking(rec);
+    renderFloorPlan();
+    renderRecentRefs();
+    lookupBooking(activeManagedRef);
+    if (manageFeedback) {
+      manageFeedback.hidden = false;
+      manageFeedback.textContent = `Reservation ${activeManagedRef} cancelled and ${idLabel(rec.tableId)} is now available again.`;
+    }
+  });
+
+  if (window.location.hash === "#manage") {
+    openManageDrawer();
+  }
+
   form.addEventListener("submit", async (event) => {
     event.preventDefault();
     const node = getSelectedNode();
@@ -1091,8 +1239,6 @@ function initReservationModal() {
       }
     }
 
-    persistTableBooking(dateVal, slot, selectedTableId);
-
     lastBookedPayload = {
       reference: refCode,
       name: guestName,
@@ -1104,6 +1250,8 @@ function initReservationModal() {
       zone,
       notes: notesVal,
     };
+
+    persistTableBooking(lastBookedPayload);
 
     if (refCodeEl) refCodeEl.textContent = refCode;
     if (statusEyebrowEl) {
@@ -1117,27 +1265,7 @@ function initReservationModal() {
         : "Your table selection is saved in this browser for your selected date and time. Download your one-page PDF confirmation or email a copy to our concierge.";
     }
 
-    if (summaryEl) {
-      summaryEl.textContent = "";
-      const rows = [
-        ["Guest", guestName],
-        ["Seating", `${idLabel(selectedTableId)} (${zone})`],
-        ["Date & Time", `${dateVal} at ${slot}`],
-        ["Party Size", `${partySize} ${partySize === 1 ? "Guest" : "Guests"}`],
-        ["Contact", contactVal],
-      ];
-      if (notesVal) rows.push(["Notes", notesVal]);
-
-      rows.forEach(([label, value]) => {
-        const wrapper = document.createElement("div");
-        const dt = document.createElement("dt");
-        const dd = document.createElement("dd");
-        dt.textContent = label;
-        dd.textContent = value;
-        wrapper.append(dt, dd);
-        summaryEl.appendChild(wrapper);
-      });
-    }
+    renderBookingSummary(summaryEl, lastBookedPayload);
 
     if (mailtoEl) {
       const subject = encodeURIComponent(`Vai Avanti Table Reservation (${refCode})`);
@@ -1156,6 +1284,7 @@ function initReservationModal() {
 
     formView.hidden = true;
     confirmedView.hidden = false;
+    confirmedView.scrollIntoView({ behavior: "smooth", block: "start" });
   });
 
   bookAnotherBtn?.addEventListener("click", () => {
@@ -1163,6 +1292,4 @@ function initReservationModal() {
     confirmedView.hidden = true;
     renderFloorPlan();
   });
-
-  return { openWithOptions: openModal };
 }
