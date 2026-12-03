@@ -30,7 +30,7 @@ In your Cloudflare Pages project (**Settings → Environment variables**), optio
 
 When these variables are not set (or on plain static hosting), the booking form gracefully falls back to local confirmation, one-page PDF download, and a `mailto:` concierge link.
 
-### 3. Deploying to Cloudflare Pages (Free Tier)
+### 3. Deploying to Cloudflare Pages
 
 1. Push this repository to GitHub.
 2. In the Cloudflare dashboard, go to **Workers & Pages** → **Create** → **Pages** → **Connect to Git**.
